@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aurora Mirrors — Solstice Prism</title>
+  <style>
+:root {
+      --bg:      #fafaf7;
+      --surface: #ffffff;
+      --fg:      #1a1916;
+      --muted:   #6b6964;
+      --border:  #e8e5df;
+      --accent:  #c96442;
+      --accent-soft: color-mix(in oklch, var(--accent) 14%, transparent);
+      --fg-soft:     color-mix(in oklch, var(--fg) 6%, transparent);
+      --font-display: 'Iowan Old Style', 'Charter', Georgia, 'Times New Roman', serif;
+      --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono:    ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+      --fs-h1: clamp(44px, 6vw, 76px);
+      --fs-h2: clamp(32px, 4vw, 48px);
+      --fs-h3: 22px;
+      --fs-lead: 19px;
+      --fs-body: 16px;
+      --fs-meta: 13px;
+      --gap-xs: 8px;
+      --gap-sm: 12px;
+      --gap-md: 20px;
+      --gap-lg: 32px;
+      --gap-xl: 56px;
+      --gap-2xl: 96px;
+      --container: 1120px;
+      --gutter: 32px;
+      --radius: 10px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    p { text-wrap: pretty; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: clamp(48px, 8vw, var(--gap-2xl)); }
+    .row { display: flex; align-items: center; gap: var(--gap-md); }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: var(--radius); border: 1px solid transparent;
+      font-size: 15px; font-weight: 500; letter-spacing: -0.005em;
+      transition: transform 0.05s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .hero { padding-block: clamp(80px, 12vw, 160px); }
+    .hero-center { text-align: center; max-width: 32ch; margin-inline: auto; }
+    .hero-cta { display: inline-flex; gap: var(--gap-sm); flex-wrap: wrap; }
+    .hero-center .hero-cta { justify-content: center; }
+
+    :root{--red:#de3226;--gold:#ffc449;--edge:#fff2b9;--brown:#763527;--ink:#3a2630;--panel:#fff6d9;--safe:max(18px,env(safe-area-inset-top));--side:max(18px,env(safe-area-inset-left));--shade:0 3px 6px #071d4a70;--logo:min(71vh,75vw);--d:min(34vh,39vw);--ui:clamp(46px,6vh,56px)}
+*{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body,#content{width:100%;height:100%;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;touch-action:none}
+#content{isolation:isolate}
+body{font-family:Hop,'PingFang SC',system-ui,sans-serif;font-weight:700;background:#102958;color:white}
+[hidden]{display:none!important}
+button{cursor:pointer;color:inherit;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;font-weight:700;white-space:nowrap;touch-action:manipulation;transition:filter .18s,transform .16s}
+button:focus-visible{outline:3px solid #70fff4;outline-offset:5px}
+button:disabled{cursor:default}
+@media (hover:hover){button:not(:disabled,#field):hover{filter:brightness(1.12);transform:translateY(-2px)}}
+button:not(:disabled,#field):active,.btn.btn-primary:active{transform:translateY(3px) scale(.97);filter:brightness(.97)}
+button svg,#copy svg,#stats svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#scene,#field,#home{position:absolute;inset:0;width:100%;height:100%;border:0;touch-action:none;outline:none}
+#field{cursor:pointer;z-index:1}
+#home{pointer-events:none;padding:0;margin:0}
+#home .container{padding:0}
+#hud{position:absolute;inset:var(--safe) var(--side) auto;pointer-events:none;gap:8px;z-index:5;align-items:flex-start;height:var(--ui)}
+#hud button,#home button{pointer-events:auto}
+#best,.round,#choose,#stats,#phase{background:linear-gradient(170deg,#163662d9,#071b41db);color:#fff0c3;box-shadow:0 3px 0 #08132d77,inset 0 1px 0 #ffffff2e,var(--shade);border:1.5px solid #a5dfff88;backdrop-filter:blur(10px)}
+#best,#stats{height:var(--ui);padding:0 19px 0 13px;display:flex;gap:7px;align-items:center;justify-content:center;border-radius:28px;font-size:clamp(16px,2.25vh,21px);font-weight:900;letter-spacing:.02em;text-shadow:0 2px 1px #081324;color:white;white-space:nowrap;font-variant-numeric:tabular-nums}
+#best svg{height:64%;width:calc(var(--ui)*.64);flex:none;filter:drop-shadow(0 2px 0 #8e3911)}
+#tools{display:flex;gap:10px}
+.round{border-radius:50%;width:var(--ui);height:var(--ui)}
+.round svg{width:52%;height:52%}
+#home .hero-center,#home h1{max-width:none}
+#actions{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;top:76%;display:flex;gap:clamp(16px,2.8vh,28px);flex-direction:column;align-items:center}
+#actions .hero-cta{white-space:nowrap;flex-wrap:nowrap}
+.btn.btn-primary{background:linear-gradient(#ff6251 0%,#fa3832 36%,#d71922 78%,#e52b22);font-family:inherit;font-weight:900;letter-spacing:.065em;position:relative;isolation:isolate;border-radius:999px;color:#fffada;text-shadow:0 .09em .02em #a70812,0 .14em .13em #bd1604;border:2px solid #fff3a8;box-shadow:0 0 0 3px #ed8c27,0 5px 0 3px #93231b,0 8px 0 3px #5c1e2380,0 12px 22px #32113373,inset 0 3px 0 #ffac75,inset 0 -5px 0 #ae1514,inset 0 0 0 2px #ff6041;line-height:1.2}
+.btn.btn-primary:before{content:'';position:absolute;inset:5% 9% 59%;border-radius:100% 100% 80% 80%/140% 140% 58% 58%;background:linear-gradient(#fffc,#fff0);opacity:.25;z-index:-1}
+#start{font:400 clamp(24px,min(4.9vh,8.6vw),46px)/1 Lilita,sans-serif;letter-spacing:.022em;height:clamp(59px,min(9.1vh,14vw),96px);width:max(222px,min(33vh,64vw));padding:0;gap:.45em;justify-content:center}
+#start svg{width:.88em;height:.95em;filter:drop-shadow(0 3px 0 #951312)}
+#choose{font-size:clamp(15px,2.1vh,20px);letter-spacing:0;white-space:nowrap;min-height:42px;padding:.5em 1.3em;gap:9px;border-radius:28px}
+#choose svg{height:1.17em;width:1.17em}
+#stats{gap:13px;color:#fff6d8;padding:0 18px}
+#stats span{display:flex;gap:5px;align-items:center}
+#stats svg,.marks svg.full{color:var(--gold);filter:drop-shadow(0 1px #b7570c)}
+#stats.low #height{color:#ffd074}
+#phase{position:absolute;left:50%;transform:translateX(-50%);min-width:118px;border-radius:50px;padding:0 18px;height:var(--ui);display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;line-height:1;font-size:15px;letter-spacing:0;font-variant-numeric:tabular-nums;transition:border-color .25s,box-shadow .25s,background .25s}
+#phase.warn{border-color:#ffd066;color:#ffe694;background:linear-gradient(170deg,#52381ad9,#2d1807db)}
+#phase.danger{border-color:#ff7b7b;color:#ffd0d0;background:linear-gradient(170deg,#6e1c2ad9,#3b0914db);animation:pulseWarn .9s ease-in-out infinite}
+@keyframes pulseWarn{0%,100%{box-shadow:0 3px 0 #35091199,0 0 12px #ff546888}50%{box-shadow:0 3px 0 #35091199,0 0 22px #ff5468dd}}
+.timerPill{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:#8cf9ff;padding-left:6px;border-left:1.5px solid #ffffff38}
+#phase.warn .timerPill{color:#ffe17a}
+#phase.danger .timerPill{color:#ff9c9c}
+
+#notice{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;color:#fffde2;text-align:center;z-index:2;background:none;letter-spacing:0;font-size:clamp(15px,2.3vh,20px);padding:0 5px;text-shadow:0 2px 2px #102447,0 0 8px #00172f,0 0 4px #00172f;white-space:normal;text-wrap:balance;width:max-content;max-width:94vw;line-height:1.18;top:calc(var(--safe) + var(--ui) + 12px)}
+@keyframes appear{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+
+#dialog{overflow:visible;color:var(--ink);text-align:center;margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none;width:min(440px,92vw);touch-action:pan-y}
+#dialog::backdrop{background:#030b27a6;backdrop-filter:blur(7px)}
+#paper{max-height:min(90vh,90dvh);position:relative;overflow:auto;overscroll-behavior:none;touch-action:pan-y;scrollbar-width:none;background:linear-gradient(145deg,#fffcef,#fff1cd);padding:30px 24px 24px;border:3px solid #fff4c8;border-radius:32px;box-shadow:0 0 0 4px #cb662f,0 0 0 6px #ffd98a,0 8px 0 5px #942d24,0 17px 30px #0c142895,inset 0 0 0 2px #f3bb6e}
+#dialog[open] #paper{animation:appear .2s both}
+#dialog button{touch-action:manipulation}
+#close{position:absolute;right:13px;top:12px;width:40px;height:40px;color:var(--brown);background:#d9a25629;border-radius:55%;z-index:1}
+#headline,#copy .btn{font-family:Lilita,sans-serif;letter-spacing:.012em;font-weight:400}
+#headline{font-size:clamp(24px,3.8vh,32px);color:#a72f21;text-shadow:0 2px #ffdd8c;margin:0 0 16px;padding:0 24px}
+#copy p{font-weight:500;line-height:1.45;font-size:15px;margin:9px auto;color:#724037}
+#copy p b{color:#9b281b}
+#copy .btn{width:87%;justify-content:center;font-size:24px;min-height:52px;margin:16px auto 12px}
+#copy .levels{display:grid;gap:7px;margin-top:10px}
+.levels button{border:1px solid #f3ca8b;border-radius:15px;padding:9px 12px;background:#fffefa9c;gap:10px;font-size:16px;color:#652e26;justify-content:flex-start;box-shadow:0 2px #eec488;text-align:left}
+.levels button em{font:900 18px/1.1 Hop;display:grid;place-items:center;border-radius:40%;width:37px;height:37px;flex:none;background:linear-gradient(#53b393,#0a765e);color:white;box-shadow:inset 0 -3px #044c3c45;text-shadow:0 1px #08442a}
+.levels button.pick{border-color:#df671a;background:#ffe6ac;box-shadow:0 2px #dd8035}
+.levels button.pick em{background:linear-gradient(#ff6b3a,#c9271c);box-shadow:inset 0 -3px #84231944}
+.levels button.expert{border-color:#8b5cf6;background:linear-gradient(135deg,#fff8ee,#f3e8ff);box-shadow:0 2px #b684e8}
+.levels button.expert.pick{border-color:#a855f7;background:linear-gradient(135deg,#ffe9b8,#ebd5ff);box-shadow:0 2px #9333ea}
+.levels button.expert em{background:linear-gradient(145deg,#8b5cf6,#3b1d85);box-shadow:inset 0 -3px #220c5666}
+.levels button>svg,.marks,.suffix{margin-left:auto}
+.marks{display:inline-flex;gap:4px;color:#dbc7a2}.marks svg{width:18px!important;height:18px!important}
+#copy .course{display:grid;gap:2px;text-align:left;font-size:16px;line-height:1.25;letter-spacing:0}
+.course small{font-size:12px;letter-spacing:0;color:#856349;font-weight:600}
+.levels button.expert .course small{color:#6a32a8}
+.panelText{text-align:left;padding:2px 5px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:10px 0;padding:10px 12px;border-radius:14px;background:#f7e5bc88;border:1px solid #ecc684;font-size:13px;line-height:1.3;color:#5a2d24;text-align:left}
+.legend div{display:flex;align-items:flex-start;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;margin-top:3px;box-shadow:0 1px 2px #0004}
+.minors{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.minors button{font-size:15px;color:#7d3926;min-height:39px;border-radius:999px;padding:0 14px;background:#e5b15440}
+.prize{margin:3px auto 6px;display:grid;place-items:center}
+.prize svg{width:76px!important;height:76px!important;color:#ffb92e;stroke-width:0!important;filter:drop-shadow(0 4px #b85b19) drop-shadow(0 3px 8px #ffc851)}
+#copy .rating{margin:14px auto 8px}
+#copy .rating svg{width:42px!important;height:42px!important}
+.voyage #stats{letter-spacing:0;gap:10px;font-size:clamp(14px,2.15vh,18px)}
+.voyage #stats svg{fill:none;stroke-width:2.4;stroke:currentColor}
+.voyage #notice{animation:none}
+#home h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#stats,#best,#phase,#notice{letter-spacing:0;font-variant-numeric:tabular-nums}
+
+@font-face{font-family:Lilita;src:url('lilita-94c16be193a1.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Hop;src:url('nunito-9e6c7f1f1608.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+body,button{font-family:Hop,sans-serif}
+
+@media(max-aspect-ratio:4/5){
+ :root{--logo:min(90vw,62vh);--d:min(34vh,57vw);--ui:45px;--side:max(14px,env(safe-area-inset-left));--safe:max(15px,env(safe-area-inset-top))}
+ #start{font-size:clamp(23px,min(3.6vh,6.8vw),35px);height:clamp(58px,8vh,78px);width:min(63vw,300px)}
+ #actions{top:76.5%;gap:clamp(16px,2.5vh,22px)}
+}
+@media(max-width:650px){
+ #stats{gap:7px;font-size:14px;padding:0 10px}#stats svg{width:17px;height:17px}#stats span{gap:2px}
+ #phase{font-size:13px;top:calc(var(--ui) + 9px);height:31px;min-width:0;padding:0 14px;border-radius:14px}
+ .voyage #notice{top:calc(var(--safe) + var(--ui) + 49px);font-size:clamp(13px,3.95vw,16px)}
+ #best{padding:0 13px 0 11px;font-size:15px}
+ .legend{grid-template-columns:1fr}
+}
+@media(max-height:680px){
+ #paper{padding:19px 14px 15px}#headline{font-size:23px;margin:0 0 10px}.levels button{padding:6px 9px;font-size:15px}.levels button em{height:30px;width:30px;font-size:15px}#copy p{font-size:14px;margin:6px auto}#close{top:9px;right:10px;width:34px;height:34px}#copy .levels{gap:6px}
+ #actions{top:75%;gap:14px}#choose{min-height:36px;font-size:14px}#start{height:53px;font-size:22px}
+}
+@media(max-height:515px) and (orientation:landscape){
+ :root{--ui:38px;--safe:10px;--side:12px;--logo:72vh;--d:39vh}
+ #actions{top:79%;flex-direction:row;gap:20px}
+ #start{width:167px;height:clamp(38px,11vh,52px);font-size:23px}#choose{min-height:33px}
+ .voyage #phase{top:0;min-width:86px;height:35px;padding:0 10px;font-size:12px}
+ .voyage #notice{top:53px;font-size:13px}
+ .voyage #stats{font-size:12px;padding:0 8px;gap:6px}
+ #best{font-size:14px;padding:0 10px}
+}
+@media(max-width:370px){
+ #copy .levels .course{font-size:14px}#copy .levels .course small{font-size:11px}
+ #best{font-size:14px;padding:0 10px}#stats{font-size:13px!important;padding:0 7px;gap:6px!important}
+}
+@media(max-height:530px){.prize{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+  <meta name="theme-color" content="#102958">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="cup" viewBox="0 0 32 32"><path d="M8 6H3q0 10 8 10M24 6h5q0 10-8 10M16 17v8m-6 2h12" fill="none" stroke="#ffbd39" stroke-width="3" stroke-linecap="round"/><path fill="#ffe580" d="M7 3h18q0 16-9 16T7 3"/><path fill="#efa127" d="m16 5 1.6 3.5 3.8.4-2.9 2.7.8 4-3.3-2-3.4 2 .7-4-2.8-2.7 3.9-.4Z"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 18V6l11-3v13M9 10l11-3"/><ellipse fill="currentColor" cx="6" cy="18" rx="3" ry="2.5"/><ellipse fill="currentColor" cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="m3 3 18 18M9 18v-5m2-7 9-3v11"/><ellipse fill="currentColor" cx="6" cy="18" rx="3" ry="2.5"/></symbol>
+<symbol id="ask" viewBox="0 0 24 24"><path stroke-width="3" d="M7 8a5 5 0 1 1 7.5 4.3C12 13.5 12 14 12 15M12 20v.15"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8.3 5.5v13m7.4-13v13" stroke-width="4.5"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.6M4 12V6m0 6h6" stroke-width="2.5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 26 28"><path d="M3 5Q3 1 7 3L23 12Q26 14 23 16L7 25Q3 27 3 23Z" fill="#ffdf70" stroke="#fff5bc" stroke-width="1.7"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path stroke-linejoin="round" stroke-width="3.6" stroke="currentColor" fill="currentColor" d="m16 3 4 8 9 1.3-6.5 6.4 1.6 9L16 23.5 7.9 27.7l1.6-9L3 12.3 12 11Z"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V3m1 1q3-2 7 0t7 0v10q-3 2-7 0t-7 0Z"/></symbol>
+<symbol id="mirror" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m6 18 12-12m-11 2h2m-1-1v2"/></symbol>
+<symbol id="lamp" viewBox="0 0 24 24"><path d="M6 7h12l2 9-8 4-8-4zm3-1V3h6v3M12 20v2"/></symbol>
+</defs></svg>
+<main id="content">
+ <canvas id="scene" aria-label="Aurora Mirrors" role="img"></canvas>
+ <div id="hud" class="row-between">
+  <div id="best"><svg><use href="#cup"/></svg><span id="record"></span></div>
+  <div id="stats" hidden><strong id="height">Moves 12</strong><span><svg><use href="#lamp"/></svg><b id="collected">0/9</b></span></div>
+  <div id="phase" hidden><div id="region"></div></div>
+  <div id="tools">
+   <button class="round" id="retryBtn" hidden aria-label="Restart puzzle"><svg><use href="#retry"/></svg></button>
+   <button class="round" aria-label="Turn sound on" id="sound"><svg><use href="#mute"/></svg></button>
+   <button class="round" id="help" aria-label="How to play"><svg><use href="#ask"/></svg></button>
+   <button class="round" id="stop" hidden aria-label="Pause"><svg><use href="#pause"/></svg></button>
+  </div>
+ </div>
+ <section id="home" class="section hero">
+  <div class="container hero-center">
+   <h1>Aurora Mirrors</h1>
+   <div id="actions">
+    <div class="hero-cta"><button class="btn btn-primary" id="start"><svg><use href="#play"/></svg><span>Play</span></button></div>
+    <button id="choose"><svg><use href="#mirror"/></svg>Puzzle Select</button>
+   </div>
+  </div>
+ </section>
+ <button id="field" hidden aria-label="Tap a mirror or prism to turn it. Each tap costs one move."></button>
+ <div id="notice" hidden role="status"></div>
+ <dialog aria-labelledby="headline" id="dialog"><div id="paper">
+  <button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+  <h2 id="headline"></h2><div id="copy"></div>
+ </div></dialog>
+</main>
+<script>
+"use strict";
+const info = {
+  slug: "aurora-mirrors-solstice-v4",
+  title: "Aurora Mirrors",
+  words: ["Aurora", "Mirrors"],
+  label: "Puzzle",
+  levels: [
+    { name: "First Light", sub: "5×6 · Classic" },
+    { name: "Crossed Paths", sub: "5×6 · Self-crossing" },
+    { name: "Twin Mirrors", sub: "5×6 · Linked pair" },
+    { name: "Solstice Prism", sub: "6×7 · 120s · Prism · Portal · Dual Color", expert: true }
+  ],
+  action: "Puzzle Select",
+  hints: [
+    "Light every lantern, then reach the tree.",
+    "The beam can cross its own path.",
+    "Purple mirrors turn together.",
+    "Split Gold & Frost Cyan light into the center tree before time runs out!"
+  ],
+  objective: "Guide starlight through every lantern and into the Christmas tree.",
+  input: "Tap a mirror or prism to turn it. Each tap costs one move. All lanterns must be lit at once.",
+  keys: "Use Arrow keys or WASD to move focus, and Space / Enter to turn.",
+  tip: "In Puzzle 4 (Solstice Prism), deliver BOTH Gold & Cyan beams to the tree, matching Gold and Frost lanterns before the 120s clock expires.",
+  stars: "Solve for 1 star. Earn another for each move left, up to 3 stars (exact optimal = 3★ on Solstice Prism).",
+  win: "Tree lit!",
+  fail: "Out of moves",
+  colors: ["#802b96", "#481771", "#c36aff", "#7522aa"]
+};
+
+const stages = [0, 0, 1, 1, 2, 2, 2].map(sky => ({ sky, n: 14 }));
+const TAU = 2 * Math.PI;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const mix = (a, b, t) => a + (b - a) * t;
+function random(seed) {
+  return () => {
+    seed |= 0;
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const $ = id => document.getElementById(id);
+const scene = $('scene'), ctx = scene.getContext('2d', { alpha: false });
+let c = ctx, W, H, S, DPR, wx, baseY, viewY = 0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function size() {
+  W = scene.clientWidth;
+  H = scene.clientHeight;
+  DPR = Math.max(1, Math.min(devicePixelRatio || 1, 2.5, 2400 / Math.max(W, H)));
+  scene.width = Math.round(W * DPR);
+  scene.height = Math.round(H * DPR);
+  S = Math.min(W / 424, H / 715);
+  wx = S * (1 + .48 * clamp((W / H - .66) * 1.34));
+  baseY = H * (W > H * 1.7 ? .75 : .71);
+}
+
+function linear(x, y, dx, dy, ...colors) {
+  let g = c.createLinearGradient(x, y, dx, dy);
+  colors.forEach((k, i) => g.addColorStop(i / (colors.length - 1), k));
+  return g;
+}
+function rad(x, y, r, ...colors) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  colors.forEach((k, i) => g.addColorStop(i / (colors.length - 1), k));
+  return g;
+}
+function fill(f) { c.fillStyle = f; c.fill(); }
+function stroke(k, t = 1) { c.strokeStyle = k; c.lineWidth = t; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); }
+function oval(x, y, w, h, f, a = 0) { c.beginPath(); c.ellipse(x, y, w, h, a, 0, TAU); fill(f); }
+function round(x, y, w, h, r, f) { c.beginPath(); c.roundRect(x, y, w, h, r); fill(f); }
+function line(x, y, z, w, k, t) { c.beginPath(); c.moveTo(x, y); c.lineTo(z, w); stroke(k, t); }
+function shape(d, f, k, t = 1) {
+  const p = new Path2D(d);
+  if (f) { c.fillStyle = f; c.fill(p); }
+  if (k) { c.strokeStyle = k; c.lineWidth = t; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(p); }
+}
+function local(x, y, scale = 1, angle = 0) { c.save(); c.translate(x, y); if (angle) c.rotate(angle); c.scale(scale, scale); }
+function back() { c.restore(); }
+function spark(x, y, r, k = '#fff6bd', angle = 0) {
+  local(x, y, r, angle);
+  shape('M0 -1 Q.09 -.1 .77 0 Q.08 .12 0 1 Q-.08 .1 -.77 0 Q-.09 -.1 0 -1', k);
+  back();
+}
+function dot(x, y, r, color) { oval(x, y, r, r, color); }
+function halo(x, y, r, color) { dot(x, y, r, rad(x, y, r, color, color.slice(0, 7) + '00')); }
+function text(s, x, y, size, f = '#fffdeb', edge = '#673121', b = 3) {
+  c.font = '900 ' + size + 'px Hop, sans-serif';
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  if (b) { c.strokeStyle = edge; c.lineWidth = b; c.strokeText(s, x, y); }
+  c.fillStyle = f; c.fillText(s, x, y);
+}
+function stamp(w, h, scale, paint) {
+  const o = document.createElement('canvas');
+  o.width = Math.ceil(w * scale); o.height = Math.ceil(h * scale);
+  let prev = c; c = o.getContext('2d'); c.scale(scale, scale); c.translate(w / 2, h / 2);
+  paint(); c = prev;
+  return (x, y, k = 1) => c.drawImage(o, x - w * k / 2, y - h * k / 2, w * k, h * k);
+}
+
+const star = stamp(80, 80, 4, () => {
+  const d = 'M-2 -15 Q0 -19 2 -15 L6 -7 L15 -5 Q19 -4 16 -1 L10 5 L11 14 Q11 18 7 16 L0 12 L-8 16 Q-12 18 -11 13 L-10 5 L-16 -1 Q-19 -4 -14 -5 L-6 -7Z';
+  halo(0, 0, 39, '#ffc2279e'); c.translate(0, 2); shape(d, '#d56b04', '#a54913', 1.3); c.translate(0, -2.4);
+  shape(d, linear(0, -16, 0, 15, '#fffca1', '#ffd62b', '#ffae06'), '#fff8af', 1.4);
+  shape('M-9 13L-7 4L-13 -2L0 1L0 9Z M-4 -5L0 -14L0 1Z M8 4L13 -2L0 1Z', '#fffa882e');
+  line(-3, -6, 0, -13, '#fffedf', 1.9); dot(-11, -2, 1.3, '#ffffee');
+});
+
+const cran = ['#ff7064', '#ec3038', '#8d1028'], pine = ['#36daaf', '#0c9f87', '#075469'];
+const bank = new Map();
+function present(type, kind = 0) {
+  const key = type + kind;
+  if (bank.has(key)) return bank.get(key);
+  const palette = [cran, pine][kind % 2];
+  const draw = stamp(152, 106, 3, () => {
+    const band = linear(-13, 0, 13, 0, '#b85916', '#ffd538', '#fff697', '#f9ba30', '#cc640e');
+    const side = linear(0, 4, 0, 39, ...palette);
+    const rim = linear(0, -3, 0, 19, ...palette);
+    const snow = linear(0, -11, 0, 11, '#fffde3', '#fbffff', '#c8efff', '#8db8e6');
+    round(-56, 3, 112, 37, 10, side); stroke('#3c17365c', 2.2);
+    c.save(); c.clip();
+    round(-12, 5, 24, 40, 0, band); round(-56, 5, 112, 16, 3, '#280c3e55'); c.restore();
+    round(-60, -1, 120, 19, 7, rim); stroke('#6c143855', 1.4);
+    round(-61, -5, 122, 12, 6, snow);
+  });
+  bank.set(key, draw); return draw;
+}
+function balloon(n) {
+  const key = 'hot' + n; if (bank.has(key)) return bank.get(key);
+  const a = stamp(98, 138, 2, () => {
+    for (const k of [-1, 1]) line(17 * k, 10, 9 * k, 42, '#edbe70', 2);
+    local(0, 45, .21); present('gift', n % 2)(0, 0); back();
+    const col = [['#ff9a7e', '#de3a37', '#92273b'], ['#85ffda', '#199a99', '#09697f'], ['#ff7a76', '#d64457', '#961635']][n];
+    for (const x of [37, 25, 11]) {
+      c.save(); c.scale(x / 37, 1);
+      shape('M0 22 C-23 22 -37 -8 -37 -24 C-37 -65 37 -65 37 -24 C37 -8 23 22 0 22Z', rad(-11, -39, 66, ...(x === 25 ? ['#fff4bc', '#ffe4a6', '#c6723a'] : col))); c.restore();
+    }
+    round(-16, 16, 32, 9, 4, '#ffbf4f'); spark(0, -17, 11, '#fff6a7');
+  });
+  bank.set(key, a); return a;
+}
+
+const images = ['candy-83edf450f29a.webp'].map(src => { const im = new Image; im.src = src; return im; });
+const skyCache = [];
+function backdrop(n) {
+  const img = images[0]; if (!img.complete || !img.naturalWidth) return null;
+  const w = scene.width, h = scene.height;
+  if (skyCache[n]?.width === w && skyCache[n]?.height === h) return skyCache[n];
+  const out = document.createElement('canvas'); out.width = w; out.height = h;
+  const g = out.getContext('2d'), sw = img.naturalWidth, sh = img.naturalHeight;
+  g.imageSmoothingQuality = 'high';
+  if (w / h > 1.24) {
+    const hh = Math.max(h, w * sh / sw * .82); g.drawImage(img, 0, h - hh, w, hh);
+  } else {
+    const ratio = clamp((1.24 - w / h) / .73);
+    const dh = h * (1 - .30 * ratio), dw = dh * 1.29, top = h - dh;
+    g.drawImage(img, Math.max(0, (dw - w) * sw * .5 / dw), 0, sw * w / dw, 1, 0, 0, w, top + 2);
+    g.drawImage(img, (w - dw) / 2, top, dw, dh);
+    for (let dir of [0, 1]) {
+      g.save();
+      const layer = document.createElement('canvas'); layer.width = w; layer.height = h; const a = layer.getContext('2d');
+      const px = dir ? w - dw + Math.min(dw * .082, (dw - w) * .24) : Math.max(-dw * .082, (w - dw) * .24);
+      a.drawImage(img, px, top, dw, dh); a.globalCompositeOperation = 'destination-in';
+      const m = a.createLinearGradient(w * (dir ? .78 : .22), 0, w * (dir ? .51 : .49), 0); m.addColorStop(0, '#000'); m.addColorStop(1, '#0000'); a.fillStyle = m; a.fillRect(0, 0, w, h);
+      g.drawImage(layer, 0, 0); g.restore();
+    }
+  }
+  const grad = g.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, '#0015392a'); grad.addColorStop(.61, '#03205a00'); grad.addColorStop(1, '#183b604a'); g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  skyCache[n] = out; return out;
+}
+const sceneRand = random(258912), powder = Array.from({ length: 190 }, () => [sceneRand(), sceneRand(), sceneRand(), sceneRand()]);
+function sky(l, t, cam = 0) {
+  const index = stages[l].sky, b = backdrop(index);
+  c.fillStyle = ['#153b66', '#7b4375', '#163868'][index]; c.fillRect(0, 0, W, H);
+  if (b) {
+    const climb = clamp(cam / (stages[l].n * 125));
+    const zoom = mode === 'home' ? 0 : .076;
+    c.drawImage(b, -W * zoom * .5, -H * zoom * (1 - climb), W * (1 + zoom), H * (1 + zoom));
+  }
+  if (mode !== 'home') {
+    c.fillStyle = run?.k === 3 ? '#1018466a' : '#5d113865'; c.fillRect(0, 0, W, H);
+    const shade = linear(W * .5 - 240 * wx, 0, W * .5 + 240 * wx, 0, '#0c1e4800', '#08153842', '#0c1e4800');
+    c.fillStyle = shade; c.fillRect(0, 0, W, H);
+  }
+  if (reduced) t = 0;
+  if (mode === 'play') {
+    const sparse = W / H < .96;
+    for (let i = 0; i < (sparse ? 4 : 7); i++) {
+      let [u, v, z] = powder[23 + i];
+      let x = W * (sparse ? .015 + u * .09 : .05 + u * .178) + Math.sin(t * .42 + i) * S * 8;
+      if (i % 2) x = W - x;
+      let y = ((v * 1.25 + cam * .00029 + 1.11 + t * .004) % 1.25 - .13) * H;
+      if (y < 0 || y > H) continue;
+      c.globalAlpha = (sparse ? .30 : .58) * (.64 + z * .32);
+      local(x, y, (.44 + z * .4) * S, .135 * Math.sin(i + t * .65));
+      if (run?.k === 3) {
+        halo(0, 0, 24, i % 2 ? '#4df3ff80' : '#d082ff80');
+        spark(0, 0, 10 + 3 * u, i % 2 ? '#d8ffff' : '#fffbe0');
+      } else {
+        balloon(2)(0, 0);
+      }
+      back();
+    }
+    c.globalAlpha = 1;
+  }
+  const count = Math.min(185, Math.round(W * H / 8500) + 53);
+  for (let i = 0; i < count; i++) {
+    const [u, v, k, h] = powder[i], y = (v * 1.07 + (.013 + k * .05) * t + .065 * k * cam / 750) % 1.07 - .03;
+    const x = (u + .027 * Math.sin(t * .67 + h * 63) + 1) % 1;
+    c.globalAlpha = .26 + h * .64;
+    if (i < 20) spark(u * W, v * H * .72, 1.7 + (2 + Math.sin(t * 3 + u * 62)) * k * 2, '#fff5d1', h * .54);
+    else dot(x * W, y * H, (.45 + k ** 3 * 2.25) * clamp(H / 810, .88, 1.5), '#fffefa');
+  }
+  c.globalAlpha = 1;
+}
+
+const KEY = info.slug;
+let store = { next: 3, bestTime: 0, muted: false, stars: [0, 0, 0, 0] };
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  Object.assign(store, saved);
+  if (!Array.isArray(store.stars) || store.stars.length < 4) store.stars = [0, 0, 0, 0];
+} catch {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} }
+
+let soundCtx, master, beat = 0, nextBeat = 0;
+function audioOn() {
+  if (!store.muted) try {
+    if (!soundCtx) {
+      soundCtx = new (window.AudioContext || window.webkitAudioContext)();
+      master = soundCtx.createGain(); master.gain.value = .6; master.connect(soundCtx.destination);
+    }
+    if (soundCtx.state === 'suspended') soundCtx.resume()?.catch(() => {});
+  } catch {}
+}
+function note(m, at = 0, len = .3, vol = .11, end = m, tone = 'sine') {
+  if (!soundCtx || store.muted) return;
+  const f = soundCtx.currentTime + at, osc = soundCtx.createOscillator(), a = soundCtx.createGain(), hz = n => 440 * 2 ** ((n - 69) / 12);
+  osc.type = tone; osc.frequency.setValueAtTime(hz(m), f);
+  if (end !== m) osc.frequency.exponentialRampToValueAtTime(hz(end), f + len * .73);
+  a.gain.setValueAtTime(.0001, f); a.gain.linearRampToValueAtTime(vol, f + .009); a.gain.exponentialRampToValueAtTime(.0001, f + len);
+  osc.connect(a); a.connect(master); osc.start(f); osc.stop(f + len + .025);
+  osc.onended = () => { osc.disconnect(); a.disconnect(); };
+}
+function chime(n, delay = 0, v = .14) { note(n, delay, .61, v); note(n + 12.05, delay, .24, v * .46); note(n + 19, delay, .18, v * .2); }
+function fx(name) {
+  switch (name) {
+    case 'prism': chime(88, 0, .11); chime(95, .06, .09); break;
+    case 'linked': chime(81, 0, .10); chime(85, .045, .09); break;
+    case 'tick': note(93, 0, .07, .055, 88, 'triangle'); break;
+    case 'flag': [72, 76, 79].forEach((s, i) => chime(s, i * .088, .11)); break;
+    case 'win': [72, 76, 79, 84, 79, 83, 86, 91].forEach((s, i) => chime(s, i * .125)); break;
+    case 'fail': note(67, 0, .37, .12, 43, 'triangle'); note(48, .24, .24, .09, 35); break;
+    default: chime(84, 0, .082);
+  }
+}
+const tune = [76,0,79,81,84,0,83,79,81,0,76,0,74,0,72,0,77,0,81,0,79,76,74,72,74,0,67,0,71,0,0,0,72,74,76,0,79,0,84,0,83,0,81,79,76,0,72,0,69,0,72,0,74,0,71,0,72,0,0,0,0,0,0,0];
+function scoreMusic() {
+  if (!soundCtx || store.muted || soundCtx.state !== 'running' || document.hidden || panel) return;
+  const now = soundCtx.currentTime;
+  if (now < nextBeat) return;
+  const i = beat % 64;
+  if (tune[i]) { note(tune[i], 0, .48, .038); note(tune[i] + 12, .01, .29, .011); }
+  if (i % 4 === 0) { const n = [48,55,45,52,41,48,43,50,48,55,52,48,41,43,48,55][i / 4]; note(n, 0, .72, .045); note(n + 12, 0, .42, .019, n + 12, 'triangle'); }
+  beat++; nextBeat = Math.max(now, nextBeat) + .235;
+}
+
+function flame(x, y, k, t, cyan = false) {
+  local(x, y, k, Math.sin(8 * t) * .13);
+  halo(0, -5, 33, cyan ? '#2be8ffbb' : '#ff9600c9');
+  shape('M0 9Q-17 5 -8 -14L-6 -6Q2 -11 0 -24Q18 -10 10 5Q8 10 0 9',
+    linear(0, -24, 1, 9, ...(cyan ? ['#ffffff', '#68f7ff', '#0a9be6'] : ['#fff381', '#ff8024', '#e8310d'])),
+    cyan ? '#c7ffff' : '#ffd776', 1);
+  shape('M-2 8Q-7 4 1 -11Q12 8 -2 8', cyan ? '#ecffff' : '#fff78a');
+  back();
+}
+
+const modal = $('dialog'), copy = $('copy'), field = $('field');
+const qKeys = new Set(), coarse = matchMedia('(pointer:coarse)');
+let run = null, mode = 'home', panel = '', clock = 0, idleT = 0, lastFrame = 0, lastPaint = 0, noticeTTL = 0;
+const active = () => mode === 'play' && !panel;
+const icon = s => '<svg aria-hidden="true"><use href="#' + s + '"/></svg>';
+
+function soundIcon() {
+  $('sound').innerHTML = icon(store.muted ? 'mute' : 'music');
+  $('sound').setAttribute('aria-label', store.muted ? 'Turn sound on' : 'Turn sound off');
+}
+$('sound').onclick = () => {
+  store.muted = !store.muted; save(); audioOn();
+  if (master) master.gain.value = store.muted ? 0 : .6;
+  soundIcon(); fx('click'); if (active()) field.focus({ preventScroll: true });
+};
+function say(s, sec = 3) {
+  if (!coarse.matches) s = s.replace(/^Tap /, 'Click ');
+  $('notice').textContent = s; $('notice').hidden = !s; noticeTTL = sec;
+}
+function qClear() { qKeys.clear(); if (run) { run.finger = null; } }
+function dismiss() {
+  if (modal.open) modal.close();
+  panel = ''; qClear(); lastFrame = performance.now();
+  if (mode === 'play') { field.focus({ preventScroll: true }); audioOn(); }
+}
+function closePanel() { if (panel === 'trophy' || panel === 'qfail') return home(); dismiss(); }
+$('close').onclick = closePanel;
+modal.addEventListener('cancel', e => { e.preventDefault(); closePanel(); });
+modal.addEventListener('click', e => { if (e.target === modal) closePanel(); });
+function popup(name, title, body) {
+  qClear(); panel = name; $('headline').textContent = title; copy.innerHTML = body;
+  if (!modal.open) modal.showModal(); $('paper').scrollTop = 0;
+  const first = copy.querySelector('button:not([disabled])');
+  if (first) first.focus({ preventScroll: true });
+}
+function mainBtn(title, action) { return '<button class="btn btn-primary" data-do="' + action + '">' + title + '</button>'; }
+function smallBtn(title, action) { return '<button data-do="' + action + '">' + title + '</button>'; }
+function marks(n) { return '<span class="marks" aria-label="' + n + ' of 3 stars">' + [1, 2, 3].map(i => '<svg class="' + (i <= n ? 'full' : '') + '"><use href="#star"/></svg>').join('') + '</span>'; }
+function layers(playing) {
+  for (const id of ['home', 'best', 'help']) $(id).hidden = playing;
+  for (const id of ['stats', 'phase', 'stop', 'retryBtn', 'field']) $(id).hidden = !playing;
+  document.body.classList.toggle('voyage', playing);
+  if (!playing) { $('phase').className = ''; $('stats').className = ''; }
+  say('');
+}
+function home() {
+  mode = 'home'; dismiss(); run = null; layers(false);
+  const totalStars = store.stars.reduce((a, b) => a + b, 0);
+  $('record').textContent = totalStars + ' / ' + (puzzles.length * 3);
+  $('start').querySelector('span').textContent = totalStars > 0 ? 'Continue' : 'Play';
+}
+function fmtClock(sec) {
+  const s = Math.ceil(Math.max(0, sec));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+// =========================================================================
+// PUZZLE DEFINITIONS (1-3 Classic 5x6 + 4 Solstice Prism 6x7 Timed Expert)
+// Mirror tuple: [x, y, diag(0:'/', 1:'\'), group(0=single, 1=purple, 2=rose), prism(0/1)]
+// Lamp tuple:   [x, y] (any color) OR [x, y, color(0=gold, 1=cyan)]
+// =========================================================================
+const puzzles = [
+  {
+    cols: 5, rows: 6, start: 0, goal: [3, 0], limit: 5, timeLimit: 0, dualGoal: false,
+    blocks: [], filters: [], portals: [],
+    lamps: [[0, 4], [2, 2], [3, 1]],
+    mirrors: [[0, 2, 1], [3, 2, 1], [1, 4, 1], [4, 3, 0], [1, 0, 0]]
+  },
+  {
+    cols: 5, rows: 6, start: 1, goal: [3, 0], limit: 8, timeLimit: 0, dualGoal: false,
+    blocks: [], filters: [], portals: [],
+    lamps: [[2, 3], [4, 2], [2, 1], [0, 3], [2, 4], [3, 2]],
+    mirrors: [[1, 3, 1], [4, 3, 0], [4, 1, 0], [0, 1, 1], [0, 4, 0], [3, 4, 1], [2, 0, 1], [2, 5, 0], [1, 2, 1]]
+  },
+  {
+    cols: 5, rows: 6, start: 2, goal: [3, 5], limit: 9, timeLimit: 0, dualGoal: false,
+    blocks: [], filters: [], portals: [],
+    lamps: [[0, 2], [2, 0], [4, 2], [2, 4], [1, 2], [2, 1], [3, 3]],
+    mirrors: [[2, 3, 0, 1], [0, 3, 0], [0, 0, 1], [4, 0, 0], [4, 4, 1], [1, 4, 0, 1], [1, 1, 0], [3, 1, 0], [0, 5, 0], [2, 2, 0], [4, 5, 0]]
+  },
+  {
+    // Solstice Prism: Exhaustively verified 6x7 puzzle.
+    // Unique optimal solution = 10 moves (limit 12 -> 3 stars requires exact 10 moves!).
+    cols: 6, rows: 7, start: 1, goal: [3, 2], limit: 12, timeLimit: 120, dualGoal: true,
+    blocks: [[4, 2], [3, 0], [0, 5], [5, 4]],
+    filters: [[4, 5]],
+    portals: [[[5, 5], [0, 1]]],
+    lamps: [
+      [2, 5, 0], [2, 4, 0], [0, 3, 0], [1, 1, 0],
+      [3, 1, 1], [5, 2, 1], [4, 3, 1], [3, 6, 1], [3, 3, 1]
+    ],
+    mirrors: [
+      [1, 5, 0, 0, 0], // Already aligned (drives Turn-0 live demo)
+      [3, 5, 1, 0, 1], // Diamond Splitter Prism (straight + 90-deg reflection)
+      [3, 4, 0, 1, 0], // Shared Gold+Cyan mirror, Purple Linked Triad (1)
+      [0, 4, 0, 0, 0],
+      [0, 2, 1, 0, 0],
+      [1, 2, 1, 1, 0], // Purple Linked Triad (1)
+      [1, 0, 1, 0, 0],
+      [2, 0, 0, 0, 0],
+      [2, 2, 0, 0, 0],
+      [5, 1, 0, 2, 0], // Rose Linked Pair (2)
+      [5, 3, 1, 0, 0],
+      [2, 3, 1, 1, 0], // Purple Linked Triad (1)
+      [2, 6, 1, 0, 0], // Already aligned
+      [4, 6, 1, 2, 0], // Rose Linked Pair (2)
+      [4, 4, 0, 0, 0],
+      [0, 0, 1, 0, 0], // Decoy
+      [4, 0, 0, 0, 0], // Decoy
+      [5, 6, 1, 0, 0]  // Decoy
+    ]
+  }
+];
+
+function boardMetrics(r) {
+  if (r.cols === 5 && r.rows === 6) return { step: 76, ox: 58, oy: 113, k: 1 };
+  return { step: 62, ox: 55, oy: 116, k: 62 / 76 };
+}
+function tile(r, x, y) {
+  const m = boardMetrics(r);
+  return [m.ox + x * m.step, m.oy + y * m.step];
+}
+
+const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];
+function trace(r) {
+  const sx = r.start, sy = r.rows - 1;
+  const blockSet = new Set(r.blocks.map(([x, y]) => x + ',' + y));
+  const filterSet = new Set(r.filters.map(([x, y]) => x + ',' + y));
+  const portalMap = new Map();
+  for (const [a, b] of r.portals) {
+    portalMap.set(a[0] + ',' + a[1], b);
+    portalMap.set(b[0] + ',' + b[1], a);
+  }
+  const lampMap = new Map();
+  r.lamps.forEach((lp, i) => lampMap.set(lp[0] + ',' + lp[1], { i, col: lp.length > 2 ? lp[2] : -1 }));
+  const mirrorMap = new Map();
+  r.mirrors.forEach((m, i) => mirrorMap.set(m.x + ',' + m.y, { m, i }));
+
+  const seen = new Set(), lit = new Set(), goalCols = new Set(), hitMirrors = new Set();
+  const segs = [];
+  const queue = [[sx, sy, 3, 0]]; // [x, y, dir, col(0=gold, 1=cyan)]
+  let head = 0;
+  while (head < queue.length) {
+    const [x, y, dir, col] = queue[head++];
+    const stateKey = x + ',' + y + ',' + dir + ',' + col;
+    if (seen.has(stateKey)) continue;
+    seen.add(stateKey);
+    const dx = DX[dir], dy = DY[dir];
+    const nx = x + dx, ny = y + dy;
+    if (nx < 0 || nx >= r.cols || ny < 0 || ny >= r.rows) {
+      segs.push({ x1: x, y1: y, x2: nx - .53 * dx, y2: ny - .53 * dy, col });
+      continue;
+    }
+    const nk = nx + ',' + ny;
+    if (blockSet.has(nk)) {
+      segs.push({ x1: x, y1: y, x2: nx - .44 * dx, y2: ny - .44 * dy, col });
+      continue;
+    }
+    segs.push({ x1: x, y1: y, x2: nx, y2: ny, col });
+    if (nx === r.goal[0] && ny === r.goal[1]) {
+      goalCols.add(col);
+      continue;
+    }
+    if (nx === sx && ny === sy) continue;
+    const lp = lampMap.get(nk);
+    if (lp && (lp.col === -1 || lp.col === col)) lit.add(lp.i);
+    const ncol = filterSet.has(nk) ? 1 : col;
+    const pOut = portalMap.get(nk);
+    if (pOut) {
+      queue.push([pOut[0], pOut[1], dir, ncol]);
+      continue;
+    }
+    const hit = mirrorMap.get(nk);
+    if (hit) {
+      hitMirrors.add(hit.i);
+      const rd = hit.m.diag ? dir ^ 1 : 3 - dir;
+      queue.push([nx, ny, rd, ncol]);
+      if (hit.m.prism) queue.push([nx, ny, dir, ncol]);
+    } else {
+      queue.push([nx, ny, dir, ncol]);
+    }
+  }
+  const end = r.dualGoal ? (goalCols.has(0) && goalCols.has(1)) : goalCols.size > 0;
+  return { segs, end, goalCols, lit, hitMirrors, pass: end && lit.size === r.lamps.length };
+}
+
+function start(k = store.next) {
+  mode = 'play'; layers(true); dismiss(); clock = 0; geom = null;
+  const m = puzzles[k];
+  run = {
+    k, state: 'live', t: 0, wait: 0, hud: '',
+    cols: m.cols, rows: m.rows, start: m.start, goal: m.goal,
+    lamps: m.lamps, moves: m.limit, limit: m.limit,
+    timeLimit: m.timeLimit || 0, timeLeft: m.timeLimit || 0, lastTickSec: 11,
+    dualGoal: !!m.dualGoal,
+    blocks: m.blocks || [], filters: m.filters || [], portals: m.portals || [],
+    mirrors: m.mirrors.map(([x, y, diag, group = 0, prism = 0]) => ({ x, y, diag, group, prism: !!prism, flip: -1 })),
+    sparks: [], waves: [], popup: [], links: [],
+    focus: [m.start, m.rows - 1], keyMode: false, finger: null
+  };
+  run.light = trace(run);
+  store.next = k; save();
+  qHud(); qTip(); fx('flag');
+}
+
+function qTip() { say(info.hints[run.k].replace('Tap', coarse.matches ? 'Tap' : 'Click'), 3600); }
+
+function qHud() {
+  const r = run;
+  const left = 'Moves ' + r.moves;
+  const n = r.light.lit.size, max = r.lamps.length;
+  const secInt = r.timeLimit ? Math.ceil(Math.max(0, r.timeLeft)) : -1;
+  const tag = [left, r.k, n, secInt].join('_');
+  if (r.hud === tag) return;
+  r.hud = tag;
+  $('height').textContent = left;
+  $('stats').classList.toggle('low', r.moves <= 2);
+  $('collected').textContent = n + '/' + max;
+  const phaseEl = $('phase');
+  if (r.timeLimit) {
+    $('region').innerHTML = 'Puzzle ' + (r.k + 1) + ' / ' + puzzles.length + ' <span class="timerPill">' + fmtClock(r.timeLeft) + '</span>';
+    phaseEl.classList.toggle('warn', secInt <= 30 && secInt > 15);
+    phaseEl.classList.toggle('danger', secInt <= 15);
+  } else {
+    $('region').textContent = 'Puzzle ' + (r.k + 1) + ' / ' + puzzles.length;
+    phaseEl.classList.remove('warn', 'danger');
+  }
+}
+
+function instructions() {
+  return '<div class="panelText"><p><b>' + info.objective + '</b></p><p>' + info.input + '</p><p>' + info.keys + '</p>' +
+    '<div class="legend">' +
+    '<div><span class="dot" style="background:#56d6ff"></span><span><b>Blue Mirror</b> · turns alone</span></div>' +
+    '<div><span class="dot" style="background:#c475ff"></span><span><b>Purple / Rose</b> · linked group</span></div>' +
+    '<div><span class="dot" style="background:linear-gradient(135deg,#ffd54f,#3cf2ff)"></span><span><b>Prism</b> · splits straight + 90°</span></div>' +
+    '<div><span class="dot" style="background:#3cf2ff"></span><span><b>Frost Filter</b> · turns light Cyan</span></div>' +
+    '<div><span class="dot" style="background:#34f5ad"></span><span><b>Portals</b> · teleport beam</span></div>' +
+    '<div><span class="dot" style="background:#9ad8f8"></span><span><b>Glacier Ice</b> · blocks beam</span></div>' +
+    '</div>' +
+    '<p>' + info.tip + '</p><p><b>Stars</b> · ' + info.stars + '</p></div>';
+}
+
+function pause() {
+  if (!active() || run.state !== 'live') return;
+  popup('pause', 'Paused', mainBtn('Resume', 'resume') + '<div class="minors">' + smallBtn('Retry', 'again') + smallBtn(info.action, 'choose') + smallBtn('Home', 'home') + '</div>' + instructions());
+}
+
+function setup() {
+  const html = info.levels.map((lv, n) =>
+    '<button class="' + (lv.expert ? 'expert ' : '') + (store.next === n ? 'pick' : '') + '" data-level="' + n + '"><em>' + (n + 1) + '</em><span class="course">' + lv.name + '<small>' + lv.sub + '</small></span>' + marks(store.stars[n]) + '</button>'
+  ).join('');
+  popup('choose', info.action, '<div class="levels">' + html + '</div><p>' + info.stars + '</p>');
+}
+
+function qEnd(success, why = '', failTitle = info.fail) {
+  const r = run; if (r.state !== 'live') return;
+  qClear(); r.why = why; r.failTitle = failTitle; r.state = success ? 'won' : 'lost'; r.wait = success ? 1.15 : .65;
+  if (success) {
+    r.rank = 1 + Math.min(2, r.moves);
+    store.stars[r.k] = Math.max(store.stars[r.k], r.rank);
+    if (r.timeLimit) {
+      const elapsed = Math.round(r.t * 10) / 10;
+      store.bestTime = store.bestTime ? Math.min(store.bestTime, elapsed) : elapsed;
+    }
+    store.next = (r.k + 1) % puzzles.length;
+    say(info.win, 3); fx('win');
+    for (let x of [70, 210, 350]) qBurst(x, 195, '#ffd556', 28, 210);
+    if (r.dualGoal) for (let x of [110, 310]) qBurst(x, 260, '#5ef7ff', 24, 190);
+  } else {
+    say(why, 4); fx('fail');
+  }
+  save(); qHud();
+}
+
+function failView() {
+  run.state = 'end';
+  popup('qfail', run.failTitle || info.fail,
+    '<div class="prize">' + icon('flag') + '</div><p>' + run.why + '</p><p>' + info.tip + '</p>' +
+    mainBtn('Try Again', 'again') + '<div class="minors">' + smallBtn(info.action, 'choose') + smallBtn('Home', 'home') + '</div>');
+}
+
+function qAdvance() {
+  const r = run; r.state = 'end';
+  const hasNext = r.k < puzzles.length - 1;
+  let stat = r.moves + ' move' + (r.moves === 1 ? '' : 's') + ' left';
+  if (r.timeLimit) stat += ' · ' + r.timeLeft.toFixed(1) + 's left';
+  popup('trophy', info.win,
+    '<div class="rating">' + marks(r.rank) + '</div><p><b>' + stat + '</b></p><p>' + info.stars + '</p>' +
+    mainBtn(hasNext ? 'Next ' + info.label : 'Play Again', hasNext ? 'next' : 'again') +
+    '<div class="minors">' + (hasNext ? smallBtn('Retry', 'again') : '') + smallBtn(info.action, 'choose') + smallBtn('Home', 'home') + '</div>');
+}
+
+$('start').onclick = () => start();
+$('choose').onclick = setup;
+$('help').onclick = () => popup('guide', 'How to Play', instructions() + mainBtn('Got It', 'resume'));
+$('stop').onclick = pause;
+$('retryBtn').onclick = () => { if (active()) start(run.k); };
+copy.onclick = e => {
+  const btn = e.target.closest('button'); if (!btn) return;
+  if (btn.dataset.level !== undefined) return start(+btn.dataset.level);
+  const fn = { home, resume: dismiss, again: () => start(run.k), choose: setup, next: () => start(run.k + 1) }[btn.dataset.do];
+  if (fn) fn();
+};
+
+function qBurst(x, y, color = '#ffe677', n = 16, range = 135) {
+  const r = run;
+  for (let i = 0; i < (reduced ? Math.min(3, n) : n); i++) {
+    const t = Math.random() * TAU, v = range * (Math.random() * .75 + .25);
+    r.sparks.push({ x, y, vx: v * Math.cos(t), vy: v * Math.sin(t) - 40, life: .4 + Math.random() * .36, color, d: Math.random() * 5 + 2 });
+  }
+}
+function wave(x, y, d, color = '#fffab0', time = .44) { run.waves.push({ x, y, d, color, time, life: time }); }
+
+function turnMirror(r, x, y) {
+  if (r.state !== 'live') return;
+  if (x < 0 || x >= r.cols || y < 0 || y >= r.rows) return;
+  const p = r.mirrors.find(a => a.x === x && a.y === y);
+  if (!p) {
+    if (r.goal[0] === x && r.goal[1] === y) {
+      say(r.dualGoal ? 'Deliver BOTH Gold & Cyan beams to the tree with every lantern lit.' : 'Light every lantern on the way to the tree.', 5);
+    } else if (r.filters.some(([fx0, fy0]) => fx0 === x && fy0 === y)) {
+      say('Frost Filter turns passing light into Aurora Cyan.', 4);
+    } else if (r.portals.some(([a, b]) => (a[0] === x && a[1] === y) || (b[0] === x && b[1] === y))) {
+      say('Aurora Portals teleport light out the paired portal in the same direction.', 4);
+    } else if (r.blocks.some(([bx, by]) => bx === x && by === y)) {
+      say('Glacier Ice blocks light.', 3);
+    }
+    return;
+  }
+  r.moves--;
+  if (p.prism) fx('prism');
+  else if (p.group) fx('linked');
+  else fx('click');
+
+  const flipped = [];
+  for (const m of r.mirrors) {
+    if (m === p || (p.group && m.group === p.group)) {
+      m.diag = 1 - m.diag;
+      m.flip = clock;
+      flipped.push(m);
+      const col = m.prism ? '#8cf9ff' : m.group === 1 ? '#e298ff' : m.group === 2 ? '#ff8bb3' : '#b2faff';
+      wave(...tile(r, m.x, m.y), 34 * boardMetrics(r).k, col);
+    }
+  }
+  if (flipped.length > 1) {
+    r.links.push({
+      pts: flipped.map(m => tile(r, m.x, m.y)),
+      color: p.group === 1 ? '#e091ff' : '#ff7ba8',
+      time: .75, life: .75
+    });
+  }
+
+  const old = r.light;
+  r.light = trace(r);
+  let n = 0;
+  r.light.lit.forEach(i => {
+    if (old.lit.has(i)) return;
+    const lp = r.lamps[i];
+    qBurst(...tile(r, lp[0], lp[1]), lp[2] === 1 ? '#64f6ff' : '#ffd864', 10);
+    chime(76 + n++ * 2, n * .05, .105);
+  });
+  qHud();
+
+  if (r.light.pass) {
+    qEnd(true);
+  } else if (!r.moves) {
+    qEnd(false, r.dualGoal ? 'Out of moves! Trace Gold and Cyan paths back from the tree.' : 'Try tracing a path back from the tree to the star.', 'Out of moves');
+  } else if (r.dualGoal) {
+    const hasG = r.light.goalCols.has(0), hasC = r.light.goalCols.has(1);
+    const allLit = r.light.lit.size === r.lamps.length;
+    if (hasG && hasC && !allLit) say('Both beams hit the tree! Light every remaining lantern.', 6);
+    else if (allLit && !hasG && !hasC) say('All lanterns lit! Deliver Gold & Cyan beams to the tree.', 6);
+    else if (allLit && hasG && !hasC) say('All lanterns lit! Now guide Cyan light into the tree.', 6);
+    else if (allLit && !hasG && hasC) say('All lanterns lit! Now guide Gold light into the tree.', 6);
+    else if (hasG && !hasC) say('Gold reached the tree! Guide Cyan light too.', 5);
+    else if (!hasG && hasC) say('Cyan reached the tree! Guide Gold light too.', 5);
+    else qTip();
+  } else if (r.light.end) {
+    say('You reached the tree. Light every lantern too!', 12);
+  } else if (r.light.lit.size === r.lamps.length) {
+    say('All lit! Now reach the tree.', 12);
+  } else {
+    qTip();
+  }
+}
+
+function qTick(dt) {
+  const r = run;
+  clock += dt;
+  if (noticeTTL > 0 && (noticeTTL -= dt) <= 0) $('notice').hidden = true;
+  for (const a of r.sparks) { a.x += a.vx * dt; a.y += a.vy * dt; a.vy += 240 * dt; a.life -= dt; }
+  for (const a of r.waves) a.life -= dt;
+  for (const a of r.links) a.life -= dt;
+  for (const n of ['waves', 'sparks', 'links']) r[n] = r[n].filter(p => p.life > 0);
+  if (r.state !== 'live') {
+    if (r.state === 'won' && Math.random() < dt * 6) qBurst(40 + 340 * Math.random(), 80 + 300 * Math.random(), Math.random() < .4 && r.dualGoal ? '#6df7ff' : '#ffed9a', 19);
+    if ((r.wait -= dt) <= 0) { r.state === 'lost' ? failView() : qAdvance(); }
+    return;
+  }
+  r.t += dt;
+  if (r.timeLimit > 0) {
+    r.timeLeft = Math.max(0, r.timeLimit - r.t);
+    const sec = Math.ceil(r.timeLeft);
+    if (sec <= 10 && sec > 0 && sec < r.lastTickSec) { r.lastTickSec = sec; fx('tick'); }
+    if (r.timeLeft <= 0) {
+      qEnd(false, 'Time ran out! Split Gold & Cyan light and watch the shared mirror.', "Time's Up");
+      return;
+    }
+  }
+  qHud();
+}
+
+function qLayout() {
+  const h = $('hud').getBoundingClientRect();
+  const rect = $('phase').getBoundingClientRect();
+  const top = Math.max(h.bottom, rect.bottom) + (H < 515 ? 30 : W < 651 ? 52 : 48);
+  const s = Math.min(W / 425, Math.max(1, H - top - 8) / 620);
+  return { x: (W - s * 420) * .5, y: top + (H - top - 620 * s - 8) * .5, s };
+}
+let geom = null;
+function qPos(e) { const a = geom || qLayout(); return [(e.clientX - a.x) / a.s, (e.clientY - a.y) / a.s]; }
+function qDown(e) {
+  const r = run; if (r.state !== 'live') return;
+  const [x, y] = qPos(e);
+  field.setPointerCapture(e.pointerId); audioOn();
+  if (r.finger) return;
+  const m = boardMetrics(r);
+  r.keyMode = false;
+  r.finger = { id: e.pointerId, x, y, cell: [Math.round((x - m.ox) / m.step), Math.round((y - m.oy) / m.step)] };
+}
+function qUp(e) {
+  const r = run, f = r.finger; if (!f || f.id !== e.pointerId) return;
+  r.finger = null;
+  if (e.type !== 'pointerup' || r.state !== 'live') return;
+  const [x, y] = qPos(e);
+  if (Math.hypot(x - f.x, y - f.y) < 42) turnMirror(r, ...f.cell);
+}
+const vectorKeys = { KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0], KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1] };
+function qKey(e) {
+  const r = run, k = e.code, d = vectorKeys[k], ok = ['Space', 'Enter', 'ShiftLeft', 'ShiftRight', 'KeyX'].includes(k);
+  if (!d && !ok) return;
+  e.preventDefault();
+  if (r.state !== 'live' || e.repeat) return;
+  if (d) {
+    qKeys.add(k);
+    r.keyMode = true;
+    r.focus = [(r.focus[0] + r.cols + d[0]) % r.cols, (r.focus[1] + r.rows + d[1]) % r.rows];
+  } else {
+    turnMirror(r, ...r.focus);
+  }
+}
+
+// =========================================================================
+// ARTWORK & CANVAS RENDERING
+// =========================================================================
+const brass = () => linear(-22, -19, 26, 27, '#ff8030', '#ffe880', '#fff4b2', '#ffb02a', '#cc6211');
+const silver = () => linear(-22, -19, 26, 27, '#5ea7d6', '#e6fbff', '#ffffff', '#8ad6f5', '#2c679c');
+
+const parcel = stamp(76, 79, 3, () => {
+  halo(0, 0, 38, '#ffcf50aa');
+  for (let i of [-1, 1]) {
+    local(0, -14); c.scale(i, 1);
+    shape('M-2 0 Q12 -25 19 -13 Q25 -4 1 -1 Q14 -5 12 -10 Q9 -13 1 0Z', brass(), '#a5441b', 1.4); back();
+  }
+  round(-19, -12, 38, 34, 5, linear(-20, 1, 20, 0, '#b9112e', '#fc5247', '#cb102d')); stroke('#8b2a27', 2);
+  round(-22, -16, 44, 12, 3, linear(0, -16, 0, -5, '#ff9488', '#ff3443', '#ba1437')); stroke('#8c2723', 1.35);
+  round(-5, -17, 10, 39, 1, brass());
+  for (let i of [-14, 12]) spark(i, 6, 4, '#ffdf8e', .13);
+  dot(0, -17, 5, brass()); spark(-18, -12, 6, '#fff6c6');
+});
+
+const fir = stamp(106, 145, 3, () => {
+  round(-8, 23, 16, 35, 5, linear(-9, 23, 8, 24, '#703622', '#cf8444', '#4f2230'));
+  for (let j = 0; j < 3; j++) {
+    local(0, 19 - j * 26, 1 - .14 * j);
+    shape('M-43 14Q-29 2 0 -48Q19 -14 43 14Q42 28 0 21Q-35 28 -43 14Z', linear(0, -49, 0, 23, '#85d9a9', '#0b947a', '#043746'), '#083442', 2.2);
+    shape('M-42 12Q-25 0 0 -49Q22 -10 42 12Q32 25 22 11Q12 21 3 12Q-11 22 -17 11Q-33 21 -42 12Z', linear(0, -49, 0, 14, '#fff', '#c8f9ff', '#74b6e4'), '#dfffff', 1.4);
+    back();
+  }
+});
+
+function xmasTree(x, y, k, on = true, dual = false, goalCols = null) {
+  local(x, y, k);
+  if (dual && goalCols) {
+    const hasG = goalCols.has(0), hasC = goalCols.has(1);
+    c.beginPath(); c.arc(0, 6, 56, Math.PI * .55, Math.PI * 1.45);
+    stroke(hasG ? '#ffd149' : '#ffd14944', hasG ? 7 : 4);
+    c.beginPath(); c.arc(0, 6, 56, -Math.PI * .45, Math.PI * .45);
+    stroke(hasC ? '#42f3ff' : '#42f3ff44', hasC ? 7 : 4);
+    if (hasG) halo(-28, 6, 44, '#ffca3a75');
+    if (hasC) halo(28, 6, 44, '#38ecff75');
+  }
+  if (on) halo(0, 1, 96, dual ? '#b6f6ffbf' : '#ffd34ebf');
+  fir(0, 5);
+  for (let j = 0; j < 3; j++) {
+    for (let i = -1 - j; i <= 1 + j; i++) {
+      const u = i * 11, v = -31 + j * 26 + Math.sin(i * .83) * 4;
+      if (on) halo(u, v, 12, '#ffc552e0');
+      dot(u, v, 4.7, on ? ['#ffcc33', '#ff3039', '#fffad2', '#3dffff'][(i + j + 5) % 4] : '#5075ab');
+    }
+  }
+  if (on) star(0, -60, .98); else { c.globalAlpha = .65; star(0, -60, .78); c.globalAlpha = 1; }
+  back();
+}
+
+function lampAt(x, y, on, k = 1, cyan = false) {
+  local(x, y, k);
+  if (on) halo(0, 0, 50, cyan ? '#32ecffcf' : '#ffd240df');
+  round(-6, -25, 12, 11, 6, cyan ? '#1c4069' : '#4d2841'); stroke(cyan ? '#9ef6ff' : '#fed584', 2.5);
+  round(-15, -17, 30, 37, 9, linear(0, -18, 0, 17,
+    ...(on
+      ? (cyan ? ['#f0ffff', '#3cf2ff', '#0a7ed6'] : ['#fffccc', '#ffbf28', '#ff6522'])
+      : (cyan ? ['#1a4f78', '#0c3059', '#051a38'] : ['#23457a', '#103369', '#061e48']))));
+  stroke(on ? (cyan ? '#c4ffff' : '#ffe189') : (cyan ? '#6edcff' : '#e0ba85'), 2.3);
+  round(-18, -18, 36, 6, 3, cyan ? silver() : brass());
+  round(-18, 14, 36, 7, 3, cyan ? silver() : brass());
+  if (on) {
+    flame(0, 7, .75, clock, cyan);
+    spark(-10, -11, 6, '#fff');
+  } else if (cyan) {
+    local(0, 1); c.globalAlpha = .8;
+    for (let a = 0; a < 3; a++) { local(0, 0, 1, a * Math.PI / 3); line(0, -9, 0, 9, '#88ecff', 2.1); back(); }
+    dot(0, 0, 2.5, '#d8ffff');
+    back();
+  } else {
+    local(0, 0); c.globalAlpha = .65; shape('M0 -8L6 1L0 9L-6 1Z', '#f6c86e'); back();
+  }
+  back();
+}
+
+function iceBlockAt(x, y, k = 1) {
+  local(x, y, k);
+  round(-30, -30, 60, 60, 11, linear(-28, -28, 28, 28, '#90ecff', '#3189d8', '#154494'));
+  stroke('#d6ffff', 2.2);
+  shape('M-22 -24 L4 -24 L-22 4 Z M22 24 L-4 24 L22 -4 Z', '#ffffff48');
+  shape('M-16 -14 L2 -2 L-4 14 M16 -12 L4 2 L14 16', null, '#b8f7ff88', 2.1);
+  spark(-14, -14, 6, '#ffffff', .2);
+  back();
+}
+
+function frostFilterAt(x, y, k = 1) {
+  local(x, y, k);
+  halo(0, 0, 42, '#2beeff77');
+  dot(0, 0, 27, rad(0, 0, 27, '#196f9c88', '#06264d88'));
+  stroke('#6cf6ff', 2.4);
+  local(0, 0, 1, reduced ? 0 : clock * .45);
+  for (let i = 0; i < 6; i++) {
+    local(0, 0, 1, i * Math.PI / 3);
+    line(0, -19, 0, 19, '#bffcff', 2.4);
+    line(0, -13, -5, -17, '#80f4ff', 1.8);
+    line(0, -13, 5, -17, '#80f4ff', 1.8);
+    back();
+  }
+  dot(0, 0, 6, '#ffffff');
+  back();
+  back();
+}
+
+function portalAt(x, y, k = 1) {
+  local(x, y, k);
+  halo(0, 0, 44, '#24f5a877');
+  dot(0, 0, 26, rad(0, 0, 26, '#083b3a', '#0c7c66', '#3bf5b0'));
+  stroke('#b8ffea', 2.6);
+  local(0, 0, 1, reduced ? 0 : -clock * 1.9);
+  for (let i = 0; i < 3; i++) {
+    c.beginPath(); c.arc(0, 0, 17, i * TAU / 3, i * TAU / 3 + 1.2);
+    stroke('#9dffe2', 2.8);
+  }
+  local(0, 0, 1, reduced ? 0 : clock * 2.8);
+  for (let i = 0; i < 2; i++) {
+    c.beginPath(); c.arc(0, 0, 10, i * Math.PI, i * Math.PI + 1.5);
+    stroke('#ffffff', 2.2);
+  }
+  back(); back();
+  spark(Math.cos(clock * 2.4) * 20, Math.sin(clock * 2.4) * 20, 5.5, '#e8fff7');
+  back();
+}
+
+function drawBeamLayers(segs, r) {
+  // Detect overlapping Gold + Cyan segments so both remain distinct and luminous.
+  const segColors = new Map();
+  for (const s of segs) {
+    const a = s.x1.toFixed(2) + ',' + s.y1.toFixed(2);
+    const b = s.x2.toFixed(2) + ',' + s.y2.toFixed(2);
+    const key = a < b ? a + '|' + b : b + '|' + a;
+    segColors.set(key, (segColors.get(key) || 0) | (1 << s.col));
+  }
+  const styles = [
+    [['#ffb32e30', 18], ['#ffc3376a', 10], ['#ffb126', 5.5], ['#ffffd4', 2.6]],
+    [['#18d8ff34', 18], ['#3cf2ff74', 10], ['#1ee8ff', 5.5], ['#e8ffff', 2.6]]
+  ];
+  const m = boardMetrics(r);
+  for (const col of [0, 1]) {
+    const colSegs = segs.filter(s => s.col === col);
+    if (!colSegs.length) continue;
+    for (const [strokeStyle, lw] of styles[col]) {
+      c.beginPath();
+      for (const s of colSegs) {
+        const a = s.x1.toFixed(2) + ',' + s.y1.toFixed(2);
+        const b = s.x2.toFixed(2) + ',' + s.y2.toFixed(2);
+        const key = a < b ? a + '|' + b : b + '|' + a;
+        const dual = segColors.get(key) === 3;
+        let [px1, py1] = tile(r, s.x1, s.y1);
+        let [px2, py2] = tile(r, s.x2, s.y2);
+        if (dual) {
+          const dx = px2 - px1, dy = py2 - py1, len = Math.hypot(dx, dy) || 1;
+          const off = (col === 0 ? -3.2 : 3.2) * m.k;
+          px1 += -dy / len * off; py1 += dx / len * off;
+          px2 += -dy / len * off; py2 += dx / len * off;
+        }
+        c.moveTo(px1, py1); c.lineTo(px2, py2);
+      }
+      stroke(strokeStyle, lw * Math.max(.84, m.k));
+    }
+    const t = reduced ? .5 : (clock * 2.5) % 1;
+    for (const s of colSegs) {
+      const [px, py] = tile(r, mix(s.x1, s.x2, t), mix(s.y1, s.y2, t));
+      spark(px, py, 5.2 * m.k, col === 1 ? '#e2ffff' : '#ffffff');
+    }
+  }
+}
+
+function paintMaze(r) {
+  const { segs, lit, hitMirrors, goalCols, pass } = r.light;
+  const bm = boardMetrics(r);
+  const k = bm.k;
+
+  // Ornate wooden-gilded puzzle frame
+  round(9, 60, 402, 489, 26, linear(11, 61, 410, 508, r.dualGoal ? '#4c2c66' : '#9c4634', r.dualGoal ? '#2b1b4a' : '#732238', '#251336'));
+  stroke(r.dualGoal ? '#221038' : '#5e1633', 5);
+  stroke(brass(), 2.7);
+  for (const side of [-1, 1]) {
+    const y = side < 0 ? 70 : 539;
+    for (let i = 0; i < 17; i++) {
+      const x = 24 + i * 22.95;
+      const bulbCol = r.dualGoal && i % 2 ? '#5df4ff' : (i % 2 ? '#feaa41' : '#fff2aa');
+      dot(x, y, 3, bulbCol);
+      if (i % 2 === 0) halo(x, y, 14, r.dualGoal && i % 4 === 2 ? '#4df3ff70' : '#ffce5685');
+    }
+  }
+
+  // Grid tiles
+  const cellR = bm.step * .48;
+  for (let y = 0; y < r.rows; y++) {
+    for (let x = 0; x < r.cols; x++) {
+      const [u, v] = tile(r, x, y);
+      round(u - cellR, v - cellR + 1, cellR * 2, cellR * 2, 11 * k, '#071633');
+      round(u - cellR + 1, v - cellR + 1, cellR * 2 - 2, cellR * 2 - 4, 10 * k,
+        linear(u, v - cellR, u, v + cellR, ...((x + y) % 2 ? ['#24528b', '#102d55'] : ['#144676', '#0c2349'])));
+      stroke('#6493bf9e', 1.2);
+      spark(u, v, 4.3 * k, '#91cbff30', .54);
+    }
+  }
+
+  // Subtle dashed portal tether
+  for (const [a, b] of r.portals) {
+    const [ax, ay] = tile(r, a[0], a[1]), [bx, by] = tile(r, b[0], b[1]);
+    c.save(); c.setLineDash([5, 7]); c.globalAlpha = .25;
+    line(ax, ay, bx, by, '#52f8bc', 2);
+    c.restore();
+  }
+
+  // Beams
+  drawBeamLayers(segs, r);
+
+  // Linked group flash arcs
+  for (const lk of r.links) {
+    const p = lk.life / lk.time;
+    c.save(); c.globalAlpha = p * .85; c.beginPath();
+    lk.pts.forEach(([px, py], i) => c[i ? 'lineTo' : 'moveTo'](px, py));
+    if (lk.pts.length > 2) c.closePath();
+    stroke(lk.color, 3.2 * p + 1);
+    c.restore();
+  }
+
+  // Static elements: Ice blocks, Frost filters, Aurora portals
+  for (const [bx, by] of r.blocks) iceBlockAt(...tile(r, bx, by), k);
+  for (const [fx0, fy0] of r.filters) frostFilterAt(...tile(r, fx0, fy0), k);
+  for (const [a, b] of r.portals) {
+    portalAt(...tile(r, a[0], a[1]), k);
+    portalAt(...tile(r, b[0], b[1]), k);
+  }
+
+  // Interactive Mirrors & Splitter Prisms
+  r.mirrors.forEach((m, idx) => {
+    const [x, y] = tile(r, m.x, m.y);
+    local(x, y, k);
+    const activeBeam = hitMirrors.has(idx);
+    const t = clamp((clock - m.flip) * 6);
+    const ang = (m.diag ? 1 : -1) * (.7854 - 1.571 * (1 - t) ** 2);
+
+    if (m.prism) {
+      // Diamond Splitter Prism
+      halo(0, 0, 34, activeBeam ? '#68f4ff88' : '#7ae8ff33');
+      dot(0, 0, 29, rad(-4, -10, 44, '#245d8a', '#162552'));
+      stroke('#9ef9ff', 2.1);
+      // Diamond prism bezel
+      local(0, 0, 1, ang);
+      round(-29, -7, 58, 14, 5, linear(-28, -7, 28, 7, '#fff4a8', '#ffffff', '#6ef6ff', '#d4a6ff'));
+      stroke(activeBeam ? '#ffe878' : '#e6ffff', 2);
+      // Central prism diamond gem
+      shape('M0 -13 L11 0 L0 13 L-11 0 Z', linear(0, -13, 0, 13, '#ffffff', '#8af8ff', '#ffd966'), '#ffffff', 1.6);
+      for (let i of [-25, 25]) { round(i - 4, -8, 8, 16, 3, silver()); stroke('#2c6b9c', 1.2); }
+      back();
+    } else {
+      const baseCols = m.group === 1 ? ['#6f369a', '#341455'] : m.group === 2 ? ['#9c2c58', '#4d102a'] : ['#256783', '#082544'];
+      const rimCol = m.group === 1 ? '#e7a5ff' : m.group === 2 ? '#ff99bd' : '#5eabb5';
+      const barCols = m.group === 1 ? ['#fff', '#ffc1ff', '#8f42ff'] : m.group === 2 ? ['#fff', '#ffc2d9', '#e63974'] : ['#fff', '#a4faff', '#269ed0'];
+      dot(0, 0, 29, rad(-4, -10, 44, ...baseCols)); stroke(rimCol, 1.8);
+      if (m.group === 1) {
+        for (let s of [-1, 1]) { dot(s * 23, -22, 5.5, '#ce6cff'); spark(s * 23, -22, 4.8, '#fff'); }
+        dot(0, 24, 5, '#ce6cff'); spark(0, 24, 4.2, '#fff');
+      } else if (m.group === 2) {
+        for (let s of [-1, 1]) { dot(s * 23, -22, 5.5, '#ff6499'); spark(s * 23, -22, 4.8, '#fff'); }
+      }
+      local(0, 0, 1, ang);
+      round(-30, -7, 60, 14, 5, linear(0, -7, 0, 7, ...barCols));
+      stroke(activeBeam ? '#ffe682' : '#edffff', 1.7);
+      for (let i of [-26, 26]) { round(i - 4, -9, 8, 18, 3, brass()); stroke('#9d5c22', 1.3); }
+      shape('M-11 4L-4 -5H5L-2 4Z M3 4L9 -5H13L7 4Z', '#fff9');
+      back();
+    }
+    back();
+  });
+
+  // Lanterns
+  r.lamps.forEach((a, i) => lampAt(...tile(r, a[0], a[1]), lit.has(i), k, a[2] === 1));
+
+  // Goal Christmas Tree
+  xmasTree(...tile(r, ...r.goal), .52 * k, pass, r.dualGoal, goalCols);
+
+  // Start Star Emitter
+  const [sx, sy] = tile(r, r.start, r.rows - 1);
+  local(sx, sy, k);
+  halo(0, 0, 44, '#ffcb4bbf'); dot(0, 0, 22, brass()); dot(0, 0, 17, '#b24811'); star(0, 0, .92);
+  shape('M-6 -22L0 -32L6 -22Z', '#ffeb87');
+  back();
+
+  // Keyboard Focus Box
+  if (r.keyMode) {
+    const [fx1, fy1] = tile(r, ...r.focus);
+    round(fx1 - cellR + 1, fy1 - cellR + 1, cellR * 2 - 2, cellR * 2 - 2, 11 * k, '#ffed8630');
+    stroke('#fff8b6', 3);
+  }
+
+  const caption = pass ? 'Tree lit!' : r.k === 3 ? 'Gold + Frost Cyan → Center Tree' : r.k === 2 ? 'Linked mirrors' : 'Tap a mirror to turn it';
+  text(caption, 210, 584, r.k === 3 ? 17 : 19, '#fff3b7', '#351932', 4);
+}
+
+function drawMission() {
+  const r = run;
+  sky(r.k === 3 ? 5 : 3, clock, r.t * 43);
+  geom = qLayout();
+  local(geom.x, geom.y, geom.s);
+  paintMaze(r);
+  for (const a of r.waves) {
+    const p = a.life / a.time; c.globalAlpha = p;
+    dot(a.x, a.y, (1 - p * p) * a.d, a.color + '15'); stroke(a.color, 3 * p + .8);
+  }
+  for (const a of r.sparks) {
+    c.globalAlpha = Math.min(a.life * 3, 1);
+    if (a.d < 4) dot(a.x, a.y, a.d, a.color);
+    else spark(a.x, a.y, a.d * 1.36, a.color, a.life * 4);
+  }
+  c.globalAlpha = 1;
+  back();
+}
+
+const mascot = new Image(); mascot.src = 'deer-f26299635cf4.webp';
+let logoArt = null;
+function logoStamp() {
+  const [ink, depth, top, base] = info.colors;
+  return stamp(678, 302, 3, () => {
+    for (const [i, word] of info.words.entries()) {
+      const chars = word.toUpperCase().split('');
+      c.font = '400 132px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+      let total = chars.reduce((n, ch) => n + c.measureText(ch).width + 1, 0);
+      const k = Math.min(i === 0 ? 1 : 1.09, (i ? 500 : 598) / total);
+      const w = total * k, y = i === 0 ? -46 : 60;
+      const letters = []; let x = -w / 2;
+      for (let j = 0; j < chars.length; j++) {
+        const ch = chars[j], sz = k * (c.measureText(ch).width + 1), mx = x + sz / 2, v = mx / (w * .5);
+        letters.push([ch, mx, y + v * v * (i === 0 ? 19 : 9) + Math.sin(1.8 * j) * 1.5, v * .095 + .035 * Math.cos(j * 1.91)]);
+        x += sz;
+      }
+      const layer = (off, width, col, solid = false) => {
+        for (const [ch, u, v, rot] of letters) {
+          local(u, v + off, k, rot);
+          if (solid) { c.fillStyle = col; c.fillText(ch, 0, 0); }
+          else { c.strokeStyle = col; c.lineWidth = width; c.strokeText(ch, 0, 0); }
+          back();
+        }
+      };
+      layer(12, 26, depth); layer(5, 26, '#e4811c'); layer(2, 24, '#fff4aa'); layer(1, 19, '#ffb128'); layer(3, 15, depth); layer(-1, 13, ink);
+      layer(3, 4, base); layer(-1, 2, '#fffee4');
+      layer(0, 0, i === 0 ? linear(0, y - 58, 0, y + 61, '#fff', '#fffdeb', '#ffefb7', '#f7b855') : linear(0, y - 54, 0, y + 48, '#fff29b', '#ffdb42', '#ffab05', '#fa7110'), true);
+      if (i === 0) {
+        for (const idx of [0, Math.floor(chars.length * .58), chars.length - 1]) {
+          let [ch, u, v, ang] = letters[idx]; if (ch === ' ') continue;
+          local(u, v - 47 * k, k * .93, ang - .05);
+          shape('M-29 1Q-30 -8 -18 -8Q-10 -17 7 -12Q27 -14 29 -4Q36 6 20 4L16 10Q12 12 11 5Q2 1 -8 5Q-20 9 -29 1Z', linear(0, -10, 0, 9, '#fff', '#e2fbff', '#8fdaff'), '#ffffff', 1.6); back();
+        }
+      }
+    }
+    for (let d of [-1, 1]) { local(d * Math.min(284, info.words[1].length * 40 + 40), 64, 1, .19 * d); star(0, 0, 1.05); spark(17, -20, 8, '#fff'); back(); }
+  });
+}
+Promise.all([document.fonts.load('400 70px Lilita'), document.fonts.load('800 20px Hop')]).then(() => { logoArt = logoStamp(); });
+
+function fawn(x, y, h, angle = 0, dir = 1) {
+  if (!mascot.naturalWidth) return;
+  const w = h * mascot.naturalWidth / mascot.naturalHeight;
+  local(x, y, 1, angle); c.scale(dir, 1);
+  c.shadowColor = '#10092866'; c.shadowBlur = 12; c.shadowOffsetY = 8;
+  c.drawImage(mascot, -w * .5, -h * .5, w, h); back();
+}
+
+function coverArt(t) {
+  const d = Math.sin(2.6 * t);
+  halo(0, 0, 236, '#ff66f466');
+  // Dual-color cover ray showcasing both Gold and Aurora Cyan!
+  const goldRay = [[-196, 76], [-196, -43], [10, -43]];
+  const cyanRay = [[10, -43], [153, -43], [153, 78], [25, 78], [25, -80]];
+  for (const [w, k] of [[17, '#ff9b365a'], [7, '#ffbb24'], [3, '#fff7b9']]) {
+    c.beginPath(); goldRay.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y)); stroke(k, w);
+  }
+  for (const [w, k] of [[17, '#1ee8ff55'], [7, '#3df2ff'], [3, '#e4ffff']]) {
+    c.beginPath(); cyanRay.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y)); stroke(k, w);
+  }
+  for (const [x, y, a] of [[-196, -43, -.79], [153, -43, .79], [153, 78, -.79]]) {
+    local(x, y, 1, a); dot(0, 0, 34, '#0a3965'); stroke('#deb8ff', 3);
+    round(-34, -8, 68, 16, 6, linear(0, -7, 0, 7, '#fff', '#78faff', '#0475c8')); stroke('white', 1.5);
+    for (let u of [-31, 31]) round(u - 5, -11, 10, 22, 3, brass()); back();
+  }
+  lampAt(-196, 76, true, 1, false);
+  lampAt(96, -43, true, 1, true);
+  xmasTree(10, 11, 1.75, true);
+  fawn(-99, 35 + d * 4, 177, -.11);
+  for (let i of [-1, 1]) { local(i * 48, 98, .94, i * .093); parcel(0, 0); back(); }
+  for (let i = 0; i < 14; i++) {
+    const [u, v, k] = powder[i], x = Math.cos(i * 2.44) * (180 + 50 * u), y = Math.sin(i * 2.44) * (99 + 26 * v);
+    spark(x, y, 4 + 5 * k + Math.sin(i + t * 3) * 2, i % 2 ? '#c4ffff' : '#fff7c0', t * .44);
+  }
+}
+
+function titleScreen(t) {
+  if (reduced) t = 0;
+  sky(3, t);
+  const tiny = H <= 515 && W > H, phone = W / H < .78;
+  const logoScale = Math.min(W / 692, H / (tiny ? 1040 : 914));
+  const coverScale = Math.min(W / 498, H / (tiny ? 850 : 817));
+  if (logoArt) logoArt(W / 2, H * (phone ? .263 : tiny ? .188 : .2), logoScale);
+  local(W / 2, H * (phone ? .537 : tiny ? .534 : .531), coverScale);
+  coverArt(t); back();
+}
+
+field.addEventListener('pointerdown', e => { if (e.button === 0 && active()) { e.preventDefault(); qDown(e); } });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) field.addEventListener(ev, e => { if (active()) qUp(e); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || panel) return;
+  if (mode === 'home') {
+    if (!e.repeat && ['Space', 'Enter'].includes(e.code) && !e.target.matches('button')) { e.preventDefault(); start(); }
+    return;
+  }
+  if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); if (!e.repeat) pause(); return; }
+  if (e.code === 'KeyR' && !e.repeat) { e.preventDefault(); start(run.k); return; }
+  if (e.target === field || e.target === document.body) qKey(e);
+});
+window.addEventListener('keyup', e => qKeys.delete(e.code));
+function away() { if (active()) pause(); qClear(); if (soundCtx?.state === 'running') soundCtx.suspend().catch(() => {}); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) away(); else lastFrame = performance.now(); });
+window.addEventListener('blur', away);
+window.addEventListener('resize', () => { size(); geom = null; });
+
+function frame(t) {
+  const dt = clamp((t - lastFrame) / 1000, 0, .085); lastFrame = t; requestAnimationFrame(frame);
+  if (panel && t - lastPaint < 200) return;
+  if (!panel) { if (mode === 'play') qTick(dt); else idleT += dt; scoreMusic(); }
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (mode === 'home') titleScreen(idleT); else drawMission();
+  lastPaint = t;
+}
+size(); home(); soundIcon(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
