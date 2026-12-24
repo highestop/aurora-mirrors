@@ -6,192 +6,377 @@
   <title>Aurora Mirrors — Solstice Prism</title>
   <style>
 :root {
-      --bg:      #fafaf7;
-      --surface: #ffffff;
-      --fg:      #1a1916;
-      --muted:   #6b6964;
-      --border:  #e8e5df;
-      --accent:  #c96442;
-      --accent-soft: color-mix(in oklch, var(--accent) 14%, transparent);
-      --fg-soft:     color-mix(in oklch, var(--fg) 6%, transparent);
-      --font-display: 'Iowan Old Style', 'Charter', Georgia, 'Times New Roman', serif;
-      --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      --font-mono:    ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-      --fs-h1: clamp(44px, 6vw, 76px);
-      --fs-h2: clamp(32px, 4vw, 48px);
-      --fs-h3: 22px;
-      --fs-lead: 19px;
-      --fs-body: 16px;
-      --fs-meta: 13px;
-      --gap-xs: 8px;
-      --gap-sm: 12px;
-      --gap-md: 20px;
-      --gap-lg: 32px;
-      --gap-xl: 56px;
-      --gap-2xl: 96px;
-      --container: 1120px;
-      --gutter: 32px;
-      --radius: 10px;
-      --radius-lg: 16px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: var(--font-body);
-      font-size: var(--fs-body);
-      line-height: 1.55;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-    }
-    img, svg { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; }
-    p { text-wrap: pretty; }
-    h1, h2, h3, h4 { text-wrap: balance; }
-
-    .container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-    .section { padding-block: clamp(48px, 8vw, var(--gap-2xl)); }
-    .row { display: flex; align-items: center; gap: var(--gap-md); }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: var(--radius); border: 1px solid transparent;
-      font-size: 15px; font-weight: 500; letter-spacing: -0.005em;
-      transition: transform 0.05s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn:active { transform: translateY(1px); }
-    .hero { padding-block: clamp(80px, 12vw, 160px); }
-    .hero-center { text-align: center; max-width: 32ch; margin-inline: auto; }
-    .hero-cta { display: inline-flex; gap: var(--gap-sm); flex-wrap: wrap; }
-    .hero-center .hero-cta { justify-content: center; }
-
-    :root{--red:#de3226;--gold:#ffc449;--edge:#fff2b9;--brown:#763527;--ink:#3a2630;--panel:#fff6d9;--safe:max(18px,env(safe-area-inset-top));--side:max(18px,env(safe-area-inset-left));--shade:0 3px 6px #071d4a70;--logo:min(71vh,75vw);--d:min(34vh,39vw);--ui:clamp(46px,6vh,56px)}
-*{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body,#content{width:100%;height:100%;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;touch-action:none}
-#content{isolation:isolate}
-body{font-family:Hop,'PingFang SC',system-ui,sans-serif;font-weight:700;background:#102958;color:white}
-[hidden]{display:none!important}
-button{cursor:pointer;color:inherit;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;font-weight:700;white-space:nowrap;touch-action:manipulation;transition:filter .18s,transform .16s}
-button:focus-visible{outline:3px solid #70fff4;outline-offset:5px}
-button:disabled{cursor:default}
-@media (hover:hover){button:not(:disabled,#field):hover{filter:brightness(1.12);transform:translateY(-2px)}}
-button:not(:disabled,#field):active,.btn.btn-primary:active{transform:translateY(3px) scale(.97);filter:brightness(.97)}
-button svg,#copy svg,#stats svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#scene,#field,#home{position:absolute;inset:0;width:100%;height:100%;border:0;touch-action:none;outline:none}
-#field{cursor:pointer;z-index:1}
-#home{pointer-events:none;padding:0;margin:0}
-#home .container{padding:0}
-#hud{position:absolute;inset:var(--safe) var(--side) auto;pointer-events:none;gap:8px;z-index:5;align-items:flex-start;height:var(--ui)}
-#hud button,#home button{pointer-events:auto}
-#best,.round,#choose,#stats,#phase{background:linear-gradient(170deg,#163662d9,#071b41db);color:#fff0c3;box-shadow:0 3px 0 #08132d77,inset 0 1px 0 #ffffff2e,var(--shade);border:1.5px solid #a5dfff88;backdrop-filter:blur(10px)}
-#best,#stats{height:var(--ui);padding:0 19px 0 13px;display:flex;gap:7px;align-items:center;justify-content:center;border-radius:28px;font-size:clamp(16px,2.25vh,21px);font-weight:900;letter-spacing:.02em;text-shadow:0 2px 1px #081324;color:white;white-space:nowrap;font-variant-numeric:tabular-nums}
-#best svg{height:64%;width:calc(var(--ui)*.64);flex:none;filter:drop-shadow(0 2px 0 #8e3911)}
-#tools{display:flex;gap:10px}
-.round{border-radius:50%;width:var(--ui);height:var(--ui)}
-.round svg{width:52%;height:52%}
-#home .hero-center,#home h1{max-width:none}
-#actions{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;top:76%;display:flex;gap:clamp(16px,2.8vh,28px);flex-direction:column;align-items:center}
-#actions .hero-cta{white-space:nowrap;flex-wrap:nowrap}
-.btn.btn-primary{background:linear-gradient(#ff6251 0%,#fa3832 36%,#d71922 78%,#e52b22);font-family:inherit;font-weight:900;letter-spacing:.065em;position:relative;isolation:isolate;border-radius:999px;color:#fffada;text-shadow:0 .09em .02em #a70812,0 .14em .13em #bd1604;border:2px solid #fff3a8;box-shadow:0 0 0 3px #ed8c27,0 5px 0 3px #93231b,0 8px 0 3px #5c1e2380,0 12px 22px #32113373,inset 0 3px 0 #ffac75,inset 0 -5px 0 #ae1514,inset 0 0 0 2px #ff6041;line-height:1.2}
-.btn.btn-primary:before{content:'';position:absolute;inset:5% 9% 59%;border-radius:100% 100% 80% 80%/140% 140% 58% 58%;background:linear-gradient(#fffc,#fff0);opacity:.25;z-index:-1}
-#start{font:400 clamp(24px,min(4.9vh,8.6vw),46px)/1 Lilita,sans-serif;letter-spacing:.022em;height:clamp(59px,min(9.1vh,14vw),96px);width:max(222px,min(33vh,64vw));padding:0;gap:.45em;justify-content:center}
-#start svg{width:.88em;height:.95em;filter:drop-shadow(0 3px 0 #951312)}
-#choose{font-size:clamp(15px,2.1vh,20px);letter-spacing:0;white-space:nowrap;min-height:42px;padding:.5em 1.3em;gap:9px;border-radius:28px}
-#choose svg{height:1.17em;width:1.17em}
-#stats{gap:13px;color:#fff6d8;padding:0 18px}
-#stats span{display:flex;gap:5px;align-items:center}
-#stats svg,.marks svg.full{color:var(--gold);filter:drop-shadow(0 1px #b7570c)}
-#stats.low #height{color:#ffd074}
-#phase{position:absolute;left:50%;transform:translateX(-50%);min-width:118px;border-radius:50px;padding:0 18px;height:var(--ui);display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;line-height:1;font-size:15px;letter-spacing:0;font-variant-numeric:tabular-nums;transition:border-color .25s,box-shadow .25s,background .25s}
-#phase.warn{border-color:#ffd066;color:#ffe694;background:linear-gradient(170deg,#52381ad9,#2d1807db)}
-#phase.danger{border-color:#ff7b7b;color:#ffd0d0;background:linear-gradient(170deg,#6e1c2ad9,#3b0914db);animation:pulseWarn .9s ease-in-out infinite}
-@keyframes pulseWarn{0%,100%{box-shadow:0 3px 0 #35091199,0 0 12px #ff546888}50%{box-shadow:0 3px 0 #35091199,0 0 22px #ff5468dd}}
-.timerPill{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:#8cf9ff;padding-left:6px;border-left:1.5px solid #ffffff38}
-#phase.warn .timerPill{color:#ffe17a}
-#phase.danger .timerPill{color:#ff9c9c}
-
-#notice{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;color:#fffde2;text-align:center;z-index:2;background:none;letter-spacing:0;font-size:clamp(15px,2.3vh,20px);padding:0 5px;text-shadow:0 2px 2px #102447,0 0 8px #00172f,0 0 4px #00172f;white-space:normal;text-wrap:balance;width:max-content;max-width:94vw;line-height:1.18;top:calc(var(--safe) + var(--ui) + 12px)}
-@keyframes appear{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
-
-#dialog{overflow:visible;color:var(--ink);text-align:center;margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none;width:min(440px,92vw);touch-action:pan-y}
-#dialog::backdrop{background:#030b27a6;backdrop-filter:blur(7px)}
-#paper{max-height:min(90vh,90dvh);position:relative;overflow:auto;overscroll-behavior:none;touch-action:pan-y;scrollbar-width:none;background:linear-gradient(145deg,#fffcef,#fff1cd);padding:30px 24px 24px;border:3px solid #fff4c8;border-radius:32px;box-shadow:0 0 0 4px #cb662f,0 0 0 6px #ffd98a,0 8px 0 5px #942d24,0 17px 30px #0c142895,inset 0 0 0 2px #f3bb6e}
-#dialog[open] #paper{animation:appear .2s both}
-#dialog button{touch-action:manipulation}
-#close{position:absolute;right:13px;top:12px;width:40px;height:40px;color:var(--brown);background:#d9a25629;border-radius:55%;z-index:1}
-#headline,#copy .btn{font-family:Lilita,sans-serif;letter-spacing:.012em;font-weight:400}
-#headline{font-size:clamp(24px,3.8vh,32px);color:#a72f21;text-shadow:0 2px #ffdd8c;margin:0 0 16px;padding:0 24px}
-#copy p{font-weight:500;line-height:1.45;font-size:15px;margin:9px auto;color:#724037}
-#copy p b{color:#9b281b}
-#copy .btn{width:87%;justify-content:center;font-size:24px;min-height:52px;margin:16px auto 12px}
-#copy .levels{display:grid;gap:7px;margin-top:10px}
-.levels button{border:1px solid #f3ca8b;border-radius:15px;padding:9px 12px;background:#fffefa9c;gap:10px;font-size:16px;color:#652e26;justify-content:flex-start;box-shadow:0 2px #eec488;text-align:left}
-.levels button em{font:900 18px/1.1 Hop;display:grid;place-items:center;border-radius:40%;width:37px;height:37px;flex:none;background:linear-gradient(#53b393,#0a765e);color:white;box-shadow:inset 0 -3px #044c3c45;text-shadow:0 1px #08442a}
-.levels button.pick{border-color:#df671a;background:#ffe6ac;box-shadow:0 2px #dd8035}
-.levels button.pick em{background:linear-gradient(#ff6b3a,#c9271c);box-shadow:inset 0 -3px #84231944}
-.levels button.expert{border-color:#8b5cf6;background:linear-gradient(135deg,#fff8ee,#f3e8ff);box-shadow:0 2px #b684e8}
-.levels button.expert.pick{border-color:#a855f7;background:linear-gradient(135deg,#ffe9b8,#ebd5ff);box-shadow:0 2px #9333ea}
-.levels button.expert em{background:linear-gradient(145deg,#8b5cf6,#3b1d85);box-shadow:inset 0 -3px #220c5666}
-.levels button>svg,.marks,.suffix{margin-left:auto}
-.marks{display:inline-flex;gap:4px;color:#dbc7a2}.marks svg{width:18px!important;height:18px!important}
-#copy .course{display:grid;gap:2px;text-align:left;font-size:16px;line-height:1.25;letter-spacing:0}
-.course small{font-size:12px;letter-spacing:0;color:#856349;font-weight:600}
-.levels button.expert .course small{color:#6a32a8}
-.panelText{text-align:left;padding:2px 5px}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:10px 0;padding:10px 12px;border-radius:14px;background:#f7e5bc88;border:1px solid #ecc684;font-size:13px;line-height:1.3;color:#5a2d24;text-align:left}
-.legend div{display:flex;align-items:flex-start;gap:6px}
-.dot{width:11px;height:11px;border-radius:50%;flex:none;margin-top:3px;box-shadow:0 1px 2px #0004}
-.minors{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
-.minors button{font-size:15px;color:#7d3926;min-height:39px;border-radius:999px;padding:0 14px;background:#e5b15440}
-.prize{margin:3px auto 6px;display:grid;place-items:center}
-.prize svg{width:76px!important;height:76px!important;color:#ffb92e;stroke-width:0!important;filter:drop-shadow(0 4px #b85b19) drop-shadow(0 3px 8px #ffc851)}
-#copy .rating{margin:14px auto 8px}
-#copy .rating svg{width:42px!important;height:42px!important}
-.voyage #stats{letter-spacing:0;gap:10px;font-size:clamp(14px,2.15vh,18px)}
-.voyage #stats svg{fill:none;stroke-width:2.4;stroke:currentColor}
-.voyage #notice{animation:none}
-#home h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-#stats,#best,#phase,#notice{letter-spacing:0;font-variant-numeric:tabular-nums}
-
-@font-face{font-family:Lilita;src:url('lilita-94c16be193a1.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Hop;src:url('nunito-9e6c7f1f1608.woff2') format('woff2');font-weight:100 1000;font-display:swap}
-body,button{font-family:Hop,sans-serif}
-
-@media(max-aspect-ratio:4/5){
- :root{--logo:min(90vw,62vh);--d:min(34vh,57vw);--ui:45px;--side:max(14px,env(safe-area-inset-left));--safe:max(15px,env(safe-area-inset-top))}
- #start{font-size:clamp(23px,min(3.6vh,6.8vw),35px);height:clamp(58px,8vh,78px);width:min(63vw,300px)}
- #actions{top:76.5%;gap:clamp(16px,2.5vh,22px)}
+  --bg: #102958;
+  --gold: #ffc449;
+  --brown: #763527;
+  --ink: #3a2630;
+  --safe: max(18px, env(safe-area-inset-top));
+  --side: max(18px, env(safe-area-inset-left));
+  --shade: 0 3px 6px #071d4a70;
+  --ui: clamp(44px, 5.8vh, 54px);
 }
-@media(max-width:650px){
- #stats{gap:7px;font-size:14px;padding:0 10px}#stats svg{width:17px;height:17px}#stats span{gap:2px}
- #phase{font-size:13px;top:calc(var(--ui) + 9px);height:31px;min-width:0;padding:0 14px;border-radius:14px}
- .voyage #notice{top:calc(var(--safe) + var(--ui) + 49px);font-size:clamp(13px,3.95vw,16px)}
- #best{padding:0 13px 0 11px;font-size:15px}
- .legend{grid-template-columns:1fr}
+*, *::before, *::after { box-sizing: border-box; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+html { -webkit-text-size-adjust: 100%; }
+html, body, #content { width: 100%; height: 100%; overflow: hidden; position: fixed; inset: 0; overscroll-behavior: none; touch-action: none; }
+#content { isolation: isolate; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+  font-family: Hop, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
-@media(max-height:680px){
- #paper{padding:19px 14px 15px}#headline{font-size:23px;margin:0 0 10px}.levels button{padding:6px 9px;font-size:15px}.levels button em{height:30px;width:30px;font-size:15px}#copy p{font-size:14px;margin:6px auto}#close{top:9px;right:10px;width:34px;height:34px}#copy .levels{gap:6px}
- #actions{top:75%;gap:14px}#choose{min-height:36px;font-size:14px}#start{height:53px;font-size:22px}
+img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: filter .18s, transform .16s;
 }
-@media(max-height:515px) and (orientation:landscape){
- :root{--ui:38px;--safe:10px;--side:12px;--logo:72vh;--d:39vh}
- #actions{top:79%;flex-direction:row;gap:20px}
- #start{width:167px;height:clamp(38px,11vh,52px);font-size:23px}#choose{min-height:33px}
- .voyage #phase{top:0;min-width:86px;height:35px;padding:0 10px;font-size:12px}
- .voyage #notice{top:53px;font-size:13px}
- .voyage #stats{font-size:12px;padding:0 8px;gap:6px}
- #best{font-size:14px;padding:0 10px}
+button:focus-visible { outline: 3px solid #70fff4; outline-offset: 4px; }
+button:disabled { cursor: default; }
+@media (hover: hover) { button:not(:disabled, #field):hover { filter: brightness(1.12); transform: translateY(-2px); } }
+button:not(:disabled, #field):active, .btn.btn-primary:active { transform: translateY(3px) scale(.97); filter: brightness(.97); }
+button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+#scene, #field, #home { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; touch-action: none; outline: none; }
+#field { cursor: pointer; z-index: 1; }
+#home { pointer-events: none; }
+#home h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; margin: 0; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#hud { position: absolute; inset: var(--safe) var(--side) auto; pointer-events: none; z-index: 5; align-items: flex-start; height: var(--ui); }
+#hud button, #home button { pointer-events: auto; }
+
+#best, .round, #choose, #stats, #phase, .langSwitch {
+  background: linear-gradient(170deg, #163662d9, #071b41db);
+  color: #fff0c3;
+  box-shadow: 0 3px 0 #08132d77, inset 0 1px 0 #ffffff2e, var(--shade);
+  border: 1.5px solid #a5dfff88;
+  backdrop-filter: blur(10px);
 }
-@media(max-width:370px){
- #copy .levels .course{font-size:14px}#copy .levels .course small{font-size:11px}
- #best{font-size:14px;padding:0 10px}#stats{font-size:13px!important;padding:0 7px;gap:6px!important}
+#best, #stats {
+  height: var(--ui);
+  padding: 0 17px 0 13px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  font-size: clamp(15px, 2.15vh, 20px);
+  font-weight: 900;
+  text-shadow: 0 2px 1px #081324;
+  color: white;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
-@media(max-height:530px){.prize{display:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+#best svg { height: 64%; width: calc(var(--ui) * .64); flex: none; filter: drop-shadow(0 2px 0 #8e3911); }
+#tools { display: flex; align-items: center; gap: 9px; }
+.round { border-radius: 50%; width: var(--ui); height: var(--ui); }
+.round svg { width: 52%; height: 52%; }
+
+.langSwitch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  height: var(--ui);
+  gap: 2px;
+}
+.langSwitch button {
+  height: 100%;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #c9dff8;
+  transition: background .16s, color .16s;
+}
+.langSwitch button[aria-pressed="true"] {
+  background: #ffe08a;
+  color: #2d1836;
+  box-shadow: 0 1px 3px #05112866;
+}
+.langSwitch button:hover { transform: none; }
+.modalLang {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: #e7c58044;
+  border: 1px solid #e1b86d;
+  gap: 2px;
+  margin: 0 auto 10px;
+}
+.modalLang button {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #7c4430;
+}
+.modalLang button[aria-pressed="true"] {
+  background: #b93b26;
+  color: #fff8df;
+}
+.modalLang button:hover { transform: none; }
+
+#actions {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  top: 76%;
+  display: flex;
+  gap: clamp(14px, 2.5vh, 24px);
+  flex-direction: column;
+  align-items: center;
+}
+.hero-cta { display: inline-flex; justify-content: center; white-space: nowrap; }
+.btn.btn-primary {
+  background: linear-gradient(#ff6251 0%, #fa3832 36%, #d71922 78%, #e52b22);
+  font-weight: 900;
+  letter-spacing: .04em;
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  color: #fffada;
+  text-shadow: 0 .09em .02em #a70812, 0 .14em .13em #bd1604;
+  border: 2px solid #fff3a8;
+  box-shadow: 0 0 0 3px #ed8c27, 0 5px 0 3px #93231b, 0 8px 0 3px #5c1e2380, 0 12px 22px #32113373, inset 0 3px 0 #ffac75, inset 0 -5px 0 #ae1514, inset 0 0 0 2px #ff6041;
+  line-height: 1.2;
+}
+.btn.btn-primary:before {
+  content: '';
+  position: absolute;
+  inset: 5% 9% 59%;
+  border-radius: 100% 100% 80% 80% / 140% 140% 58% 58%;
+  background: linear-gradient(#fffc, #fff0);
+  opacity: .25;
+  z-index: -1;
+}
+#start {
+  font-family: Lilita, Hop, 'PingFang SC', sans-serif;
+  font-size: clamp(23px, min(4.5vh, 7.6vw), 42px);
+  height: clamp(58px, min(8.8vh, 13.5vw), 90px);
+  width: max(224px, min(33vh, 64vw));
+  padding: 0 22px;
+  gap: .42em;
+}
+#start svg { width: .86em; height: .92em; filter: drop-shadow(0 3px 0 #951312); }
+#choose { font-size: clamp(15px, 2.1vh, 19px); white-space: nowrap; min-height: 42px; padding: .48em 1.25em; gap: 8px; border-radius: 28px; }
+#choose svg { height: 1.15em; width: 1.15em; }
+
+#stats { gap: 11px; color: #fff6d8; padding: 0 16px; }
+#stats span { display: flex; gap: 5px; align-items: center; }
+#stats svg, .marks svg.full { color: var(--gold); filter: drop-shadow(0 1px #b7570c); }
+#stats.low #height { color: #ffd074; }
+.voyage #stats { gap: 10px; font-size: clamp(14px, 2.1vh, 18px); }
+.voyage #stats svg { fill: none; stroke-width: 2.4; stroke: currentColor; }
+
+#phase {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 118px;
+  border-radius: 50px;
+  padding: 0 16px;
+  height: var(--ui);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+#phase.ready { border-color: #6df5c7; background: linear-gradient(170deg, #114357d9, #082339db); }
+#phase.warn { border-color: #ffd066; color: #ffe694; background: linear-gradient(170deg, #52381ad9, #2d1807db); }
+#phase.danger { border-color: #ff7b7b; color: #ffd0d0; background: linear-gradient(170deg, #6e1c2ad9, #3b0914db); animation: pulseWarn .9s ease-in-out infinite; }
+@keyframes pulseWarn { 0%, 100% { box-shadow: 0 3px 0 #35091199, 0 0 12px #ff546888; } 50% { box-shadow: 0 3px 0 #35091199, 0 0 22px #ff5468dd; } }
+.timerPill { display: inline-flex; align-items: center; gap: 5px; font-weight: 900; color: #8cf9ff; padding-left: 7px; border-left: 1.5px solid #ffffff38; }
+#phase.ready .timerPill { color: #7fffe0; }
+#phase.warn .timerPill { color: #ffe17a; }
+#phase.danger .timerPill { color: #ff9c9c; }
+.readyTag { font-size: .82em; padding: 2px 6px; border-radius: 999px; background: #4bf5c230; color: #9bffdf; font-weight: 800; }
+
+#notice {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  color: #fffde2;
+  text-align: center;
+  z-index: 2;
+  font-size: clamp(14px, 2.15vh, 19px);
+  padding: 0 8px;
+  text-shadow: 0 2px 2px #102447, 0 0 8px #00172f, 0 0 4px #00172f;
+  white-space: normal;
+  text-wrap: balance;
+  width: max-content;
+  max-width: 94vw;
+  line-height: 1.24;
+  top: calc(var(--safe) + var(--ui) + 12px);
+}
+@keyframes appear { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+#dialog {
+  overflow: visible;
+  color: var(--ink);
+  text-align: center;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: none;
+  max-height: none;
+  width: min(510px, 93vw);
+  touch-action: pan-y;
+}
+#dialog::backdrop { background: #030b27a6; backdrop-filter: blur(7px); }
+#paper {
+  max-height: min(92vh, 92dvh);
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  background: linear-gradient(145deg, #fffcef, #fff1cd);
+  padding: 20px 20px 18px;
+  border: 3px solid #fff4c8;
+  border-radius: 28px;
+  box-shadow: 0 0 0 4px #cb662f, 0 0 0 6px #ffd98a, 0 8px 0 5px #942d24, 0 17px 30px #0c142895, inset 0 0 0 2px #f3bb6e;
+}
+#dialog[open] #paper { animation: appear .2s both; }
+#close { position: absolute; right: 13px; top: 12px; width: 38px; height: 38px; color: var(--brown); background: #d9a25629; border-radius: 55%; z-index: 1; }
+#headline, #copy .btn { font-family: Lilita, Hop, 'PingFang SC', sans-serif; letter-spacing: .01em; font-weight: 700; }
+#headline { font-size: clamp(22px, 3.3vh, 28px); color: #a72f21; text-shadow: 0 2px #ffdd8c; margin: 0 0 8px; padding: 0 28px; }
+#copy p { font-weight: 500; line-height: 1.42; font-size: 13.5px; margin: 6px auto; color: #724037; }
+#copy p b { color: #9b281b; }
+#copy .btn { width: 88%; justify-content: center; font-size: 21px; min-height: 46px; margin: 10px auto 6px; }
+#copy .levels { display: grid; gap: 7px; margin-top: 8px; }
+.levels button {
+  border: 1px solid #f3ca8b;
+  border-radius: 15px;
+  padding: 9px 12px;
+  background: #fffefa9c;
+  gap: 10px;
+  font-size: 15.5px;
+  color: #652e26;
+  justify-content: flex-start;
+  box-shadow: 0 2px #eec488;
+  text-align: left;
+  white-space: normal;
+}
+.levels button em {
+  font: 900 17px/1.1 Hop, sans-serif;
+  display: grid;
+  place-items: center;
+  border-radius: 40%;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  background: linear-gradient(#53b393, #0a765e);
+  color: white;
+  box-shadow: inset 0 -3px #044c3c45;
+  text-shadow: 0 1px #08442a;
+}
+.levels button.pick { border-color: #df671a; background: #ffe6ac; box-shadow: 0 2px #dd8035; }
+.levels button.pick em { background: linear-gradient(#ff6b3a, #c9271c); box-shadow: inset 0 -3px #84231944; }
+.levels button.expert { border-color: #8b5cf6; background: linear-gradient(135deg, #fff8ee, #f3e8ff); box-shadow: 0 2px #b684e8; }
+.levels button.expert.pick { border-color: #a855f7; background: linear-gradient(135deg, #ffe9b8, #ebd5ff); box-shadow: 0 2px #9333ea; }
+.levels button.expert em { background: linear-gradient(145deg, #8b5cf6, #3b1d85); box-shadow: inset 0 -3px #220c5666; }
+.levels button > svg, .marks { margin-left: auto; }
+.marks { display: inline-flex; gap: 3px; color: #dbc7a2; flex: none; }
+.marks svg { width: 17px !important; height: 17px !important; }
+#copy .course { display: grid; gap: 2px; text-align: left; font-size: 15.5px; line-height: 1.25; }
+.course small { font-size: 12px; color: #856349; font-weight: 600; }
+.levels button.expert .course small { color: #6a32a8; }
+
+.panelText { text-align: left; padding: 2px 3px; }
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 15px;
+  background: #f7e5bc88;
+  border: 1px solid #ecc684;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #552a22;
+  text-align: left;
+}
+.legendItem { display: flex; align-items: flex-start; gap: 7px; }
+.legendItem svg { width: 24px !important; height: 24px !important; flex: none; margin-top: 1px; }
+.legendItem b { color: #7e2418; display: block; font-size: 12.5px; }
+.minors { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.minors button { font-size: 14.5px; color: #7d3926; min-height: 38px; border-radius: 999px; padding: 0 14px; background: #e5b15440; }
+.prize { margin: 2px auto 6px; display: grid; place-items: center; }
+.prize svg { width: 72px !important; height: 72px !important; color: #ffb92e; stroke-width: 0 !important; filter: drop-shadow(0 4px #b85b19) drop-shadow(0 3px 8px #ffc851); }
+#copy .rating { margin: 12px auto 6px; }
+#copy .rating svg { width: 40px !important; height: 40px !important; }
+
+@font-face { font-family: Lilita; src: url('lilita-94c16be193a1.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Hop; src: url('nunito-9e6c7f1f1608.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+
+@media (max-aspect-ratio: 4/5) {
+  :root { --ui: 42px; --side: max(12px, env(safe-area-inset-left)); --safe: max(14px, env(safe-area-inset-top)); }
+  #start { font-size: clamp(22px, min(3.5vh, 6.4vw), 34px); height: clamp(56px, 7.8vh, 74px); width: min(64vw, 290px); }
+  #actions { top: 76.5%; gap: clamp(14px, 2.2vh, 20px); }
+}
+@media (max-width: 650px) {
+  :root { --ui: 40px; }
+  #tools { gap: 6px; }
+  #stats { gap: 6px; font-size: 13.5px; padding: 0 10px; }
+  #stats svg { width: 16px; height: 16px; }
+  #stats span { gap: 3px; }
+  #phase { font-size: 12.5px; top: calc(var(--ui) + 8px); height: 30px; min-width: 0; padding: 0 12px; border-radius: 15px; }
+  .voyage #notice { top: calc(var(--safe) + var(--ui) + 46px); font-size: clamp(12.5px, 3.6vw, 15px); }
+  #best { padding: 0 12px 0 10px; font-size: 14px; }
+  .langSwitch button { padding: 0 9px; font-size: 12px; }
+  .legend { grid-template-columns: 1fr; }
+}
+@media (max-height: 680px) {
+  #paper { padding: 18px 14px 14px; }
+  #headline { font-size: 22px; margin: 0 0 8px; }
+  .levels button { padding: 6px 9px; font-size: 14.5px; }
+  .levels button em { height: 29px; width: 29px; font-size: 14px; }
+  #copy p { font-size: 13.5px; margin: 6px auto; }
+  #close { top: 9px; right: 10px; width: 34px; height: 34px; }
+  #actions { top: 75%; gap: 12px; }
+  #choose { min-height: 36px; font-size: 14px; }
+  #start { height: 52px; font-size: 21px; }
+}
+@media (max-height: 515px) and (orientation: landscape) {
+  :root { --ui: 36px; --safe: 10px; --side: 12px; }
+  #actions { top: 79%; flex-direction: row; gap: 18px; }
+  #start { width: 167px; height: clamp(38px, 11vh, 50px); font-size: 21px; }
+  #choose { min-height: 33px; }
+  .voyage #phase { top: 0; min-width: 86px; height: 34px; padding: 0 10px; font-size: 12px; }
+  .voyage #notice { top: 50px; font-size: 12.5px; }
+  .voyage #stats { font-size: 12px; padding: 0 8px; gap: 6px; }
+  #best { font-size: 13.5px; padding: 0 10px; }
+}
+@media (max-height: 530px) { .prize { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *:before, *:after { transition: none !important; animation: none !important; } }
   </style>
   <meta name="theme-color" content="#102958">
   <link rel="icon" href="data:,">
@@ -215,25 +400,27 @@ body,button{font-family:Hop,sans-serif}
  <canvas id="scene" aria-label="Aurora Mirrors" role="img"></canvas>
  <div id="hud" class="row-between">
   <div id="best"><svg><use href="#cup"/></svg><span id="record"></span></div>
-  <div id="stats" hidden><strong id="height">Moves 12</strong><span><svg><use href="#lamp"/></svg><b id="collected">0/9</b></span></div>
+  <div id="stats" hidden><strong id="height"></strong><span><svg><use href="#lamp"/></svg><b id="collected"></b></span></div>
   <div id="phase" hidden><div id="region"></div></div>
   <div id="tools">
+   <div id="homeLang" class="langSwitch" role="group" aria-label="Language">
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+   </div>
    <button class="round" id="retryBtn" hidden aria-label="Restart puzzle"><svg><use href="#retry"/></svg></button>
-   <button class="round" aria-label="Turn sound on" id="sound"><svg><use href="#mute"/></svg></button>
    <button class="round" id="help" aria-label="How to play"><svg><use href="#ask"/></svg></button>
+   <button class="round" id="sound" aria-label="Turn sound on"><svg><use href="#mute"/></svg></button>
    <button class="round" id="stop" hidden aria-label="Pause"><svg><use href="#pause"/></svg></button>
   </div>
  </div>
- <section id="home" class="section hero">
-  <div class="container hero-center">
-   <h1>Aurora Mirrors</h1>
-   <div id="actions">
-    <div class="hero-cta"><button class="btn btn-primary" id="start"><svg><use href="#play"/></svg><span>Play</span></button></div>
-    <button id="choose"><svg><use href="#mirror"/></svg>Puzzle Select</button>
-   </div>
+ <section id="home">
+  <h1>Aurora Mirrors</h1>
+  <div id="actions">
+   <div class="hero-cta"><button class="btn btn-primary" id="start"><svg><use href="#play"/></svg><span id="startText">Play</span></button></div>
+   <button id="choose"><svg><use href="#mirror"/></svg><span id="chooseText">Puzzle Select</span></button>
   </div>
  </section>
- <button id="field" hidden aria-label="Tap a mirror or prism to turn it. Each tap costs one move."></button>
+ <button id="field" hidden aria-label="Tap a mirror or prism to rotate it."></button>
  <div id="notice" hidden role="status"></div>
  <dialog aria-labelledby="headline" id="dialog"><div id="paper">
   <button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
@@ -242,31 +429,199 @@ body,button{font-family:Hop,sans-serif}
 </main>
 <script>
 "use strict";
+
+// =========================================================================
+// BILINGUAL COPY (Auto-detects zh / en, switchable via segmented toggle)
+// =========================================================================
+const I18N = {
+  en: {
+    play: "Play",
+    cont: "Continue",
+    select: "Puzzle Select",
+    howToPlay: "How to Play",
+    paused: "Paused",
+    resume: "Resume",
+    retry: "Retry",
+    tryAgain: "Try Again",
+    gotIt: "Got It",
+    home: "Home",
+    nextPuzzle: "Next Puzzle",
+    playAgain: "Play Again",
+    treeLit: "Tree lit!",
+    outOfMoves: "Out of moves",
+    timesUp: "Time's Up",
+    moves: n => "Moves " + n,
+    movesLeft: n => n + " move" + (n === 1 ? "" : "s") + " left",
+    timeLeft: s => s.toFixed(1) + "s left",
+    puzzleOf: (i, t) => "Puzzle " + i + " / " + t,
+    ready: "Ready",
+    levels: [
+      { name: "First Light", sub: "5×6 · Classic" },
+      { name: "Crossed Paths", sub: "5×6 · Self-crossing" },
+      { name: "Twin Mirrors", sub: "5×6 · Linked pair" },
+      { name: "Solstice Prism", sub: "6×7 · 120s · Prism · Portal · Dual Color", expert: true }
+    ],
+    hints: [
+      "Light every lantern, then reach the tree.",
+      "The beam can cross its own path.",
+      "Purple mirrors turn together.",
+      "Inspect any tile freely — 120s timer starts on your first move!"
+    ],
+    hintActiveP4: "Split Gold & Frost Cyan light into the center tree before time runs out!",
+    objective: "Guide starlight through every lantern and into the Christmas tree.",
+    input: "Click or tap a mirror / prism to rotate it (1 move). Hover or tap any other tile to inspect it for free — the 120s timer in Puzzle 4 does not start until your first move.",
+    keys: "Keyboard: Arrow keys / WASD to inspect, Space / Enter to rotate, R to restart, P / Esc to pause.",
+    tip: "In Puzzle 4 (Solstice Prism), deliver BOTH Gold & Frost Cyan beams into the center tree while lighting every matching lantern.",
+    starsLabel: "Stars",
+    stars: "Solve for 1 star. Earn another for each move left, up to 3 stars (exact 10-move optimal = 3★ on Solstice Prism).",
+    failClassic: "Try tracing a path back from the tree to the star.",
+    failP4Moves: "Out of moves! Trace both Gold and Cyan circuits back from the center tree.",
+    failP4Time: "Time ran out! Split Gold & Cyan light and watch the double-sided shared mirror.",
+    treeNeedAll: "Light every lantern on the way to the tree.",
+    treeReachedNeedLamps: "You reached the tree. Light every lantern too!",
+    allLitNeedTree: "All lit! Now reach the tree.",
+    p4BothHitNeedLamps: "Both beams hit the tree! Light every remaining lantern.",
+    p4AllLitNeedBoth: "All lanterns lit! Deliver BOTH Gold & Cyan beams to the tree.",
+    p4AllLitNeedCyan: "All lanterns lit! Now guide Frost Cyan light into the tree.",
+    p4AllLitNeedGold: "All lanterns lit! Now guide Gold light into the tree.",
+    p4GoldHitNeedCyan: "Gold reached the tree! Guide Frost Cyan light too.",
+    p4CyanHitNeedGold: "Frost Cyan reached the tree! Guide Gold light too.",
+    capClassic: "Click a mirror to rotate it",
+    capClassicTouch: "Tap a mirror to rotate it",
+    capTwin: "Linked purple mirrors turn together",
+    capP4Ready: "Inspect tiles freely · Timer starts on 1st move",
+    capP4ReadyTouch: "Tap non-mirror tiles to inspect · Timer starts on 1st move",
+    capP4Live: "Gold + Frost Cyan → Center Tree",
+    inspect: {
+      blue: "Blue Mirror · Rotates alone (/ ↔ \\, 1 move)",
+      purple3: "Purple Triad (×3) · Turns all 3 linked mirrors together (1 move)",
+      purple2: "Purple Twins (×2) · Turns both linked mirrors together (1 move)",
+      rose2: "Rose Pair (×2) · Turns both linked mirrors together (1 move)",
+      prism: "Splitter Prism · Splits light straight + 90° (1 move)",
+      filter: "Frost Filter · Turns passing light into Frost Cyan (free)",
+      portal: "Aurora Portal · Teleports light out paired portal in same direction",
+      ice: "Glacier Ice · Solid block that stops light",
+      lampGold: "Gold Lantern · Must be lit by Gold light",
+      lampCyan: "Frost Lantern · Must be lit by Frost Cyan light",
+      lampAny: "Lantern · Light with starlight",
+      treeDual: "Center Tree · Needs BOTH Gold & Frost Cyan beams + all lanterns",
+      treeSingle: "Christmas Tree · Reach here with all lanterns lit",
+      star: "Star Emitter · Shoots Gold starlight upward"
+    },
+    legend: [
+      { id: "blue", title: "Blue Mirror", desc: "Rotates alone (/ ↔ \\). Costs 1 move." },
+      { id: "purple", title: "Purple / Rose Linked", desc: "All mirrors of the same color flip together for 1 move." },
+      { id: "prism", title: "Splitter Prism", desc: "Rotates like a mirror, splitting light straight + 90°." },
+      { id: "filter", title: "Frost Filter", desc: "Fixed lens that turns passing light into Frost Cyan." },
+      { id: "portal", title: "Aurora Portals", desc: "Paired rings teleport light out the other side in the same direction." },
+      { id: "ice", title: "Glacier Ice", desc: "Solid crystal wall that blocks any beam." },
+      { id: "lamps", title: "Gold & Frost Lanterns", desc: "Gold lanterns need Gold light; Frost lanterns need Cyan light." },
+      { id: "tree", title: "Center Tree & Timer", desc: "Deliver BOTH colors to win. 120s timer starts on your 1st move." }
+    ],
+    aria: { restart: "Restart puzzle", help: "How to play", pause: "Pause", close: "Close", soundOn: "Turn sound on", soundOff: "Turn sound off" }
+  },
+  zh: {
+    play: "开始游戏",
+    cont: "继续挑战",
+    select: "选择关卡",
+    howToPlay: "玩法说明",
+    paused: "已暂停",
+    resume: "继续游戏",
+    retry: "重新开始",
+    tryAgain: "再试一次",
+    gotIt: "明白了",
+    home: "返回首页",
+    nextPuzzle: "下一关",
+    playAgain: "再玩一次",
+    treeLit: "圣诞树点亮啦！",
+    outOfMoves: "步数用完",
+    timesUp: "时间到",
+    moves: n => n + " 步",
+    movesLeft: n => "剩余 " + n + " 步",
+    timeLeft: s => "剩余 " + s.toFixed(1) + " 秒",
+    puzzleOf: (i, t) => "第 " + i + " / " + t + " 关",
+    ready: "待命",
+    levels: [
+      { name: "初遇星光 · First Light", sub: "5×6 · 基础单镜反射" },
+      { name: "光路交错 · Crossed Paths", sub: "5×6 · 光束自交叉" },
+      { name: "双生联动 · Twin Mirrors", sub: "5×6 · 紫色联动镜组" },
+      { name: "至日棱镜 · Solstice Prism", sub: "6×7 · 120s 限时 · 棱镜 · 传送门 · 双色光", expert: true }
+    ],
+    hints: [
+      "点亮所有灯笼，再把星光引向圣诞树。",
+      "星光可以穿过自己的光路。",
+      "紫色联动镜会同步一起旋转。",
+      "可先悬停或点击查看各元素作用 —— 走出第 1 步后才开始 120 秒倒计时！"
+    ],
+    hintActiveP4: "倒计时已开始！将金光与极光青光同时引向中央圣诞树。",
+    objective: "转动镜子与棱镜，让星光同时点亮所有灯笼并抵达圣诞树。",
+    input: "点击镜子或棱镜旋转（每次 1 步）。悬停或点击非镜子格可免费查看说明；第 4 关可先充分观察棋盘，走出第 1 步后才开始 120 秒倒计时。",
+    keys: "键盘：方向键 / WASD 移动聚焦并查看，空格 / 回车旋转，R 重开，P / Esc 暂停。",
+    tip: "第 4 关（至日棱镜）需要同时点亮全部金色与冰晶灯笼，并让金色与青色两束光同时汇入中央圣诞树。",
+    starsLabel: "星级评定",
+    stars: "通关得 1 星，每多剩余 1 步加 1 星，最高 3 星（第 4 关 10 步最优解即 3★）。",
+    failClassic: "试着从圣诞树往星光起点反推光路。",
+    failP4Moves: "步数用完了！试着从中央圣诞树分别反推金光与青光路线。",
+    failP4Time: "时间到了！注意分光棱镜和可双面复用的紫色联动镜。",
+    treeNeedAll: "需先点亮所有灯笼，再把光引向圣诞树。",
+    treeReachedNeedLamps: "光线已到圣诞树，还需同时点亮所有灯笼！",
+    allLitNeedTree: "灯笼全亮啦！现在把光引向圣诞树。",
+    p4BothHitNeedLamps: "金光与青光均已抵达圣诞树！还差未点亮的灯笼。",
+    p4AllLitNeedBoth: "灯笼全亮啦！请将金光与青光同时引入中央圣诞树。",
+    p4AllLitNeedCyan: "灯笼全亮啦！还差一束极光青光汇入圣诞树。",
+    p4AllLitNeedGold: "灯笼全亮啦！还差一束金光汇入圣诞树。",
+    p4GoldHitNeedCyan: "金光已抵达圣诞树！还需引入极光青光。",
+    p4CyanHitNeedGold: "青光已抵达圣诞树！还需引入金光。",
+    capClassic: "悬停查看元素 · 点击镜子旋转",
+    capClassicTouch: "点击镜子旋转 · 点击其他格查看说明",
+    capTwin: "紫色联动镜会同步旋转",
+    capP4Ready: "悬停或点选可免费查看机制 · 走出第 1 步开始计时",
+    capP4ReadyTouch: "点击非镜子格可查看说明 · 走出第 1 步开始计时",
+    capP4Live: "金光 + 极光青 → 汇入中央圣诞树",
+    inspect: {
+      blue: "普通蓝镜 · 单独旋转（/ ↔ \\，消耗 1 步）",
+      purple3: "紫色三联镜（×3）· 点击同步旋转同组 3 块镜子（1 步）",
+      purple2: "紫色双联镜（×2）· 点击同步旋转同组 2 块镜子（1 步）",
+      rose2: "玫红双联镜（×2）· 点击同步旋转同组 2 块镜子（1 步）",
+      prism: "分光棱镜 · 旋转 / \\，光线同时直穿 + 90° 反射（1 步）",
+      filter: "冰晶滤镜 · 经过的光线变为极光青（不耗步）",
+      portal: "极光传送门 · 光线沿原方向从配对门射出（不耗步）",
+      ice: "冰墙障碍 · 实体冰块，直接截断光束（不耗步）",
+      lampGold: "金色灯笼 · 必须由金色星光点亮",
+      lampCyan: "冰晶灯笼 · 必须由极光青光点亮",
+      lampAny: "星光灯笼 · 光束经过即可点亮",
+      treeDual: "中央圣诞树 · 需同时接收金光与青光并点亮所有灯笼",
+      treeSingle: "圣诞树终点 · 点亮所有灯笼并将星光引入此处",
+      star: "星光起点 · 向上发射金色星光"
+    },
+    legend: [
+      { id: "blue", title: "普通蓝镜", desc: "点击单独旋转 / 与 \\，消耗 1 步。" },
+      { id: "purple", title: "紫 / 玫红联动镜", desc: "同色联动镜只需 1 步即可同步翻转（悬停可预览连线）。" },
+      { id: "prism", title: "分光棱镜", desc: "可点击旋转；光线穿过时会分裂为「直穿 + 90° 反射」两束。" },
+      { id: "filter", title: "冰晶滤镜", desc: "固定雪花透镜，将经过的金光转化为极光青光。" },
+      { id: "portal", title: "极光传送门", desc: "成对翡翠旋涡，光线从一端进入后沿同方向从另一端射出。" },
+      { id: "ice", title: "冰墙障碍", desc: "实体冰晶块，阻挡任何颜色的光束。" },
+      { id: "lamps", title: "双色灯笼", desc: "金色灯笼需金光点亮，冰晶灯笼需极光青光点亮。" },
+      { id: "tree", title: "中央树与延时计时", desc: "双色光同时汇入即通关；走出第 1 步后才开始 120s 倒计时。" }
+    ],
+    aria: { restart: "重新开始", help: "玩法说明", pause: "暂停", close: "关闭", soundOn: "开启声音", soundOff: "静音" }
+  }
+};
+
+const LEGEND_SVGS = {
+  blue: '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#144468" stroke="#62b9c9" stroke-width="1.6"/><g transform="translate(14 14) rotate(-45)"><rect x="-10" y="-2.8" width="20" height="5.6" rx="2.5" fill="#9cf8ff" stroke="#fff" stroke-width="1"/><rect x="-11" y="-3.5" width="3" height="7" rx="1" fill="#ffb838"/><rect x="8" y="-3.5" width="3" height="7" rx="1" fill="#ffb838"/></g></svg>',
+  purple: '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#52217b" stroke="#e49eff" stroke-width="1.6"/><circle cx="6" cy="6" r="2.3" fill="#d87dff"/><circle cx="22" cy="6" r="2.3" fill="#ff73a5"/><g transform="translate(14 14) rotate(45)"><rect x="-10" y="-2.8" width="20" height="5.6" rx="2.5" fill="#eeb2ff" stroke="#fff" stroke-width="1"/></g></svg>',
+  prism: '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#1b4675" stroke="#8df7ff" stroke-width="1.6"/><g transform="translate(14 14) rotate(-45)"><rect x="-10" y="-2.6" width="20" height="5.2" rx="2" fill="#9ff7ff" stroke="#fff" stroke-width=".9"/><polygon points="0,-6 5,0 0,6 -5,0" fill="#ffe77d" stroke="#fff" stroke-width="1"/></g></svg>',
+  filter: '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.5" fill="#104f75" stroke="#5cf4ff" stroke-width="1.8"/><path d="M14 5v18M6.2 9.5l15.6 9M21.8 9.5l-15.6 9" stroke="#ccfaff" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="14" r="2.5" fill="#fff"/></svg>',
+  portal: '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.5" fill="#0d5f54" stroke="#7fffe0" stroke-width="2"/><circle cx="14" cy="14" r="7" fill="none" stroke="#3ff7b6" stroke-width="2" stroke-dasharray="6 4"/><circle cx="14" cy="14" r="3" fill="#e6fff7"/></svg>',
+  ice: '<svg viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" rx="5" fill="#3a92df" stroke="#d4ffff" stroke-width="1.6"/><path d="M7 7l10 0L7 17Z" fill="#ffffff55"/><path d="M9 10l6 4-2 6" fill="none" stroke="#c8faff" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  lamps: '<svg viewBox="0 0 28 28"><rect x="2.5" y="7" width="10.5" height="14" rx="3" fill="#ffbf2e" stroke="#fff2a8" stroke-width="1.3"/><rect x="15" y="7" width="10.5" height="14" rx="3" fill="#2ee8ff" stroke="#d8ffff" stroke-width="1.3"/><path d="M7.7 11l2.2 3-2.2 3-2.2-3Z" fill="#fff7c2"/><path d="M20.2 11v6M17.5 14h5.4" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  tree: '<svg viewBox="0 0 28 28"><path d="M14 25A11 11 0 0 1 14 3" fill="none" stroke="#ffd24c" stroke-width="2.4"/><path d="M14 3A11 11 0 0 1 14 25" fill="none" stroke="#3ef2ff" stroke-width="2.4"/><polygon points="14,6 21,19 7,19" fill="#179a7f" stroke="#c8fff5" stroke-width="1.1"/><rect x="12.5" y="19" width="3" height="3.5" fill="#8b4d2b"/><circle cx="14" cy="6" r="2.2" fill="#ffe45e"/></svg>'
+};
+
 const info = {
   slug: "aurora-mirrors-solstice-v4",
-  title: "Aurora Mirrors",
   words: ["Aurora", "Mirrors"],
-  label: "Puzzle",
-  levels: [
-    { name: "First Light", sub: "5×6 · Classic" },
-    { name: "Crossed Paths", sub: "5×6 · Self-crossing" },
-    { name: "Twin Mirrors", sub: "5×6 · Linked pair" },
-    { name: "Solstice Prism", sub: "6×7 · 120s · Prism · Portal · Dual Color", expert: true }
-  ],
-  action: "Puzzle Select",
-  hints: [
-    "Light every lantern, then reach the tree.",
-    "The beam can cross its own path.",
-    "Purple mirrors turn together.",
-    "Split Gold & Frost Cyan light into the center tree before time runs out!"
-  ],
-  objective: "Guide starlight through every lantern and into the Christmas tree.",
-  input: "Tap a mirror or prism to turn it. Each tap costs one move. All lanterns must be lit at once.",
-  keys: "Use Arrow keys or WASD to move focus, and Space / Enter to turn.",
-  tip: "In Puzzle 4 (Solstice Prism), deliver BOTH Gold & Cyan beams to the tree, matching Gold and Frost lanterns before the 120s clock expires.",
-  stars: "Solve for 1 star. Earn another for each move left, up to 3 stars (exact optimal = 3★ on Solstice Prism).",
-  win: "Tree lit!",
-  fail: "Out of moves",
   colors: ["#802b96", "#481771", "#c36aff", "#7522aa"]
 };
 
@@ -328,11 +683,11 @@ function spark(x, y, r, k = '#fff6bd', angle = 0) {
 }
 function dot(x, y, r, color) { oval(x, y, r, r, color); }
 function halo(x, y, r, color) { dot(x, y, r, rad(x, y, r, color, color.slice(0, 7) + '00')); }
-function text(s, x, y, size, f = '#fffdeb', edge = '#673121', b = 3) {
-  c.font = '900 ' + size + 'px Hop, sans-serif';
+function text(s, x, y, size, f = '#fffdeb', edge = '#673121', b = 3, maxW = 400) {
+  c.font = '800 ' + size + 'px Hop, "PingFang SC", "Noto Sans SC", system-ui, sans-serif';
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-  if (b) { c.strokeStyle = edge; c.lineWidth = b; c.strokeText(s, x, y); }
-  c.fillStyle = f; c.fillText(s, x, y);
+  if (b) { c.strokeStyle = edge; c.lineWidth = b; c.strokeText(s, x, y, maxW); }
+  c.fillStyle = f; c.fillText(s, x, y, maxW);
 }
 function stamp(w, h, scale, paint) {
   const o = document.createElement('canvas');
@@ -459,13 +814,16 @@ function sky(l, t, cam = 0) {
 }
 
 const KEY = info.slug;
-let store = { next: 3, bestTime: 0, muted: false, stars: [0, 0, 0, 0] };
+const defaultLang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+let store = { next: 3, bestTime: 0, muted: false, stars: [0, 0, 0, 0], lang: defaultLang };
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
   Object.assign(store, saved);
   if (!Array.isArray(store.stars) || store.stars.length < 4) store.stars = [0, 0, 0, 0];
+  if (store.lang !== 'zh' && store.lang !== 'en') store.lang = defaultLang;
 } catch {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} }
+const T = () => I18N[store.lang];
 
 let soundCtx, master, beat = 0, nextBeat = 0;
 function audioOn() {
@@ -525,9 +883,43 @@ let run = null, mode = 'home', panel = '', clock = 0, idleT = 0, lastFrame = 0, 
 const active = () => mode === 'play' && !panel;
 const icon = s => '<svg aria-hidden="true"><use href="#' + s + '"/></svg>';
 
+function syncLangUI() {
+  const t = T();
+  document.documentElement.lang = store.lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === store.lang));
+  });
+  const totalStars = store.stars.reduce((a, b) => a + b, 0);
+  $('startText').textContent = totalStars > 0 ? t.cont : t.play;
+  $('chooseText').textContent = t.select;
+  $('retryBtn').setAttribute('aria-label', t.aria.restart);
+  $('help').setAttribute('aria-label', t.aria.help);
+  $('stop').setAttribute('aria-label', t.aria.pause);
+  $('close').setAttribute('aria-label', t.aria.close);
+  soundIcon();
+  if (run) {
+    run.hud = '';
+    qHud();
+    if (run.state === 'live') qTip();
+  }
+  if (panel === 'guide') openGuide();
+  else if (panel === 'pause') openPause();
+  else if (panel === 'choose') setup();
+}
+
+function setLang(lang) {
+  if (lang !== 'zh' && lang !== 'en' || store.lang === lang) return;
+  store.lang = lang; save(); fx('click'); syncLangUI();
+}
+$('homeLang').onclick = e => {
+  const btn = e.target.closest('button[data-lang]');
+  if (btn) setLang(btn.dataset.lang);
+};
+
 function soundIcon() {
+  const t = T();
   $('sound').innerHTML = icon(store.muted ? 'mute' : 'music');
-  $('sound').setAttribute('aria-label', store.muted ? 'Turn sound on' : 'Turn sound off');
+  $('sound').setAttribute('aria-label', store.muted ? t.aria.soundOn : t.aria.soundOff);
 }
 $('sound').onclick = () => {
   store.muted = !store.muted; save(); audioOn();
@@ -535,7 +927,6 @@ $('sound').onclick = () => {
   soundIcon(); fx('click'); if (active()) field.focus({ preventScroll: true });
 };
 function say(s, sec = 3) {
-  if (!coarse.matches) s = s.replace(/^Tap /, 'Click ');
   $('notice').textContent = s; $('notice').hidden = !s; noticeTTL = sec;
 }
 function qClear() { qKeys.clear(); if (run) { run.finger = null; } }
@@ -551,14 +942,20 @@ modal.addEventListener('click', e => { if (e.target === modal) closePanel(); });
 function popup(name, title, body) {
   qClear(); panel = name; $('headline').textContent = title; copy.innerHTML = body;
   if (!modal.open) modal.showModal(); $('paper').scrollTop = 0;
-  const first = copy.querySelector('button:not([disabled])');
+  const first = copy.querySelector('.btn, [data-level]');
   if (first) first.focus({ preventScroll: true });
+}
+function langToggleHTML() {
+  return '<div class="modalLang" role="group" aria-label="Language">' +
+    '<button type="button" data-lang="zh" aria-pressed="' + (store.lang === 'zh') + '">中文</button>' +
+    '<button type="button" data-lang="en" aria-pressed="' + (store.lang === 'en') + '">EN</button></div>';
 }
 function mainBtn(title, action) { return '<button class="btn btn-primary" data-do="' + action + '">' + title + '</button>'; }
 function smallBtn(title, action) { return '<button data-do="' + action + '">' + title + '</button>'; }
-function marks(n) { return '<span class="marks" aria-label="' + n + ' of 3 stars">' + [1, 2, 3].map(i => '<svg class="' + (i <= n ? 'full' : '') + '"><use href="#star"/></svg>').join('') + '</span>'; }
+function marks(n) { return '<span class="marks" aria-label="' + n + '/3">' + [1, 2, 3].map(i => '<svg class="' + (i <= n ? 'full' : '') + '"><use href="#star"/></svg>').join('') + '</span>'; }
 function layers(playing) {
-  for (const id of ['home', 'best', 'help']) $(id).hidden = playing;
+  // Keep #help visible during gameplay so players can inspect mechanics anytime (auto-pauses timer).
+  for (const id of ['home', 'best', 'homeLang']) $(id).hidden = playing;
   for (const id of ['stats', 'phase', 'stop', 'retryBtn', 'field']) $(id).hidden = !playing;
   document.body.classList.toggle('voyage', playing);
   if (!playing) { $('phase').className = ''; $('stats').className = ''; }
@@ -568,7 +965,7 @@ function home() {
   mode = 'home'; dismiss(); run = null; layers(false);
   const totalStars = store.stars.reduce((a, b) => a + b, 0);
   $('record').textContent = totalStars + ' / ' + (puzzles.length * 3);
-  $('start').querySelector('span').textContent = totalStars > 0 ? 'Continue' : 'Play';
+  syncLangUI();
 }
 function fmtClock(sec) {
   const s = Math.ceil(Math.max(0, sec));
@@ -577,8 +974,6 @@ function fmtClock(sec) {
 
 // =========================================================================
 // PUZZLE DEFINITIONS (1-3 Classic 5x6 + 4 Solstice Prism 6x7 Timed Expert)
-// Mirror tuple: [x, y, diag(0:'/', 1:'\'), group(0=single, 1=purple, 2=rose), prism(0/1)]
-// Lamp tuple:   [x, y] (any color) OR [x, y, color(0=gold, 1=cyan)]
 // =========================================================================
 const puzzles = [
   {
@@ -600,8 +995,6 @@ const puzzles = [
     mirrors: [[2, 3, 0, 1], [0, 3, 0], [0, 0, 1], [4, 0, 0], [4, 4, 1], [1, 4, 0, 1], [1, 1, 0], [3, 1, 0], [0, 5, 0], [2, 2, 0], [4, 5, 0]]
   },
   {
-    // Solstice Prism: Exhaustively verified 6x7 puzzle.
-    // Unique optimal solution = 10 moves (limit 12 -> 3 stars requires exact 10 moves!).
     cols: 6, rows: 7, start: 1, goal: [3, 2], limit: 12, timeLimit: 120, dualGoal: true,
     blocks: [[4, 2], [3, 0], [0, 5], [5, 4]],
     filters: [[4, 5]],
@@ -611,24 +1004,24 @@ const puzzles = [
       [3, 1, 1], [5, 2, 1], [4, 3, 1], [3, 6, 1], [3, 3, 1]
     ],
     mirrors: [
-      [1, 5, 0, 0, 0], // Already aligned (drives Turn-0 live demo)
-      [3, 5, 1, 0, 1], // Diamond Splitter Prism (straight + 90-deg reflection)
-      [3, 4, 0, 1, 0], // Shared Gold+Cyan mirror, Purple Linked Triad (1)
+      [1, 5, 0, 0, 0],
+      [3, 5, 1, 0, 1], // Diamond Splitter Prism
+      [3, 4, 0, 1, 0], // Shared Gold+Cyan mirror, Purple Triad (1)
       [0, 4, 0, 0, 0],
       [0, 2, 1, 0, 0],
-      [1, 2, 1, 1, 0], // Purple Linked Triad (1)
+      [1, 2, 1, 1, 0], // Purple Triad (1)
       [1, 0, 1, 0, 0],
       [2, 0, 0, 0, 0],
       [2, 2, 0, 0, 0],
-      [5, 1, 0, 2, 0], // Rose Linked Pair (2)
+      [5, 1, 0, 2, 0], // Rose Pair (2)
       [5, 3, 1, 0, 0],
-      [2, 3, 1, 1, 0], // Purple Linked Triad (1)
-      [2, 6, 1, 0, 0], // Already aligned
-      [4, 6, 1, 2, 0], // Rose Linked Pair (2)
+      [2, 3, 1, 1, 0], // Purple Triad (1)
+      [2, 6, 1, 0, 0],
+      [4, 6, 1, 2, 0], // Rose Pair (2)
       [4, 4, 0, 0, 0],
-      [0, 0, 1, 0, 0], // Decoy
-      [4, 0, 0, 0, 0], // Decoy
-      [5, 6, 1, 0, 0]  // Decoy
+      [0, 0, 1, 0, 0],
+      [4, 0, 0, 0, 0],
+      [5, 6, 1, 0, 0]
     ]
   }
 ];
@@ -640,6 +1033,30 @@ function boardMetrics(r) {
 function tile(r, x, y) {
   const m = boardMetrics(r);
   return [m.ox + x * m.step, m.oy + y * m.step];
+}
+
+function inspectCell(r, x, y) {
+  if (x < 0 || x >= r.cols || y < 0 || y >= r.rows) return null;
+  const ins = T().inspect;
+  const m = r.mirrors.find(a => a.x === x && a.y === y);
+  if (m) {
+    if (m.prism) return { kind: 'prism', label: ins.prism };
+    if (m.group === 1) {
+      const cnt = r.mirrors.filter(a => a.group === 1).length;
+      return { kind: 'linked', group: 1, label: cnt >= 3 ? ins.purple3 : ins.purple2 };
+    }
+    if (m.group === 2) return { kind: 'linked', group: 2, label: ins.rose2 };
+    return { kind: 'mirror', label: ins.blue };
+  }
+  if (r.filters.some(([fx0, fy0]) => fx0 === x && fy0 === y)) return { kind: 'filter', label: ins.filter };
+  const pPair = r.portals.find(([a, b]) => (a[0] === x && a[1] === y) || (b[0] === x && b[1] === y));
+  if (pPair) return { kind: 'portal', pair: pPair, label: ins.portal };
+  if (r.blocks.some(([bx, by]) => bx === x && by === y)) return { kind: 'ice', label: ins.ice };
+  const lp = r.lamps.find(a => a[0] === x && a[1] === y);
+  if (lp) return { kind: 'lamp', label: lp.length > 2 ? (lp[2] === 1 ? ins.lampCyan : ins.lampGold) : ins.lampAny };
+  if (r.goal[0] === x && r.goal[1] === y) return { kind: 'tree', label: r.dualGoal ? ins.treeDual : ins.treeSingle };
+  if (r.start === x && r.rows - 1 === y) return { kind: 'star', label: ins.star };
+  return null;
 }
 
 const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];
@@ -659,7 +1076,7 @@ function trace(r) {
 
   const seen = new Set(), lit = new Set(), goalCols = new Set(), hitMirrors = new Set();
   const segs = [];
-  const queue = [[sx, sy, 3, 0]]; // [x, y, dir, col(0=gold, 1=cyan)]
+  const queue = [[sx, sy, 3, 0]];
   let head = 0;
   while (head < queue.length) {
     const [x, y, dir, col] = queue[head++];
@@ -712,26 +1129,31 @@ function start(k = store.next) {
     k, state: 'live', t: 0, wait: 0, hud: '',
     cols: m.cols, rows: m.rows, start: m.start, goal: m.goal,
     lamps: m.lamps, moves: m.limit, limit: m.limit,
-    timeLimit: m.timeLimit || 0, timeLeft: m.timeLimit || 0, lastTickSec: 11,
+    timeLimit: m.timeLimit || 0, timeLeft: m.timeLimit || 0,
+    timerStarted: false, lastTickSec: 11,
     dualGoal: !!m.dualGoal,
     blocks: m.blocks || [], filters: m.filters || [], portals: m.portals || [],
     mirrors: m.mirrors.map(([x, y, diag, group = 0, prism = 0]) => ({ x, y, diag, group, prism: !!prism, flip: -1 })),
-    sparks: [], waves: [], popup: [], links: [],
-    focus: [m.start, m.rows - 1], keyMode: false, finger: null
+    sparks: [], waves: [], links: [],
+    focus: [m.start, m.rows - 1], hoverCell: null, keyMode: false, finger: null
   };
   run.light = trace(run);
   store.next = k; save();
   qHud(); qTip(); fx('flag');
 }
 
-function qTip() { say(info.hints[run.k].replace('Tap', coarse.matches ? 'Tap' : 'Click'), 3600); }
+function qTip() {
+  const t = T();
+  if (run.timeLimit && run.timerStarted) say(t.hintActiveP4, 3600);
+  else say(t.hints[run.k], 3600);
+}
 
 function qHud() {
-  const r = run;
-  const left = 'Moves ' + r.moves;
+  const r = run, t = T();
+  const left = t.moves(r.moves);
   const n = r.light.lit.size, max = r.lamps.length;
   const secInt = r.timeLimit ? Math.ceil(Math.max(0, r.timeLeft)) : -1;
-  const tag = [left, r.k, n, secInt].join('_');
+  const tag = [store.lang, left, r.k, n, secInt, r.timerStarted ? 1 : 0].join('_');
   if (r.hud === tag) return;
   r.hud = tag;
   $('height').textContent = left;
@@ -739,43 +1161,53 @@ function qHud() {
   $('collected').textContent = n + '/' + max;
   const phaseEl = $('phase');
   if (r.timeLimit) {
-    $('region').innerHTML = 'Puzzle ' + (r.k + 1) + ' / ' + puzzles.length + ' <span class="timerPill">' + fmtClock(r.timeLeft) + '</span>';
-    phaseEl.classList.toggle('warn', secInt <= 30 && secInt > 15);
-    phaseEl.classList.toggle('danger', secInt <= 15);
+    const waiting = !r.timerStarted;
+    $('region').innerHTML = t.puzzleOf(r.k + 1, puzzles.length) +
+      ' <span class="timerPill">' + (waiting ? '<span class="readyTag">' + t.ready + '</span> ' : '') + fmtClock(r.timeLeft) + '</span>';
+    phaseEl.classList.toggle('ready', waiting);
+    phaseEl.classList.toggle('warn', !waiting && secInt <= 30 && secInt > 15);
+    phaseEl.classList.toggle('danger', !waiting && secInt <= 15);
   } else {
-    $('region').textContent = 'Puzzle ' + (r.k + 1) + ' / ' + puzzles.length;
-    phaseEl.classList.remove('warn', 'danger');
+    $('region').textContent = t.puzzleOf(r.k + 1, puzzles.length);
+    phaseEl.classList.remove('ready', 'warn', 'danger');
   }
 }
 
 function instructions() {
-  return '<div class="panelText"><p><b>' + info.objective + '</b></p><p>' + info.input + '</p><p>' + info.keys + '</p>' +
-    '<div class="legend">' +
-    '<div><span class="dot" style="background:#56d6ff"></span><span><b>Blue Mirror</b> · turns alone</span></div>' +
-    '<div><span class="dot" style="background:#c475ff"></span><span><b>Purple / Rose</b> · linked group</span></div>' +
-    '<div><span class="dot" style="background:linear-gradient(135deg,#ffd54f,#3cf2ff)"></span><span><b>Prism</b> · splits straight + 90°</span></div>' +
-    '<div><span class="dot" style="background:#3cf2ff"></span><span><b>Frost Filter</b> · turns light Cyan</span></div>' +
-    '<div><span class="dot" style="background:#34f5ad"></span><span><b>Portals</b> · teleport beam</span></div>' +
-    '<div><span class="dot" style="background:#9ad8f8"></span><span><b>Glacier Ice</b> · blocks beam</span></div>' +
-    '</div>' +
-    '<p>' + info.tip + '</p><p><b>Stars</b> · ' + info.stars + '</p></div>';
+  const t = T();
+  const items = t.legend.map(it =>
+    '<div class="legendItem">' + LEGEND_SVGS[it.id] + '<span><b>' + it.title + '</b>' + it.desc + '</span></div>'
+  ).join('');
+  return langToggleHTML() +
+    '<div class="panelText"><p><b>' + t.objective + '</b></p><p>' + t.input + '</p>' +
+    '<div class="legend">' + items + '</div>' +
+    '<p>' + t.keys + '</p><p><b>' + t.starsLabel + '</b> · ' + t.stars + '</p></div>';
 }
 
+function openGuide() {
+  const t = T();
+  popup('guide', t.howToPlay, instructions() + mainBtn(mode === 'play' ? t.resume : t.gotIt, 'resume'));
+}
+function openPause() {
+  const t = T();
+  popup('pause', t.paused, mainBtn(t.resume, 'resume') + '<div class="minors">' + smallBtn(t.retry, 'again') + smallBtn(t.select, 'choose') + smallBtn(t.home, 'home') + '</div>' + instructions());
+}
 function pause() {
   if (!active() || run.state !== 'live') return;
-  popup('pause', 'Paused', mainBtn('Resume', 'resume') + '<div class="minors">' + smallBtn('Retry', 'again') + smallBtn(info.action, 'choose') + smallBtn('Home', 'home') + '</div>' + instructions());
+  openPause();
 }
-
 function setup() {
-  const html = info.levels.map((lv, n) =>
+  const t = T();
+  const html = t.levels.map((lv, n) =>
     '<button class="' + (lv.expert ? 'expert ' : '') + (store.next === n ? 'pick' : '') + '" data-level="' + n + '"><em>' + (n + 1) + '</em><span class="course">' + lv.name + '<small>' + lv.sub + '</small></span>' + marks(store.stars[n]) + '</button>'
   ).join('');
-  popup('choose', info.action, '<div class="levels">' + html + '</div><p>' + info.stars + '</p>');
+  popup('choose', t.select, langToggleHTML() + '<div class="levels">' + html + '</div><p>' + t.stars + '</p>');
 }
 
-function qEnd(success, why = '', failTitle = info.fail) {
-  const r = run; if (r.state !== 'live') return;
-  qClear(); r.why = why; r.failTitle = failTitle; r.state = success ? 'won' : 'lost'; r.wait = success ? 1.15 : .65;
+function qEnd(success, why = '', failTitle = '') {
+  const r = run, t = T();
+  if (r.state !== 'live') return;
+  qClear(); r.why = why; r.failTitle = failTitle || t.outOfMoves; r.state = success ? 'won' : 'lost'; r.wait = success ? 1.15 : .65;
   if (success) {
     r.rank = 1 + Math.min(2, r.moves);
     store.stars[r.k] = Math.max(store.stars[r.k], r.rank);
@@ -784,7 +1216,7 @@ function qEnd(success, why = '', failTitle = info.fail) {
       store.bestTime = store.bestTime ? Math.min(store.bestTime, elapsed) : elapsed;
     }
     store.next = (r.k + 1) % puzzles.length;
-    say(info.win, 3); fx('win');
+    say(t.treeLit, 3); fx('win');
     for (let x of [70, 210, 350]) qBurst(x, 195, '#ffd556', 28, 210);
     if (r.dualGoal) for (let x of [110, 310]) qBurst(x, 260, '#5ef7ff', 24, 190);
   } else {
@@ -794,30 +1226,33 @@ function qEnd(success, why = '', failTitle = info.fail) {
 }
 
 function failView() {
+  const t = T();
   run.state = 'end';
-  popup('qfail', run.failTitle || info.fail,
-    '<div class="prize">' + icon('flag') + '</div><p>' + run.why + '</p><p>' + info.tip + '</p>' +
-    mainBtn('Try Again', 'again') + '<div class="minors">' + smallBtn(info.action, 'choose') + smallBtn('Home', 'home') + '</div>');
+  popup('qfail', run.failTitle || t.outOfMoves,
+    '<div class="prize">' + icon('flag') + '</div><p>' + run.why + '</p><p>' + t.tip + '</p>' +
+    mainBtn(t.tryAgain, 'again') + '<div class="minors">' + smallBtn(t.select, 'choose') + smallBtn(t.home, 'home') + '</div>');
 }
 
 function qAdvance() {
-  const r = run; r.state = 'end';
+  const r = run, t = T();
+  r.state = 'end';
   const hasNext = r.k < puzzles.length - 1;
-  let stat = r.moves + ' move' + (r.moves === 1 ? '' : 's') + ' left';
-  if (r.timeLimit) stat += ' · ' + r.timeLeft.toFixed(1) + 's left';
-  popup('trophy', info.win,
-    '<div class="rating">' + marks(r.rank) + '</div><p><b>' + stat + '</b></p><p>' + info.stars + '</p>' +
-    mainBtn(hasNext ? 'Next ' + info.label : 'Play Again', hasNext ? 'next' : 'again') +
-    '<div class="minors">' + (hasNext ? smallBtn('Retry', 'again') : '') + smallBtn(info.action, 'choose') + smallBtn('Home', 'home') + '</div>');
+  let stat = t.movesLeft(r.moves);
+  if (r.timeLimit) stat += ' · ' + t.timeLeft(r.timeLeft);
+  popup('trophy', t.treeLit,
+    '<div class="rating">' + marks(r.rank) + '</div><p><b>' + stat + '</b></p><p>' + t.stars + '</p>' +
+    mainBtn(hasNext ? t.nextPuzzle : t.playAgain, hasNext ? 'next' : 'again') +
+    '<div class="minors">' + (hasNext ? smallBtn(t.retry, 'again') : '') + smallBtn(t.select, 'choose') + smallBtn(t.home, 'home') + '</div>');
 }
 
 $('start').onclick = () => start();
 $('choose').onclick = setup;
-$('help').onclick = () => popup('guide', 'How to Play', instructions() + mainBtn('Got It', 'resume'));
+$('help').onclick = () => { if (mode === 'home' || (mode === 'play' && run?.state === 'live')) openGuide(); };
 $('stop').onclick = pause;
 $('retryBtn').onclick = () => { if (active()) start(run.k); };
 copy.onclick = e => {
   const btn = e.target.closest('button'); if (!btn) return;
+  if (btn.dataset.lang) return setLang(btn.dataset.lang);
   if (btn.dataset.level !== undefined) return start(+btn.dataset.level);
   const fn = { home, resume: dismiss, again: () => start(run.k), choose: setup, next: () => start(run.k + 1) }[btn.dataset.do];
   if (fn) fn();
@@ -835,19 +1270,28 @@ function wave(x, y, d, color = '#fffab0', time = .44) { run.waves.push({ x, y, d
 function turnMirror(r, x, y) {
   if (r.state !== 'live') return;
   if (x < 0 || x >= r.cols || y < 0 || y >= r.rows) return;
+  const t = T();
   const p = r.mirrors.find(a => a.x === x && a.y === y);
   if (!p) {
-    if (r.goal[0] === x && r.goal[1] === y) {
-      say(r.dualGoal ? 'Deliver BOTH Gold & Cyan beams to the tree with every lantern lit.' : 'Light every lantern on the way to the tree.', 5);
-    } else if (r.filters.some(([fx0, fy0]) => fx0 === x && fy0 === y)) {
-      say('Frost Filter turns passing light into Aurora Cyan.', 4);
-    } else if (r.portals.some(([a, b]) => (a[0] === x && a[1] === y) || (b[0] === x && b[1] === y))) {
-      say('Aurora Portals teleport light out the paired portal in the same direction.', 4);
-    } else if (r.blocks.some(([bx, by]) => bx === x && by === y)) {
-      say('Glacier Ice blocks light.', 3);
+    // Non-mirror tap: free inspection (0 moves, does NOT start timer)
+    const infoCell = inspectCell(r, x, y);
+    if (infoCell) {
+      say(infoCell.label, 5);
+      if (infoCell.kind === 'portal') {
+        const [a, b] = infoCell.pair;
+        r.links.push({ pts: [tile(r, a[0], a[1]), tile(r, b[0], b[1])], color: '#4ff8bc', time: 1.4, life: 1.4 });
+        wave(...tile(r, a[0], a[1]), 34 * boardMetrics(r).k, '#52f8bc');
+        wave(...tile(r, b[0], b[1]), 34 * boardMetrics(r).k, '#52f8bc');
+      }
     }
     return;
   }
+
+  // First actual move starts the countdown timer on timed puzzles!
+  if (r.timeLimit > 0 && !r.timerStarted) {
+    r.timerStarted = true;
+  }
+
   r.moves--;
   if (p.prism) fx('prism');
   else if (p.group) fx('linked');
@@ -885,28 +1329,28 @@ function turnMirror(r, x, y) {
   if (r.light.pass) {
     qEnd(true);
   } else if (!r.moves) {
-    qEnd(false, r.dualGoal ? 'Out of moves! Trace Gold and Cyan paths back from the tree.' : 'Try tracing a path back from the tree to the star.', 'Out of moves');
+    qEnd(false, r.dualGoal ? t.failP4Moves : t.failClassic, t.outOfMoves);
   } else if (r.dualGoal) {
     const hasG = r.light.goalCols.has(0), hasC = r.light.goalCols.has(1);
     const allLit = r.light.lit.size === r.lamps.length;
-    if (hasG && hasC && !allLit) say('Both beams hit the tree! Light every remaining lantern.', 6);
-    else if (allLit && !hasG && !hasC) say('All lanterns lit! Deliver Gold & Cyan beams to the tree.', 6);
-    else if (allLit && hasG && !hasC) say('All lanterns lit! Now guide Cyan light into the tree.', 6);
-    else if (allLit && !hasG && hasC) say('All lanterns lit! Now guide Gold light into the tree.', 6);
-    else if (hasG && !hasC) say('Gold reached the tree! Guide Cyan light too.', 5);
-    else if (!hasG && hasC) say('Cyan reached the tree! Guide Gold light too.', 5);
+    if (hasG && hasC && !allLit) say(t.p4BothHitNeedLamps, 6);
+    else if (allLit && !hasG && !hasC) say(t.p4AllLitNeedBoth, 6);
+    else if (allLit && hasG && !hasC) say(t.p4AllLitNeedCyan, 6);
+    else if (allLit && !hasG && hasC) say(t.p4AllLitNeedGold, 6);
+    else if (hasG && !hasC) say(t.p4GoldHitNeedCyan, 5);
+    else if (!hasG && hasC) say(t.p4CyanHitNeedGold, 5);
     else qTip();
   } else if (r.light.end) {
-    say('You reached the tree. Light every lantern too!', 12);
+    say(t.treeReachedNeedLamps, 12);
   } else if (r.light.lit.size === r.lamps.length) {
-    say('All lit! Now reach the tree.', 12);
+    say(t.allLitNeedTree, 12);
   } else {
     qTip();
   }
 }
 
 function qTick(dt) {
-  const r = run;
+  const r = run, t = T();
   clock += dt;
   if (noticeTTL > 0 && (noticeTTL -= dt) <= 0) $('notice').hidden = true;
   for (const a of r.sparks) { a.x += a.vx * dt; a.y += a.vy * dt; a.vy += 240 * dt; a.life -= dt; }
@@ -918,15 +1362,19 @@ function qTick(dt) {
     if ((r.wait -= dt) <= 0) { r.state === 'lost' ? failView() : qAdvance(); }
     return;
   }
-  r.t += dt;
   if (r.timeLimit > 0) {
-    r.timeLeft = Math.max(0, r.timeLimit - r.t);
-    const sec = Math.ceil(r.timeLeft);
-    if (sec <= 10 && sec > 0 && sec < r.lastTickSec) { r.lastTickSec = sec; fx('tick'); }
-    if (r.timeLeft <= 0) {
-      qEnd(false, 'Time ran out! Split Gold & Cyan light and watch the shared mirror.', "Time's Up");
-      return;
+    if (r.timerStarted) {
+      r.t += dt;
+      r.timeLeft = Math.max(0, r.timeLimit - r.t);
+      const sec = Math.ceil(r.timeLeft);
+      if (sec <= 10 && sec > 0 && sec < r.lastTickSec) { r.lastTickSec = sec; fx('tick'); }
+      if (r.timeLeft <= 0) {
+        qEnd(false, t.failP4Time, t.timesUp);
+        return;
+      }
     }
+  } else {
+    r.t += dt;
   }
   qHud();
 }
@@ -934,27 +1382,39 @@ function qTick(dt) {
 function qLayout() {
   const h = $('hud').getBoundingClientRect();
   const rect = $('phase').getBoundingClientRect();
-  const top = Math.max(h.bottom, rect.bottom) + (H < 515 ? 30 : W < 651 ? 52 : 48);
+  const top = Math.max(h.bottom, rect.bottom) + (H < 515 ? 28 : W < 651 ? 50 : 48);
   const s = Math.min(W / 425, Math.max(1, H - top - 8) / 620);
   return { x: (W - s * 420) * .5, y: top + (H - top - 620 * s - 8) * .5, s };
 }
 let geom = null;
 function qPos(e) { const a = geom || qLayout(); return [(e.clientX - a.x) / a.s, (e.clientY - a.y) / a.s]; }
+function cellFromPos(r, x, y) {
+  const m = boardMetrics(r);
+  const gx = Math.round((x - m.ox) / m.step), gy = Math.round((y - m.oy) / m.step);
+  if (gx < 0 || gx >= r.cols || gy < 0 || gy >= r.rows) return null;
+  if (Math.abs(x - (m.ox + gx * m.step)) > m.step * .52 || Math.abs(y - (m.oy + gy * m.step)) > m.step * .52) return null;
+  return [gx, gy];
+}
 function qDown(e) {
   const r = run; if (r.state !== 'live') return;
   const [x, y] = qPos(e);
   field.setPointerCapture(e.pointerId); audioOn();
   if (r.finger) return;
-  const m = boardMetrics(r);
+  const cell = cellFromPos(r, x, y);
   r.keyMode = false;
-  r.finger = { id: e.pointerId, x, y, cell: [Math.round((x - m.ox) / m.step), Math.round((y - m.oy) / m.step)] };
+  r.finger = { id: e.pointerId, x, y, cell };
+}
+function qMove(e) {
+  const r = run; if (!r || r.state !== 'live' || e.pointerType === 'touch') return;
+  const [x, y] = qPos(e);
+  r.hoverCell = cellFromPos(r, x, y);
 }
 function qUp(e) {
   const r = run, f = r.finger; if (!f || f.id !== e.pointerId) return;
   r.finger = null;
   if (e.type !== 'pointerup' || r.state !== 'live') return;
   const [x, y] = qPos(e);
-  if (Math.hypot(x - f.x, y - f.y) < 42) turnMirror(r, ...f.cell);
+  if (f.cell && Math.hypot(x - f.x, y - f.y) < 42) turnMirror(r, ...f.cell);
 }
 const vectorKeys = { KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0], KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1] };
 function qKey(e) {
@@ -1098,7 +1558,6 @@ function portalAt(x, y, k = 1) {
 }
 
 function drawBeamLayers(segs, r) {
-  // Detect overlapping Gold + Cyan segments so both remain distinct and luminous.
   const segColors = new Map();
   for (const s of segs) {
     const a = s.x1.toFixed(2) + ',' + s.y1.toFixed(2);
@@ -1145,8 +1604,10 @@ function paintMaze(r) {
   const { segs, lit, hitMirrors, goalCols, pass } = r.light;
   const bm = boardMetrics(r);
   const k = bm.k;
+  const tCopy = T();
+  const activeCell = r.keyMode ? r.focus : r.hoverCell;
+  const hovered = activeCell ? inspectCell(r, activeCell[0], activeCell[1]) : null;
 
-  // Ornate wooden-gilded puzzle frame
   round(9, 60, 402, 489, 26, linear(11, 61, 410, 508, r.dualGoal ? '#4c2c66' : '#9c4634', r.dualGoal ? '#2b1b4a' : '#732238', '#251336'));
   stroke(r.dualGoal ? '#221038' : '#5e1633', 5);
   stroke(brass(), 2.7);
@@ -1160,7 +1621,6 @@ function paintMaze(r) {
     }
   }
 
-  // Grid tiles
   const cellR = bm.step * .48;
   for (let y = 0; y < r.rows; y++) {
     for (let x = 0; x < r.cols; x++) {
@@ -1173,28 +1633,51 @@ function paintMaze(r) {
     }
   }
 
-  // Subtle dashed portal tether
-  for (const [a, b] of r.portals) {
+  // Portal tether (brightens smoothly when inspecting either portal)
+  for (const pair of r.portals) {
+    const [a, b] = pair;
     const [ax, ay] = tile(r, a[0], a[1]), [bx, by] = tile(r, b[0], b[1]);
-    c.save(); c.setLineDash([5, 7]); c.globalAlpha = .25;
-    line(ax, ay, bx, by, '#52f8bc', 2);
+    const isHot = hovered?.kind === 'portal' && hovered.pair === pair;
+    c.save();
+    c.setLineDash(isHot ? [7, 5] : [5, 7]);
+    c.globalAlpha = isHot ? .92 : .24;
+    line(ax, ay, bx, by, isHot ? '#80ffd4' : '#52f8bc', isHot ? 3.2 : 2);
     c.restore();
   }
 
-  // Beams
+  // Hover constellation preview for linked mirrors (0-cost preview before clicking!)
+  if (hovered?.kind === 'linked') {
+    const grp = r.mirrors.filter(m => m.group === hovered.group);
+    const col = hovered.group === 1 ? '#e298ff' : '#ff84ae';
+    if (grp.length > 1) {
+      c.save();
+      c.setLineDash([6, 5]);
+      c.globalAlpha = .85;
+      c.beginPath();
+      grp.forEach((m, i) => { const [px, py] = tile(r, m.x, m.y); c[i ? 'lineTo' : 'moveTo'](px, py); });
+      if (grp.length > 2) c.closePath();
+      stroke(col, 2.8);
+      c.restore();
+    }
+    for (const m of grp) {
+      const [px, py] = tile(r, m.x, m.y);
+      round(px - cellR + 1, py - cellR + 1, cellR * 2 - 2, cellR * 2 - 2, 11 * k, col + '28');
+      stroke(col, 2.5);
+    }
+  }
+
   drawBeamLayers(segs, r);
 
-  // Linked group flash arcs
+  // Flash links (after tapping linked mirrors or portals)
   for (const lk of r.links) {
     const p = lk.life / lk.time;
-    c.save(); c.globalAlpha = p * .85; c.beginPath();
+    c.save(); c.globalAlpha = p * .9; c.beginPath();
     lk.pts.forEach(([px, py], i) => c[i ? 'lineTo' : 'moveTo'](px, py));
     if (lk.pts.length > 2) c.closePath();
     stroke(lk.color, 3.2 * p + 1);
     c.restore();
   }
 
-  // Static elements: Ice blocks, Frost filters, Aurora portals
   for (const [bx, by] of r.blocks) iceBlockAt(...tile(r, bx, by), k);
   for (const [fx0, fy0] of r.filters) frostFilterAt(...tile(r, fx0, fy0), k);
   for (const [a, b] of r.portals) {
@@ -1202,7 +1685,6 @@ function paintMaze(r) {
     portalAt(...tile(r, b[0], b[1]), k);
   }
 
-  // Interactive Mirrors & Splitter Prisms
   r.mirrors.forEach((m, idx) => {
     const [x, y] = tile(r, m.x, m.y);
     local(x, y, k);
@@ -1211,15 +1693,12 @@ function paintMaze(r) {
     const ang = (m.diag ? 1 : -1) * (.7854 - 1.571 * (1 - t) ** 2);
 
     if (m.prism) {
-      // Diamond Splitter Prism
       halo(0, 0, 34, activeBeam ? '#68f4ff88' : '#7ae8ff33');
       dot(0, 0, 29, rad(-4, -10, 44, '#245d8a', '#162552'));
       stroke('#9ef9ff', 2.1);
-      // Diamond prism bezel
       local(0, 0, 1, ang);
       round(-29, -7, 58, 14, 5, linear(-28, -7, 28, 7, '#fff4a8', '#ffffff', '#6ef6ff', '#d4a6ff'));
       stroke(activeBeam ? '#ffe878' : '#e6ffff', 2);
-      // Central prism diamond gem
       shape('M0 -13 L11 0 L0 13 L-11 0 Z', linear(0, -13, 0, 13, '#ffffff', '#8af8ff', '#ffd966'), '#ffffff', 1.6);
       for (let i of [-25, 25]) { round(i - 4, -8, 8, 16, 3, silver()); stroke('#2c6b9c', 1.2); }
       back();
@@ -1229,8 +1708,9 @@ function paintMaze(r) {
       const barCols = m.group === 1 ? ['#fff', '#ffc1ff', '#8f42ff'] : m.group === 2 ? ['#fff', '#ffc2d9', '#e63974'] : ['#fff', '#a4faff', '#269ed0'];
       dot(0, 0, 29, rad(-4, -10, 44, ...baseCols)); stroke(rimCol, 1.8);
       if (m.group === 1) {
+        const cnt = r.mirrors.filter(a => a.group === 1).length;
         for (let s of [-1, 1]) { dot(s * 23, -22, 5.5, '#ce6cff'); spark(s * 23, -22, 4.8, '#fff'); }
-        dot(0, 24, 5, '#ce6cff'); spark(0, 24, 4.2, '#fff');
+        if (cnt >= 3) { dot(0, 24, 5, '#ce6cff'); spark(0, 24, 4.2, '#fff'); }
       } else if (m.group === 2) {
         for (let s of [-1, 1]) { dot(s * 23, -22, 5.5, '#ff6499'); spark(s * 23, -22, 4.8, '#fff'); }
       }
@@ -1244,28 +1724,30 @@ function paintMaze(r) {
     back();
   });
 
-  // Lanterns
   r.lamps.forEach((a, i) => lampAt(...tile(r, a[0], a[1]), lit.has(i), k, a[2] === 1));
-
-  // Goal Christmas Tree
   xmasTree(...tile(r, ...r.goal), .52 * k, pass, r.dualGoal, goalCols);
 
-  // Start Star Emitter
   const [sx, sy] = tile(r, r.start, r.rows - 1);
   local(sx, sy, k);
   halo(0, 0, 44, '#ffcb4bbf'); dot(0, 0, 22, brass()); dot(0, 0, 17, '#b24811'); star(0, 0, .92);
   shape('M-6 -22L0 -32L6 -22Z', '#ffeb87');
   back();
 
-  // Keyboard Focus Box
-  if (r.keyMode) {
-    const [fx1, fy1] = tile(r, ...r.focus);
-    round(fx1 - cellR + 1, fy1 - cellR + 1, cellR * 2 - 2, cellR * 2 - 2, 11 * k, '#ffed8630');
-    stroke('#fff8b6', 3);
+  // Hover / Keyboard focus ring
+  if (activeCell && (r.keyMode || hovered)) {
+    const [hx, hy] = tile(r, ...activeCell);
+    round(hx - cellR + 1, hy - cellR + 1, cellR * 2 - 2, cellR * 2 - 2, 11 * k, r.keyMode ? '#ffed8630' : '#ffffff14');
+    stroke(r.keyMode ? '#fff8b6' : '#a8f6ffbb', r.keyMode ? 3 : 2.1);
   }
 
-  const caption = pass ? 'Tree lit!' : r.k === 3 ? 'Gold + Frost Cyan → Center Tree' : r.k === 2 ? 'Linked mirrors' : 'Tap a mirror to turn it';
-  text(caption, 210, 584, r.k === 3 ? 17 : 19, '#fff3b7', '#351932', 4);
+  // Bottom inline status / hover inspection caption
+  let caption;
+  if (pass) caption = tCopy.treeLit;
+  else if (hovered) caption = hovered.label;
+  else if (r.k === 3) caption = r.timerStarted ? tCopy.capP4Live : (coarse.matches ? tCopy.capP4ReadyTouch : tCopy.capP4Ready);
+  else if (r.k === 2) caption = tCopy.capTwin;
+  else caption = coarse.matches ? tCopy.capClassicTouch : tCopy.capClassic;
+  text(caption, 210, 584, hovered ? 14.5 : (r.k === 3 ? 15.5 : 17), hovered ? '#c8faff' : '#fff3b7', '#261433', 4, 404);
 }
 
 function drawMission() {
@@ -1339,7 +1821,6 @@ function fawn(x, y, h, angle = 0, dir = 1) {
 function coverArt(t) {
   const d = Math.sin(2.6 * t);
   halo(0, 0, 236, '#ff66f466');
-  // Dual-color cover ray showcasing both Gold and Aurora Cyan!
   const goldRay = [[-196, 76], [-196, -43], [10, -43]];
   const cyanRay = [[10, -43], [153, -43], [153, 78], [25, 78], [25, -80]];
   for (const [w, k] of [[17, '#ff9b365a'], [7, '#ffbb24'], [3, '#fff7b9']]) {
@@ -1376,6 +1857,8 @@ function titleScreen(t) {
 }
 
 field.addEventListener('pointerdown', e => { if (e.button === 0 && active()) { e.preventDefault(); qDown(e); } });
+field.addEventListener('pointermove', e => { if (active()) qMove(e); });
+field.addEventListener('pointerleave', () => { if (run) run.hoverCell = null; });
 for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) field.addEventListener(ev, e => { if (active()) qUp(e); });
 document.addEventListener('contextmenu', e => e.preventDefault());
 window.addEventListener('keydown', e => {
@@ -1402,7 +1885,7 @@ function frame(t) {
   if (mode === 'home') titleScreen(idleT); else drawMission();
   lastPaint = t;
 }
-size(); home(); soundIcon(); requestAnimationFrame(frame);
+size(); home(); requestAnimationFrame(frame);
 </script>
 </body>
 </html>
