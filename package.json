@@ -1,0 +1,11 @@
+{
+  "name": "aurora-mirrors",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/verify-puzzles.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/verify-puzzles.mjs && node scripts/build.mjs --check",
+    "preview": "python3 -m http.server 8000 --bind 127.0.0.1 --directory site"
+  }
+}
