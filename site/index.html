@@ -62,7 +62,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 #hud { position: absolute; inset: var(--safe) var(--side) auto; pointer-events: none; z-index: 5; align-items: flex-start; height: var(--ui); }
 #hud button, #home button { pointer-events: auto; }
 
-#best, .round, #choose, #stats, #phase, .langSwitch {
+#best, .round, .pillBtn, #stats, #phase, .langSwitch {
   background: linear-gradient(170deg, #163662d9, #071b41db);
   color: #fff0c3;
   box-shadow: 0 3px 0 #08132d77, inset 0 1px 0 #ffffff2e, var(--shade);
@@ -129,10 +129,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   font-weight: 800;
   color: #7c4430;
 }
-.modalLang button[aria-pressed="true"] {
-  background: #b93b26;
-  color: #fff8df;
-}
+.modalLang button[aria-pressed="true"] { background: #b93b26; color: #fff8df; }
 .modalLang button:hover { transform: none; }
 
 #actions {
@@ -140,13 +137,14 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   left: 50%;
   transform: translateX(-50%);
   pointer-events: none;
-  top: 76%;
+  top: 75.5%;
   display: flex;
-  gap: clamp(14px, 2.5vh, 24px);
+  gap: clamp(13px, 2.2vh, 22px);
   flex-direction: column;
   align-items: center;
 }
 .hero-cta { display: inline-flex; justify-content: center; white-space: nowrap; }
+.subActions { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: nowrap; }
 .btn.btn-primary {
   background: linear-gradient(#ff6251 0%, #fa3832 36%, #d71922 78%, #e52b22);
   font-weight: 900;
@@ -172,14 +170,21 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 #start {
   font-family: Lilita, ZcoolKuaiLe, Hop, ZcoolHuangYou, 'PingFang SC', sans-serif;
   font-size: clamp(23px, min(4.5vh, 7.6vw), 42px);
-  height: clamp(58px, min(8.8vh, 13.5vw), 90px);
+  height: clamp(58px, min(8.8vh, 13.5vw), 88px);
   width: max(224px, min(33vh, 64vw));
   padding: 0 22px;
   gap: .42em;
 }
 #start svg { width: .86em; height: .92em; filter: drop-shadow(0 3px 0 #951312); }
-#choose { font-size: clamp(15px, 2.1vh, 19px); white-space: nowrap; min-height: 42px; padding: .48em 1.25em; gap: 8px; border-radius: 28px; }
-#choose svg { height: 1.15em; width: 1.15em; }
+.pillBtn {
+  font-size: clamp(14px, 1.95vh, 18px);
+  white-space: nowrap;
+  min-height: 42px;
+  padding: .46em 1.15em;
+  gap: 7px;
+  border-radius: 28px;
+}
+.pillBtn svg { height: 1.12em; width: 1.12em; }
 
 #stats { gap: 11px; color: #fff6d8; padding: 0 16px; }
 #stats span { display: flex; gap: 5px; align-items: center; }
@@ -246,7 +251,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   background: none;
   max-width: none;
   max-height: none;
-  width: min(510px, 93vw);
+  width: min(520px, 93vw);
   touch-action: pan-y;
 }
 #dialog::backdrop { background: #030b27a6; backdrop-filter: blur(7px); }
@@ -270,14 +275,15 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 #copy p { font-weight: 500; line-height: 1.5; font-size: 14px; letter-spacing: .02em; margin: 6px auto; color: #724037; }
 #copy p b { color: #9b281b; }
 #copy .btn { width: 88%; justify-content: center; font-size: 21px; min-height: 46px; margin: 10px auto 6px; }
+
 #copy .levels { display: grid; gap: 7px; margin-top: 8px; }
 .levels button {
   border: 1px solid #f3ca8b;
   border-radius: 15px;
-  padding: 9px 12px;
+  padding: 8px 11px;
   background: #fffefa9c;
   gap: 10px;
-  font-size: 15.5px;
+  font-size: 15px;
   color: #652e26;
   justify-content: flex-start;
   box-shadow: 0 2px #eec488;
@@ -285,12 +291,12 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   white-space: normal;
 }
 .levels button em {
-  font: 900 17px/1.1 Hop, sans-serif;
+  font: 900 16px/1.1 Hop, sans-serif;
   display: grid;
   place-items: center;
   border-radius: 40%;
-  width: 35px;
-  height: 35px;
+  width: 33px;
+  height: 33px;
   flex: none;
   background: linear-gradient(#53b393, #0a765e);
   color: white;
@@ -299,15 +305,36 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 }
 .levels button.pick { border-color: #df671a; background: #ffe6ac; box-shadow: 0 2px #dd8035; }
 .levels button.pick em { background: linear-gradient(#ff6b3a, #c9271c); box-shadow: inset 0 -3px #84231944; }
-.levels button.expert { border-color: #8b5cf6; background: linear-gradient(135deg, #fff8ee, #f3e8ff); box-shadow: 0 2px #b684e8; }
-.levels button.expert.pick { border-color: #a855f7; background: linear-gradient(135deg, #ffe9b8, #ebd5ff); box-shadow: 0 2px #9333ea; }
-.levels button.expert em { background: linear-gradient(145deg, #8b5cf6, #3b1d85); box-shadow: inset 0 -3px #220c5666; }
-.levels button > svg, .marks { margin-left: auto; }
-.marks { display: inline-flex; gap: 3px; color: #dbc7a2; flex: none; }
-.marks svg { width: 17px !important; height: 17px !important; }
-#copy .course { display: grid; gap: 2px; text-align: left; font-size: 15.5px; line-height: 1.25; }
+.levels button.d4 { border-color: #b48bf7; background: linear-gradient(135deg, #fffdf6, #f5ecff); box-shadow: 0 2px #c29cf5; }
+.levels button.d5 { border-color: #e07aa0; background: linear-gradient(135deg, #fff9ee, #fce9f5); box-shadow: 0 2px #d982a9; }
+.levels button.d4 em { background: linear-gradient(145deg, #8b5cf6, #4b1f9e); }
+.levels button.d5 em { background: linear-gradient(145deg, #df3f78, #7b1448); }
+.levels button.pick.d4, .levels button.pick.d5 { background: linear-gradient(135deg, #ffe7b0, #f4d6ff); border-color: #a855f7; }
+.levels button > svg, .lvlMeta { margin-left: auto; }
+.lvlMeta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; }
+.lvlBest { font-size: 11.5px; color: #7a4b35; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.marks { display: inline-flex; gap: 2px; color: #dbc7a2; flex: none; }
+.marks svg { width: 16px !important; height: 16px !important; }
+#copy .course { display: grid; gap: 2px; text-align: left; font-size: 15px; line-height: 1.25; }
+.courseHead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .course small { font-size: 12px; color: #856349; font-weight: 600; }
-.levels button.expert .course small { color: #6a32a8; }
+.diffTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: white;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.diff-1 { background: #16876a; }
+.diff-2 { background: #1e73be; }
+.diff-3 { background: #c57810; }
+.diff-4 { background: #7b3ec9; }
+.diff-5 { background: #bf2657; }
 
 .panelText { text-align: left; padding: 2px 3px; }
 .legend {
@@ -332,18 +359,21 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 .minors button { font-size: 14.5px; color: #7d3926; min-height: 38px; border-radius: 999px; padding: 0 14px; background: #e5b15440; }
 .prize { margin: 2px auto 6px; display: grid; place-items: center; }
 .prize svg { width: 72px !important; height: 72px !important; color: #ffb92e; stroke-width: 0 !important; filter: drop-shadow(0 4px #b85b19) drop-shadow(0 3px 8px #ffc851); }
-#copy .rating { margin: 12px auto 6px; }
+#copy .rating { margin: 10px auto 6px; }
 #copy .rating svg { width: 40px !important; height: 40px !important; }
+.shareWrap { margin: 8px auto 10px; border-radius: 18px; overflow: hidden; border: 2px solid #dfae64; box-shadow: 0 8px 20px #1b112c38; background: #0c1c3f; }
+.sharePreview { width: 100%; height: auto; display: block; }
+.copyToast { font-size: 13px; color: #0e7a56; font-weight: 800; min-height: 20px; margin: 2px 0 0; }
 
 @font-face { font-family: Lilita; src: url('lilita-94c16be193a1.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: Hop; src: url('nunito-9e6c7f1f1608.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: ZcoolKuaiLe; src: url('zcool-kuaile-892902ff6a17.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: ZcoolHuangYou; src: url('zcool-huangyou-e9c7b50985fb.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: ZcoolKuaiLe; src: url('zcool-kuaile-07958ad157e2.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: ZcoolHuangYou; src: url('zcool-huangyou-5407aacbd907.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
 
 @media (max-aspect-ratio: 4/5) {
   :root { --ui: 42px; --side: max(12px, env(safe-area-inset-left)); --safe: max(14px, env(safe-area-inset-top)); }
   #start { font-size: clamp(22px, min(3.5vh, 6.4vw), 34px); height: clamp(56px, 7.8vh, 74px); width: min(64vw, 290px); }
-  #actions { top: 76.5%; gap: clamp(14px, 2.2vh, 20px); }
+  #actions { top: 76%; gap: clamp(13px, 2vh, 18px); }
 }
 @media (max-width: 650px) {
   :root { --ui: 40px; }
@@ -355,24 +385,25 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   .voyage #notice { top: calc(var(--safe) + var(--ui) + 46px); font-size: clamp(12.5px, 3.6vw, 15px); }
   #best { padding: 0 12px 0 10px; font-size: 14px; }
   .langSwitch button { padding: 0 9px; font-size: 12px; }
+  .pillBtn { font-size: 13.5px; padding: .42em .9em; min-height: 38px; }
   .legend { grid-template-columns: 1fr; }
 }
 @media (max-height: 680px) {
-  #paper { padding: 18px 14px 14px; }
+  #paper { padding: 16px 14px 14px; }
   #headline { font-size: 22px; margin: 0 0 8px; }
-  .levels button { padding: 6px 9px; font-size: 14.5px; }
-  .levels button em { height: 29px; width: 29px; font-size: 14px; }
-  #copy p { font-size: 13.5px; margin: 6px auto; }
+  .levels button { padding: 6px 9px; font-size: 14px; }
+  .levels button em { height: 28px; width: 28px; font-size: 14px; }
+  #copy p { font-size: 13px; margin: 5px auto; }
   #close { top: 9px; right: 10px; width: 34px; height: 34px; }
-  #actions { top: 75%; gap: 12px; }
-  #choose { min-height: 36px; font-size: 14px; }
-  #start { height: 52px; font-size: 21px; }
+  #actions { top: 74.5%; gap: 11px; }
+  .pillBtn { min-height: 36px; font-size: 13.5px; }
+  #start { height: 50px; font-size: 21px; }
 }
 @media (max-height: 515px) and (orientation: landscape) {
   :root { --ui: 36px; --safe: 10px; --side: 12px; }
-  #actions { top: 79%; flex-direction: row; gap: 18px; }
-  #start { width: 167px; height: clamp(38px, 11vh, 50px); font-size: 21px; }
-  #choose { min-height: 33px; }
+  #actions { top: 79%; flex-direction: row; gap: 14px; }
+  #start { width: 160px; height: clamp(38px, 11vh, 48px); font-size: 20px; }
+  .pillBtn { min-height: 33px; font-size: 13px; padding: .35em .85em; }
   .voyage #phase { top: 0; min-width: 86px; height: 34px; padding: 0 10px; font-size: 12px; }
   .voyage #notice { top: 50px; font-size: 12.5px; }
   .voyage #stats { font-size: 12px; padding: 0 8px; gap: 6px; }
@@ -392,6 +423,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 <symbol id="ask" viewBox="0 0 24 24"><path stroke-width="3" d="M7 8a5 5 0 1 1 7.5 4.3C12 13.5 12 14 12 15M12 20v.15"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8.3 5.5v13m7.4-13v13" stroke-width="4.5"/></symbol>
 <symbol id="retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.6M4 12V6m0 6h6" stroke-width="2.5"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7 15.4 6.3M8.6 13.3l6.8 4.4"/></symbol>
 <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke-width="3"/></symbol>
 <symbol id="play" viewBox="0 0 26 28"><path d="M3 5Q3 1 7 3L23 12Q26 14 23 16L7 25Q3 27 3 23Z" fill="#ffdf70" stroke="#fff5bc" stroke-width="1.7"/></symbol>
 <symbol id="star" viewBox="0 0 32 32"><path stroke-linejoin="round" stroke-width="3.6" stroke="currentColor" fill="currentColor" d="m16 3 4 8 9 1.3-6.5 6.4 1.6 9L16 23.5 7.9 27.7l1.6-9L3 12.3 12 11Z"/></symbol>
@@ -420,7 +452,10 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   <h1>Aurora Mirrors</h1>
   <div id="actions">
    <div class="hero-cta"><button class="btn btn-primary" id="start"><svg><use href="#play"/></svg><span id="startText">Play</span></button></div>
-   <button id="choose"><svg><use href="#mirror"/></svg><span id="chooseText">Puzzle Select</span></button>
+   <div class="subActions">
+    <button id="choose" class="pillBtn"><svg><use href="#mirror"/></svg><span id="chooseText">Puzzle Select</span></button>
+    <button id="shareBtn" class="pillBtn"><svg><use href="#share"/></svg><span id="shareText">Share Record</span></button>
+   </div>
   </div>
  </section>
  <button id="field" hidden aria-label="Tap a mirror or prism to rotate it."></button>
@@ -430,17 +465,26 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   <h2 id="headline"></h2><div id="copy"></div>
  </div></dialog>
 </main>
+<script src="puzzles-787f08b40398.js"></script>
 <script>
 "use strict";
 
+const puzzles = window.AURORA_PUZZLES || [];
+
 // =========================================================================
-// BILINGUAL COPY (Auto-detects zh / en, switchable via segmented toggle)
+// BILINGUAL COPY
 // =========================================================================
 const I18N = {
   en: {
     play: "Play",
     cont: "Continue",
     select: "Puzzle Select",
+    share: "Share Record",
+    shareTitle: "PK Record Card",
+    downloadPng: "Download PNG",
+    copyText: "Copy Text",
+    copied: "Copied to clipboard!",
+    copyFailed: "Copy failed — please download PNG",
     howToPlay: "How to Play",
     paused: "Paused",
     resume: "Resume",
@@ -454,51 +498,43 @@ const I18N = {
     outOfMoves: "Out of moves",
     timesUp: "Time's Up",
     moves: n => "Moves " + n,
+    movesUsed: (u, l) => u + "/" + l + " moves",
     movesLeft: n => n + " move" + (n === 1 ? "" : "s") + " left",
-    timeLeft: s => s.toFixed(1) + "s left",
+    clearTime: s => "Cleared in " + fmtDuration(s, "en"),
+    bestTag: "Optimal!",
     puzzleOf: (i, t) => "Puzzle " + i + " / " + t,
     ready: "Ready",
-    levels: [
-      { name: "First Light", sub: "5×6 · Classic" },
-      { name: "Crossed Paths", sub: "5×6 · Self-crossing" },
-      { name: "Twin Mirrors", sub: "5×6 · Linked pair" },
-      { name: "Solstice Prism", sub: "6×7 · 120s · Prism · Portal · Dual Color", expert: true }
-    ],
-    hints: [
-      "Light every lantern, then reach the tree.",
-      "The beam can cross its own path.",
-      "Purple mirrors turn together.",
-      "Inspect any tile freely — 120s timer starts on your first move!"
-    ],
-    hintActiveP4: "Split Gold & Frost Cyan light into the center tree before time runs out!",
+    diffNames: ["", "Easy", "Medium", "Hard", "Expert", "Master"],
+    hintActiveTimed: "Timer running! Guide Gold & Frost Cyan light into the tree.",
     objective: "Guide starlight through every lantern and into the Christmas tree.",
-    input: "Click or tap a mirror / prism to rotate it (1 move). Hover or tap any other tile to inspect it for free — the 120s timer in Puzzle 4 does not start until your first move.",
+    input: "Click or tap a mirror / prism to rotate it (1 move). Hover or tap any other tile to inspect it for free — timers and clear-time clocks only start on your first move.",
     keys: "Keyboard: Arrow keys / WASD to inspect, Space / Enter to rotate, R to restart, P / Esc to pause.",
-    tip: "In Puzzle 4 (Solstice Prism), deliver BOTH Gold & Frost Cyan beams into the center tree while lighting every matching lantern.",
+    tipDual: "Deliver BOTH Gold & Frost Cyan beams into the tree while lighting every matching lantern.",
+    tipClassic: "Trace the beam path backward from the Christmas tree to the star.",
     starsLabel: "Stars",
-    stars: "Solve for 1 star. Earn another for each move left, up to 3 stars (exact 10-move optimal = 3★ on Solstice Prism).",
+    stars: "Solve for 1 star. Earn another for each move left, up to 3 stars (optimal solve = 3★ on Hard–Master).",
     failClassic: "Try tracing a path back from the tree to the star.",
-    failP4Moves: "Out of moves! Trace both Gold and Cyan circuits back from the center tree.",
-    failP4Time: "Time ran out! Split Gold & Cyan light and watch the double-sided shared mirror.",
-    treeNeedAll: "Light every lantern on the way to the tree.",
+    failDualMoves: "Out of moves! Trace both Gold and Cyan circuits back from the tree.",
+    failTime: "Time ran out! Split Gold & Cyan light and watch linked or shared mirrors.",
     treeReachedNeedLamps: "You reached the tree. Light every lantern too!",
     allLitNeedTree: "All lit! Now reach the tree.",
-    p4BothHitNeedLamps: "Both beams hit the tree! Light every remaining lantern.",
-    p4AllLitNeedBoth: "All lanterns lit! Deliver BOTH Gold & Cyan beams to the tree.",
-    p4AllLitNeedCyan: "All lanterns lit! Now guide Frost Cyan light into the tree.",
-    p4AllLitNeedGold: "All lanterns lit! Now guide Gold light into the tree.",
-    p4GoldHitNeedCyan: "Gold reached the tree! Guide Frost Cyan light too.",
-    p4CyanHitNeedGold: "Frost Cyan reached the tree! Guide Gold light too.",
-    capClassic: "Click a mirror to rotate it",
-    capClassicTouch: "Tap a mirror to rotate it",
-    capTwin: "Linked purple mirrors turn together",
-    capP4Ready: "Inspect tiles freely · Timer starts on 1st move",
-    capP4ReadyTouch: "Tap non-mirror tiles to inspect · Timer starts on 1st move",
-    capP4Live: "Gold + Frost Cyan → Center Tree",
+    dualBothHitNeedLamps: "Both beams hit the tree! Light every remaining lantern.",
+    dualAllLitNeedBoth: "All lanterns lit! Deliver BOTH Gold & Cyan beams to the tree.",
+    dualAllLitNeedCyan: "All lanterns lit! Now guide Frost Cyan light into the tree.",
+    dualAllLitNeedGold: "All lanterns lit! Now guide Gold light into the tree.",
+    dualGoldHitNeedCyan: "Gold reached the tree! Guide Frost Cyan light too.",
+    dualCyanHitNeedGold: "Frost Cyan reached the tree! Guide Gold light too.",
+    capClassic: "Hover tiles to inspect · Click a mirror to rotate",
+    capClassicTouch: "Tap a mirror to rotate · Tap other tiles to inspect",
+    capTwin: "Linked mirrors turn together",
+    capTimedReady: "Inspect tiles freely · Timer starts on 1st move",
+    capTimedReadyTouch: "Tap non-mirror tiles to inspect · Timer starts on 1st move",
+    capDualLive: "Gold + Frost Cyan → Center Tree",
     inspect: {
       blue: "Blue Mirror · Rotates alone (/ ↔ \\, 1 move)",
       purple3: "Purple Triad (×3) · Turns all 3 linked mirrors together (1 move)",
       purple2: "Purple Twins (×2) · Turns both linked mirrors together (1 move)",
+      rose3: "Rose Triad (×3) · Turns all 3 linked mirrors together (1 move)",
       rose2: "Rose Pair (×2) · Turns both linked mirrors together (1 move)",
       prism: "Splitter Prism · Splits light straight + 90° (1 move)",
       filter: "Frost Filter · Turns passing light into Frost Cyan (free)",
@@ -519,14 +555,39 @@ const I18N = {
       { id: "portal", title: "Aurora Portals", desc: "Paired rings teleport light out the other side in the same direction." },
       { id: "ice", title: "Glacier Ice", desc: "Solid crystal wall that blocks any beam." },
       { id: "lamps", title: "Gold & Frost Lanterns", desc: "Gold lanterns need Gold light; Frost lanterns need Cyan light." },
-      { id: "tree", title: "Center Tree & Timer", desc: "Deliver BOTH colors to win. 120s timer starts on your 1st move." }
+      { id: "tree", title: "Dual Tree & Timer", desc: "Deliver BOTH colors to win. Timed clocks start on move 1." }
     ],
+    card: {
+      subtitle: "OPTICAL PUZZLE · BATTLE RECORD",
+      cleared: "Cleared",
+      stars: "Stars",
+      totalTime: "Total Time",
+      rank: "Rank",
+      colLevel: "PUZZLE",
+      colDiff: "DIFF",
+      colStatus: "STATUS",
+      colStars: "STARS",
+      colMoves: "BEST MOVES",
+      colTime: "BEST TIME",
+      done: "Cleared",
+      todo: "Locked/Open",
+      open: "Not yet",
+      optBadge: "OPT",
+      footer: "Aurora Mirrors · Can you beat my moves & clear time?",
+      ranks: ["Star Novice", "Aurora Seeker", "Prism Crafter", "Solstice Master", "Polar Legend"]
+    },
     aria: { restart: "Restart puzzle", help: "How to play", pause: "Pause", close: "Close", soundOn: "Turn sound on", soundOff: "Turn sound off" }
   },
   zh: {
     play: "开始游戏",
     cont: "继续挑战",
     select: "选择关卡",
+    share: "分享战绩",
+    shareTitle: "通关战绩卡",
+    downloadPng: "下载战绩图片",
+    copyText: "复制文字战绩",
+    copied: "已复制战绩文本，可直接粘贴 PK！",
+    copyFailed: "复制失败，可直接下载战绩图片",
     howToPlay: "玩法说明",
     paused: "已暂停",
     resume: "继续游戏",
@@ -540,51 +601,43 @@ const I18N = {
     outOfMoves: "步数用完",
     timesUp: "时间到",
     moves: n => n + " 步",
+    movesUsed: (u, l) => u + "/" + l + " 步",
     movesLeft: n => "剩余 " + n + " 步",
-    timeLeft: s => "剩余 " + s.toFixed(1) + " 秒",
+    clearTime: s => "通关用时 " + fmtDuration(s, "zh"),
+    bestTag: "最优解！",
     puzzleOf: (i, t) => "第 " + i + " / " + t + " 关",
     ready: "待命",
-    levels: [
-      { name: "初遇星光 · First Light", sub: "5×6 · 基础单镜反射" },
-      { name: "光路交错 · Crossed Paths", sub: "5×6 · 光束自交叉" },
-      { name: "双生联动 · Twin Mirrors", sub: "5×6 · 紫色联动镜组" },
-      { name: "至日棱镜 · Solstice Prism", sub: "6×7 · 120s 限时 · 棱镜 · 传送门 · 双色光", expert: true }
-    ],
-    hints: [
-      "点亮所有灯笼，再把星光引向圣诞树。",
-      "星光可以穿过自己的光路。",
-      "紫色联动镜会同步一起旋转。",
-      "可先悬停或点击查看各元素作用 —— 走出第 1 步后才开始 120 秒倒计时！"
-    ],
-    hintActiveP4: "倒计时已开始！将金光与极光青光同时引向中央圣诞树。",
+    diffNames: ["", "入门", "进阶", "困难", "专家", "大师"],
+    hintActiveTimed: "倒计时已开始！将金光与极光青光同时引向圣诞树。",
     objective: "转动镜子与棱镜，让星光同时点亮所有灯笼并抵达圣诞树。",
-    input: "点击镜子或棱镜旋转（每次 1 步）。悬停或点击非镜子格可免费查看说明；第 4 关可先充分观察棋盘，走出第 1 步后才开始 120 秒倒计时。",
+    input: "点击镜子或棱镜旋转（每次 1 步）。悬停或点击非镜子格可免费查看说明；所有关卡的计时与倒计时均从走出第 1 步才开始。",
     keys: "键盘：方向键 / WASD 移动聚焦并查看，空格 / 回车旋转，R 重开，P / Esc 暂停。",
-    tip: "第 4 关（至日棱镜）需要同时点亮全部金色与冰晶灯笼，并让金色与青色两束光同时汇入中央圣诞树。",
+    tipDual: "双色关卡需同时点亮金色与冰晶灯笼，并让金光与青光同时汇入圣诞树。",
+    tipClassic: "试着从圣诞树往星光起点反推光路。",
     starsLabel: "星级评定",
-    stars: "通关得 1 星，每多剩余 1 步加 1 星，最高 3 星（第 4 关 10 步最优解即 3★）。",
+    stars: "通关得 1 星，每多剩余 1 步加 1 星，最高 3 星（困难至大师关达成最优解即 3★）。",
     failClassic: "试着从圣诞树往星光起点反推光路。",
-    failP4Moves: "步数用完了！试着从中央圣诞树分别反推金光与青光路线。",
-    failP4Time: "时间到了！注意分光棱镜和可双面复用的紫色联动镜。",
-    treeNeedAll: "需先点亮所有灯笼，再把光引向圣诞树。",
+    failDualMoves: "步数用完了！试着从圣诞树分别反推金光与青光路线。",
+    failTime: "时间到了！留意分光棱镜、传送门与联动/双面复用镜。",
     treeReachedNeedLamps: "光线已到圣诞树，还需同时点亮所有灯笼！",
     allLitNeedTree: "灯笼全亮啦！现在把光引向圣诞树。",
-    p4BothHitNeedLamps: "金光与青光均已抵达圣诞树！还差未点亮的灯笼。",
-    p4AllLitNeedBoth: "灯笼全亮啦！请将金光与青光同时引入中央圣诞树。",
-    p4AllLitNeedCyan: "灯笼全亮啦！还差一束极光青光汇入圣诞树。",
-    p4AllLitNeedGold: "灯笼全亮啦！还差一束金光汇入圣诞树。",
-    p4GoldHitNeedCyan: "金光已抵达圣诞树！还需引入极光青光。",
-    p4CyanHitNeedGold: "青光已抵达圣诞树！还需引入金光。",
+    dualBothHitNeedLamps: "金光与青光均已抵达圣诞树！还差未点亮的灯笼。",
+    dualAllLitNeedBoth: "灯笼全亮啦！请将金光与青光同时引入圣诞树。",
+    dualAllLitNeedCyan: "灯笼全亮啦！还差一束极光青光汇入圣诞树。",
+    dualAllLitNeedGold: "灯笼全亮啦！还差一束金光汇入圣诞树。",
+    dualGoldHitNeedCyan: "金光已抵达圣诞树！还需引入极光青光。",
+    dualCyanHitNeedGold: "青光已抵达圣诞树！还需引入金光。",
     capClassic: "悬停查看元素 · 点击镜子旋转",
     capClassicTouch: "点击镜子旋转 · 点击其他格查看说明",
-    capTwin: "紫色联动镜会同步旋转",
-    capP4Ready: "悬停或点选可免费查看机制 · 走出第 1 步开始计时",
-    capP4ReadyTouch: "点击非镜子格可查看说明 · 走出第 1 步开始计时",
-    capP4Live: "金光 + 极光青 → 汇入中央圣诞树",
+    capTwin: "同色联动镜会同步旋转",
+    capTimedReady: "悬停或点选免费查看机制 · 走出第 1 步开始计时",
+    capTimedReadyTouch: "点击非镜子格可查看说明 · 走出第 1 步开始计时",
+    capDualLive: "金光 + 极光青 → 汇入圣诞树",
     inspect: {
       blue: "普通蓝镜 · 单独旋转（/ ↔ \\，消耗 1 步）",
       purple3: "紫色三联镜（×3）· 点击同步旋转同组 3 块镜子（1 步）",
       purple2: "紫色双联镜（×2）· 点击同步旋转同组 2 块镜子（1 步）",
+      rose3: "玫红三联镜（×3）· 点击同步旋转同组 3 块镜子（1 步）",
       rose2: "玫红双联镜（×2）· 点击同步旋转同组 2 块镜子（1 步）",
       prism: "分光棱镜 · 旋转 / \\，光线同时直穿 + 90° 反射（1 步）",
       filter: "冰晶滤镜 · 经过的光线变为极光青（不耗步）",
@@ -593,23 +646,43 @@ const I18N = {
       lampGold: "金色灯笼 · 必须由金色星光点亮",
       lampCyan: "冰晶灯笼 · 必须由极光青光点亮",
       lampAny: "星光灯笼 · 光束经过即可点亮",
-      treeDual: "中央圣诞树 · 需同时接收金光与青光并点亮所有灯笼",
+      treeDual: "圣诞树终点 · 需同时接收金光与青光并点亮所有灯笼",
       treeSingle: "圣诞树终点 · 点亮所有灯笼并将星光引入此处",
       star: "星光起点 · 向上发射金色星光"
     },
     legend: [
       { id: "blue", title: "普通蓝镜", desc: "点击单独旋转 / 与 \\，消耗 1 步。" },
-      { id: "purple", title: "紫 / 玫红联动镜", desc: "同色联动镜只需 1 步即可同步翻转（悬停可预览连线）。" },
-      { id: "prism", title: "分光棱镜", desc: "可点击旋转；光线穿过时会分裂为「直穿 + 90° 反射」两束。" },
+      { id: "purple", title: "紫 / 玫红联动镜", desc: "同色联动镜只需 1 步即可同步翻转（悬停预览连线）。" },
+      { id: "prism", title: "分光棱镜", desc: "可点击旋转；光线穿过时分裂为「直穿 + 90° 反射」两束。" },
       { id: "filter", title: "冰晶滤镜", desc: "固定雪花透镜，将经过的金光转化为极光青光。" },
-      { id: "portal", title: "极光传送门", desc: "成对翡翠旋涡，光线从一端进入后沿同方向从另一端射出。" },
+      { id: "portal", title: "极光传送门", desc: "成对翡翠旋涡，光线从一端进入沿同方向从另一端射出。" },
       { id: "ice", title: "冰墙障碍", desc: "实体冰晶块，阻挡任何颜色的光束。" },
       { id: "lamps", title: "双色灯笼", desc: "金色灯笼需金光点亮，冰晶灯笼需极光青光点亮。" },
-      { id: "tree", title: "中央树与延时计时", desc: "双色光同时汇入即通关；走出第 1 步后才开始 120s 倒计时。" }
+      { id: "tree", title: "双色终点与计时", desc: "双色光同时汇入通关；所有计时均从第 1 步开始。" }
     ],
+    card: {
+      subtitle: "极光镜阵 · 通关 PK 战绩卡",
+      cleared: "通关进度",
+      stars: "总星数",
+      totalTime: "累计用时",
+      rank: "当前段位",
+      colLevel: "关卡",
+      colDiff: "难度",
+      colStatus: "状态",
+      colStars: "星级",
+      colMoves: "最佳步数",
+      colTime: "最快用时",
+      done: "已通关",
+      open: "未通关",
+      optBadge: "最优",
+      footer: "极光镜阵 · 来 PK 你的通关星数、步数与用时！",
+      ranks: ["星光见习", "极光学者", "棱镜工匠", "至日大师", "极夜传奇"]
+    },
     aria: { restart: "重新开始", help: "玩法说明", pause: "暂停", close: "关闭", soundOn: "开启声音", soundOff: "静音" }
   }
 };
+
+const DIFF_COLORS = ["", "#16876a", "#1e73be", "#c57810", "#7b3ec9", "#bf2657"];
 
 const LEGEND_SVGS = {
   blue: '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#144468" stroke="#62b9c9" stroke-width="1.6"/><g transform="translate(14 14) rotate(-45)"><rect x="-10" y="-2.8" width="20" height="5.6" rx="2.5" fill="#9cf8ff" stroke="#fff" stroke-width="1"/><rect x="-11" y="-3.5" width="3" height="7" rx="1" fill="#ffb838"/><rect x="8" y="-3.5" width="3" height="7" rx="1" fill="#ffb838"/></g></svg>',
@@ -623,7 +696,8 @@ const LEGEND_SVGS = {
 };
 
 const info = {
-  slug: "aurora-mirrors-solstice-v4",
+  slug: "aurora-mirrors-records-v5",
+  legacySlug: "aurora-mirrors-solstice-v4",
   words: ["Aurora", "Mirrors"],
   colors: ["#802b96", "#481771", "#c36aff", "#7522aa"]
 };
@@ -655,6 +729,15 @@ function size() {
   S = Math.min(W / 424, H / 715);
   wx = S * (1 + .48 * clamp((W / H - .66) * 1.34));
   baseY = H * (W > H * 1.7 ? .75 : .71);
+}
+
+function fmtDuration(sec, lang = store.lang) {
+  if (sec == null || !isFinite(sec)) return "--";
+  const rounded = Math.round(sec * 10) / 10;
+  if (rounded < 60) return rounded.toFixed(1) + (lang === "zh" ? "s" : "s");
+  const m = Math.floor(rounded / 60);
+  const s = (rounded % 60).toFixed(1).padStart(4, "0");
+  return m + "m " + s + "s";
 }
 
 function linear(x, y, dx, dy, ...colors) {
@@ -771,7 +854,7 @@ function backdrop(n) {
   skyCache[n] = out; return out;
 }
 const sceneRand = random(258912), powder = Array.from({ length: 190 }, () => [sceneRand(), sceneRand(), sceneRand(), sceneRand()]);
-function sky(l, t, cam = 0) {
+function sky(l, t, cam = 0, isAurora = false) {
   const index = stages[l].sky, b = backdrop(index);
   c.fillStyle = ['#153b66', '#7b4375', '#163868'][index]; c.fillRect(0, 0, W, H);
   if (b) {
@@ -780,7 +863,7 @@ function sky(l, t, cam = 0) {
     c.drawImage(b, -W * zoom * .5, -H * zoom * (1 - climb), W * (1 + zoom), H * (1 + zoom));
   }
   if (mode !== 'home') {
-    c.fillStyle = run?.k === 3 ? '#1018466a' : '#5d113865'; c.fillRect(0, 0, W, H);
+    c.fillStyle = isAurora ? '#1018466a' : '#5d113865'; c.fillRect(0, 0, W, H);
     const shade = linear(W * .5 - 240 * wx, 0, W * .5 + 240 * wx, 0, '#0c1e4800', '#08153842', '#0c1e4800');
     c.fillStyle = shade; c.fillRect(0, 0, W, H);
   }
@@ -795,7 +878,7 @@ function sky(l, t, cam = 0) {
       if (y < 0 || y > H) continue;
       c.globalAlpha = (sparse ? .30 : .58) * (.64 + z * .32);
       local(x, y, (.44 + z * .4) * S, .135 * Math.sin(i + t * .65));
-      if (run?.k === 3) {
+      if (isAurora) {
         halo(0, 0, 24, i % 2 ? '#4df3ff80' : '#d082ff80');
         spark(0, 0, 10 + 3 * u, i % 2 ? '#d8ffff' : '#fffbe0');
       } else {
@@ -816,17 +899,45 @@ function sky(l, t, cam = 0) {
   c.globalAlpha = 1;
 }
 
-const KEY = info.slug;
+// =========================================================================
+// ID-BASED STORAGE & LEGACY MIGRATION
+// =========================================================================
 const defaultLang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
-let store = { next: 3, bestTime: 0, muted: false, stars: [0, 0, 0, 0], lang: defaultLang };
+let store = { lastId: puzzles[0]?.id || 'first-light', muted: false, lang: defaultLang, records: {} };
 try {
-  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-  Object.assign(store, saved);
-  if (!Array.isArray(store.stars) || store.stars.length < 4) store.stars = [0, 0, 0, 0];
+  const saved = JSON.parse(localStorage.getItem(info.slug) || 'null');
+  if (saved) {
+    Object.assign(store, saved);
+    if (!store.records || typeof store.records !== 'object') store.records = {};
+  } else {
+    // Migrate legacy v4 star array if present
+    const legacy = JSON.parse(localStorage.getItem(info.legacySlug) || 'null');
+    if (legacy) {
+      if (typeof legacy.muted === 'boolean') store.muted = legacy.muted;
+      if (legacy.lang === 'zh' || legacy.lang === 'en') store.lang = legacy.lang;
+      const legacyIds = ['first-light', 'crossed-paths', 'twin-mirrors', 'solstice-prism'];
+      if (Array.isArray(legacy.stars)) {
+        legacy.stars.forEach((st, i) => {
+          if (st > 0 && legacyIds[i]) {
+            store.records[legacyIds[i]] = { stars: st, bestMoves: null, bestTime: i === 3 && legacy.bestTime ? legacy.bestTime : null };
+          }
+        });
+      }
+    }
+  }
   if (store.lang !== 'zh' && store.lang !== 'en') store.lang = defaultLang;
+  if (!puzzles.some(p => p.id === store.lastId)) store.lastId = puzzles[0]?.id || 'first-light';
 } catch {}
-function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} }
+function save() { try { localStorage.setItem(info.slug, JSON.stringify(store)); } catch {} }
 const T = () => I18N[store.lang];
+const getRec = id => store.records[id] || { stars: 0, bestMoves: null, bestTime: null };
+const totalStarsCount = () => puzzles.reduce((acc, p) => acc + (getRec(p.id).stars || 0), 0);
+const clearedCount = () => puzzles.filter(p => (getRec(p.id).stars || 0) > 0).length;
+const totalBestTime = () => puzzles.reduce((acc, p) => {
+  const bt = getRec(p.id).bestTime;
+  return bt != null ? acc + bt : acc;
+}, 0);
+const puzzleIndexById = id => Math.max(0, puzzles.findIndex(p => p.id === id));
 
 let soundCtx, master, beat = 0, nextBeat = 0;
 function audioOn() {
@@ -883,6 +994,7 @@ function flame(x, y, k, t, cyan = false) {
 const modal = $('dialog'), copy = $('copy'), field = $('field');
 const qKeys = new Set(), coarse = matchMedia('(pointer:coarse)');
 let run = null, mode = 'home', panel = '', clock = 0, idleT = 0, lastFrame = 0, lastPaint = 0, noticeTTL = 0;
+let shareDataUrl = '';
 const active = () => mode === 'play' && !panel;
 const icon = s => '<svg aria-hidden="true"><use href="#' + s + '"/></svg>';
 
@@ -892,9 +1004,9 @@ function syncLangUI() {
   document.querySelectorAll('[data-lang]').forEach(btn => {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === store.lang));
   });
-  const totalStars = store.stars.reduce((a, b) => a + b, 0);
-  $('startText').textContent = totalStars > 0 ? t.cont : t.play;
+  $('startText').textContent = totalStarsCount() > 0 ? t.cont : t.play;
   $('chooseText').textContent = t.select;
+  $('shareText').textContent = t.share;
   $('retryBtn').setAttribute('aria-label', t.aria.restart);
   $('help').setAttribute('aria-label', t.aria.help);
   $('stop').setAttribute('aria-label', t.aria.pause);
@@ -908,6 +1020,7 @@ function syncLangUI() {
   if (panel === 'guide') openGuide();
   else if (panel === 'pause') openPause();
   else if (panel === 'choose') setup();
+  else if (panel === 'share') openShare();
 }
 
 function setLang(lang) {
@@ -957,7 +1070,6 @@ function mainBtn(title, action) { return '<button class="btn btn-primary" data-d
 function smallBtn(title, action) { return '<button data-do="' + action + '">' + title + '</button>'; }
 function marks(n) { return '<span class="marks" aria-label="' + n + '/3">' + [1, 2, 3].map(i => '<svg class="' + (i <= n ? 'full' : '') + '"><use href="#star"/></svg>').join('') + '</span>'; }
 function layers(playing) {
-  // Keep #help visible during gameplay so players can inspect mechanics anytime (auto-pauses timer).
   for (const id of ['home', 'best', 'homeLang']) $(id).hidden = playing;
   for (const id of ['stats', 'phase', 'stop', 'retryBtn', 'field']) $(id).hidden = !playing;
   document.body.classList.toggle('voyage', playing);
@@ -966,8 +1078,7 @@ function layers(playing) {
 }
 function home() {
   mode = 'home'; dismiss(); run = null; layers(false);
-  const totalStars = store.stars.reduce((a, b) => a + b, 0);
-  $('record').textContent = totalStars + ' / ' + (puzzles.length * 3);
+  $('record').textContent = totalStarsCount() + ' / ' + (puzzles.length * 3);
   syncLangUI();
 }
 function fmtClock(sec) {
@@ -976,62 +1087,14 @@ function fmtClock(sec) {
 }
 
 // =========================================================================
-// PUZZLE DEFINITIONS (1-3 Classic 5x6 + 4 Solstice Prism 6x7 Timed Expert)
+// ADAPTIVE BOARD GEOMETRY (Works for any cols x rows grid)
 // =========================================================================
-const puzzles = [
-  {
-    cols: 5, rows: 6, start: 0, goal: [3, 0], limit: 5, timeLimit: 0, dualGoal: false,
-    blocks: [], filters: [], portals: [],
-    lamps: [[0, 4], [2, 2], [3, 1]],
-    mirrors: [[0, 2, 1], [3, 2, 1], [1, 4, 1], [4, 3, 0], [1, 0, 0]]
-  },
-  {
-    cols: 5, rows: 6, start: 1, goal: [3, 0], limit: 8, timeLimit: 0, dualGoal: false,
-    blocks: [], filters: [], portals: [],
-    lamps: [[2, 3], [4, 2], [2, 1], [0, 3], [2, 4], [3, 2]],
-    mirrors: [[1, 3, 1], [4, 3, 0], [4, 1, 0], [0, 1, 1], [0, 4, 0], [3, 4, 1], [2, 0, 1], [2, 5, 0], [1, 2, 1]]
-  },
-  {
-    cols: 5, rows: 6, start: 2, goal: [3, 5], limit: 9, timeLimit: 0, dualGoal: false,
-    blocks: [], filters: [], portals: [],
-    lamps: [[0, 2], [2, 0], [4, 2], [2, 4], [1, 2], [2, 1], [3, 3]],
-    mirrors: [[2, 3, 0, 1], [0, 3, 0], [0, 0, 1], [4, 0, 0], [4, 4, 1], [1, 4, 0, 1], [1, 1, 0], [3, 1, 0], [0, 5, 0], [2, 2, 0], [4, 5, 0]]
-  },
-  {
-    cols: 6, rows: 7, start: 1, goal: [3, 2], limit: 12, timeLimit: 120, dualGoal: true,
-    blocks: [[4, 2], [3, 0], [0, 5], [5, 4]],
-    filters: [[4, 5]],
-    portals: [[[5, 5], [0, 1]]],
-    lamps: [
-      [2, 5, 0], [2, 4, 0], [0, 3, 0], [1, 1, 0],
-      [3, 1, 1], [5, 2, 1], [4, 3, 1], [3, 6, 1], [3, 3, 1]
-    ],
-    mirrors: [
-      [1, 5, 0, 0, 0],
-      [3, 5, 1, 0, 1], // Diamond Splitter Prism
-      [3, 4, 0, 1, 0], // Shared Gold+Cyan mirror, Purple Triad (1)
-      [0, 4, 0, 0, 0],
-      [0, 2, 1, 0, 0],
-      [1, 2, 1, 1, 0], // Purple Triad (1)
-      [1, 0, 1, 0, 0],
-      [2, 0, 0, 0, 0],
-      [2, 2, 0, 0, 0],
-      [5, 1, 0, 2, 0], // Rose Pair (2)
-      [5, 3, 1, 0, 0],
-      [2, 3, 1, 1, 0], // Purple Triad (1)
-      [2, 6, 1, 0, 0],
-      [4, 6, 1, 2, 0], // Rose Pair (2)
-      [4, 4, 0, 0, 0],
-      [0, 0, 1, 0, 0],
-      [4, 0, 0, 0, 0],
-      [5, 6, 1, 0, 0]
-    ]
-  }
-];
-
 function boardMetrics(r) {
   if (r.cols === 5 && r.rows === 6) return { step: 76, ox: 58, oy: 113, k: 1 };
-  return { step: 62, ox: 55, oy: 116, k: 62 / 76 };
+  const step = Math.floor(Math.min(376 / r.cols, 434 / r.rows));
+  const ox = 210 - (r.cols - 1) * step / 2;
+  const oy = 304 - (r.rows - 1) * step / 2;
+  return { step, ox, oy, k: step / 76 };
 }
 function tile(r, x, y) {
   const m = boardMetrics(r);
@@ -1048,7 +1111,10 @@ function inspectCell(r, x, y) {
       const cnt = r.mirrors.filter(a => a.group === 1).length;
       return { kind: 'linked', group: 1, label: cnt >= 3 ? ins.purple3 : ins.purple2 };
     }
-    if (m.group === 2) return { kind: 'linked', group: 2, label: ins.rose2 };
+    if (m.group === 2) {
+      const cnt = r.mirrors.filter(a => a.group === 2).length;
+      return { kind: 'linked', group: 2, label: cnt >= 3 ? ins.rose3 : ins.rose2 };
+    }
     return { kind: 'mirror', label: ins.blue };
   }
   if (r.filters.some(([fx0, fy0]) => fx0 === x && fy0 === y)) return { kind: 'filter', label: ins.filter };
@@ -1125,13 +1191,15 @@ function trace(r) {
   return { segs, end, goalCols, lit, hitMirrors, pass: end && lit.size === r.lamps.length };
 }
 
-function start(k = store.next) {
-  mode = 'play'; layers(true); dismiss(); clock = 0; geom = null;
+function start(kOrId = store.lastId) {
+  const k = typeof kOrId === 'number' ? clamp(kOrId, 0, puzzles.length - 1) : puzzleIndexById(kOrId);
   const m = puzzles[k];
+  mode = 'play'; layers(true); dismiss(); clock = 0; geom = null;
   run = {
-    k, state: 'live', t: 0, wait: 0, hud: '',
+    k, id: m.id, cfg: m, theme: m.theme || 'warm', difficulty: m.difficulty || 1,
+    state: 'live', t: 0, wait: 0, hud: '',
     cols: m.cols, rows: m.rows, start: m.start, goal: m.goal,
-    lamps: m.lamps, moves: m.limit, limit: m.limit,
+    lamps: m.lamps, moves: m.limit, limit: m.limit, optimalMoves: m.optimalMoves || 0,
     timeLimit: m.timeLimit || 0, timeLeft: m.timeLimit || 0,
     timerStarted: false, lastTickSec: 11,
     dualGoal: !!m.dualGoal,
@@ -1141,14 +1209,14 @@ function start(k = store.next) {
     focus: [m.start, m.rows - 1], hoverCell: null, keyMode: false, finger: null
   };
   run.light = trace(run);
-  store.next = k; save();
+  store.lastId = m.id; save();
   qHud(); qTip(); fx('flag');
 }
 
 function qTip() {
   const t = T();
-  if (run.timeLimit && run.timerStarted) say(t.hintActiveP4, 3600);
-  else say(t.hints[run.k], 3600);
+  if (run.timeLimit && run.timerStarted) say(t.hintActiveTimed, 3600);
+  else say(run.cfg.hint[store.lang], 3600);
 }
 
 function qHud() {
@@ -1193,7 +1261,7 @@ function openGuide() {
 }
 function openPause() {
   const t = T();
-  popup('pause', t.paused, mainBtn(t.resume, 'resume') + '<div class="minors">' + smallBtn(t.retry, 'again') + smallBtn(t.select, 'choose') + smallBtn(t.home, 'home') + '</div>' + instructions());
+  popup('pause', t.paused, mainBtn(t.resume, 'resume') + '<div class="minors">' + smallBtn(t.retry, 'again') + smallBtn(t.select, 'choose') + smallBtn(t.share, 'share') + smallBtn(t.home, 'home') + '</div>' + instructions());
 }
 function pause() {
   if (!active() || run.state !== 'live') return;
@@ -1201,10 +1269,260 @@ function pause() {
 }
 function setup() {
   const t = T();
-  const html = t.levels.map((lv, n) =>
-    '<button class="' + (lv.expert ? 'expert ' : '') + (store.next === n ? 'pick' : '') + '" data-level="' + n + '"><em>' + (n + 1) + '</em><span class="course">' + lv.name + '<small>' + lv.sub + '</small></span>' + marks(store.stars[n]) + '</button>'
-  ).join('');
-  popup('choose', t.select, langToggleHTML() + '<div class="levels">' + html + '</div><p>' + t.stars + '</p>');
+  const html = puzzles.map((p, n) => {
+    const rec = getRec(p.id);
+    const dCls = p.difficulty >= 5 ? 'd5 ' : p.difficulty === 4 ? 'd4 ' : '';
+    const pickCls = store.lastId === p.id ? 'pick ' : '';
+    const diffBadge = '<span class="diffTag diff-' + p.difficulty + '">D' + p.difficulty + ' ' + t.diffNames[p.difficulty] + '</span>';
+    let bestTxt = '';
+    if (rec.stars > 0) {
+      const parts = [];
+      if (rec.bestMoves != null) parts.push(t.movesUsed(rec.bestMoves, p.limit));
+      if (rec.bestTime != null) parts.push(fmtDuration(rec.bestTime, store.lang));
+      if (parts.length) bestTxt = '<span class="lvlBest">' + parts.join(' · ') + '</span>';
+    }
+    return '<button class="' + dCls + pickCls + '" data-level="' + n + '">' +
+      '<em>' + (n + 1) + '</em>' +
+      '<span class="course"><span class="courseHead">' + p.name[store.lang] + diffBadge + '</span><small>' + p.sub[store.lang] + '</small></span>' +
+      '<span class="lvlMeta">' + marks(rec.stars) + bestTxt + '</span></button>';
+  }).join('');
+  popup('choose', t.select, langToggleHTML() + '<div class="levels">' + html + '</div><p>' + t.stars + '</p><div class="minors">' + smallBtn(t.share, 'share') + '</div>');
+}
+
+// =========================================================================
+// SHAREABLE PK BATTLE RECORD CARD (Offscreen 2x Canvas PNG + Text Summary)
+// =========================================================================
+function computeRankTitle(lang) {
+  const ranks = I18N[lang].card.ranks;
+  const maxStars = puzzles.length * 3;
+  const s = totalStarsCount();
+  const cleared = clearedCount();
+  if (s >= maxStars && maxStars > 0) return ranks[4];
+  if (cleared >= puzzles.length || s >= Math.ceil(maxStars * .75)) return ranks[3];
+  if (s >= Math.ceil(maxStars * .45)) return ranks[2];
+  if (s > 0) return ranks[1];
+  return ranks[0];
+}
+
+function buildShareCardDataUrl() {
+  const lang = store.lang;
+  const t = I18N[lang];
+  const card = t.card;
+  const Wc = 840, Hc = 370 + puzzles.length * 82 + 92;
+  const scale = 2;
+  const cv = document.createElement('canvas');
+  cv.width = Wc * scale; cv.height = Hc * scale;
+  const g = cv.getContext('2d');
+  g.scale(scale, scale);
+
+  const fontBody = '700 16px Hop, ZcoolHuangYou, "PingFang SC", sans-serif';
+  const fontDisp = (sz) => '700 ' + sz + 'px Lilita, ZcoolKuaiLe, Hop, "PingFang SC", sans-serif';
+  const fontUI = (sz, w = 700) => w + ' ' + sz + 'px Hop, ZcoolHuangYou, "PingFang SC", sans-serif';
+
+  // Background aurora gradient
+  const bg = g.createLinearGradient(0, 0, Wc, Hc);
+  bg.addColorStop(0, '#0b183d');
+  bg.addColorStop(.45, '#19235a');
+  bg.addColorStop(.82, '#2a1c54');
+  bg.addColorStop(1, '#0e1d44');
+  g.fillStyle = bg; g.fillRect(0, 0, Wc, Hc);
+
+  // Soft aurora glows
+  const glow1 = g.createRadialGradient(170, 120, 0, 170, 120, 320);
+  glow1.addColorStop(0, '#2ceaff38'); glow1.addColorStop(1, '#2ceaff00');
+  g.fillStyle = glow1; g.fillRect(0, 0, Wc, Hc);
+  const glow2 = g.createRadialGradient(690, 220, 0, 690, 220, 340);
+  glow2.addColorStop(0, '#d56bff34'); glow2.addColorStop(1, '#d56bff00');
+  g.fillStyle = glow2; g.fillRect(0, 0, Wc, Hc);
+  const glow3 = g.createRadialGradient(420, Hc - 120, 0, 420, Hc - 120, 360);
+  glow3.addColorStop(0, '#ffc84924'); glow3.addColorStop(1, '#ffc84900');
+  g.fillStyle = glow3; g.fillRect(0, 0, Wc, Hc);
+
+  // Twinkling stars
+  const rnd = random(992026);
+  for (let i = 0; i < 65; i++) {
+    const sx = rnd() * Wc, sy = rnd() * Hc, r = .8 + rnd() * 2;
+    g.fillStyle = i % 3 === 0 ? '#9cf8ff88' : '#fff7cc80';
+    g.beginPath(); g.arc(sx, sy, r, 0, TAU); g.fill();
+  }
+
+  // Outer brass frame
+  g.beginPath(); g.roundRect(18, 18, Wc - 36, Hc - 36, 26);
+  g.strokeStyle = '#ffda8588'; g.lineWidth = 2.5; g.stroke();
+  g.beginPath(); g.roundRect(26, 26, Wc - 52, Hc - 52, 20);
+  g.strokeStyle = '#7deeff33'; g.lineWidth = 1.2; g.stroke();
+
+  // Header
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '400 50px Lilita, sans-serif';
+  g.fillStyle = '#fff5ba';
+  g.shadowColor = '#0a0f29cc'; g.shadowBlur = 10; g.shadowOffsetY = 4;
+  g.fillText('AURORA MIRRORS', Wc / 2, 78);
+  g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+
+  const today = new Date();
+  const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  g.font = fontUI(17, 700);
+  g.fillStyle = '#9ceeff';
+  g.fillText(card.subtitle + '  ·  ' + dateStr, Wc / 2, 122);
+
+  // KPI summary row (4 cards)
+  const kpis = [
+    { label: card.cleared, value: clearedCount() + ' / ' + puzzles.length, col: '#7fffe0' },
+    { label: card.stars, value: totalStarsCount() + ' / ' + (puzzles.length * 3) + ' ★', col: '#ffd95e' },
+    { label: card.totalTime, value: clearedCount() ? fmtDuration(totalBestTime(), lang) : '--', col: '#8cecff' },
+    { label: card.rank, value: computeRankTitle(lang), col: '#f2b8ff' }
+  ];
+  const kw = 178, kh = 84, kgap = 14, kx0 = (Wc - (4 * kw + 3 * kgap)) / 2, ky0 = 156;
+  kpis.forEach((k, idx) => {
+    const x = kx0 + idx * (kw + kgap);
+    g.beginPath(); g.roundRect(x, ky0, kw, kh, 16);
+    g.fillStyle = '#0f2554c8'; g.fill();
+    g.strokeStyle = '#7bb8f544'; g.lineWidth = 1.4; g.stroke();
+    g.font = fontUI(13, 700); g.fillStyle = '#b4c9e8'; g.textAlign = 'center';
+    g.fillText(k.label, x + kw / 2, ky0 + 26);
+    g.font = fontDisp(idx === 3 ? 21 : 25); g.fillStyle = k.col;
+    g.fillText(k.value, x + kw / 2, ky0 + 57, kw - 18);
+  });
+
+  // Table container
+  const tx = 44, tw = Wc - 88, ty = 266, rowH = 74;
+  const th = 42 + puzzles.length * 82 + 12;
+  g.beginPath(); g.roundRect(tx, ty, tw, th, 18);
+  g.fillStyle = '#091738b8'; g.fill();
+  g.strokeStyle = '#89c4ff38'; g.lineWidth = 1.4; g.stroke();
+
+  // Table column headers
+  const cX = { num: tx + 34, name: tx + 66, diff: tx + 305, status: tx + 412, stars: tx + 516, moves: tx + 622, time: tx + 714 };
+  g.font = fontUI(12.5, 800); g.fillStyle = '#8fb0d8';
+  g.textAlign = 'left'; g.fillText(card.colLevel, cX.name, ty + 24);
+  g.textAlign = 'center';
+  g.fillText(card.colDiff, cX.diff, ty + 24);
+  g.fillText(card.colStatus, cX.status, ty + 24);
+  g.fillText(card.colStars, cX.stars, ty + 24);
+  g.fillText(card.colMoves, cX.moves, ty + 24);
+  g.fillText(card.colTime, cX.time, ty + 24);
+
+  // Per-level rows
+  puzzles.forEach((p, i) => {
+    const rec = getRec(p.id);
+    const cleared = rec.stars > 0;
+    const ry = ty + 44 + i * 82;
+    g.beginPath(); g.roundRect(tx + 12, ry, tw - 24, rowH, 13);
+    g.fillStyle = cleared ? '#163566cc' : '#0f224799'; g.fill();
+    g.strokeStyle = cleared ? '#6cd8ff44' : '#ffffff14'; g.lineWidth = 1.2; g.stroke();
+
+    // Level index badge
+    g.beginPath(); g.roundRect(cX.num - 17, ry + rowH / 2 - 17, 34, 34, 10);
+    g.fillStyle = DIFF_COLORS[p.difficulty]; g.fill();
+    g.font = '900 16px Hop, sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center';
+    g.fillText(String(i + 1), cX.num, ry + rowH / 2 + 1);
+
+    // Name & grid size
+    g.textAlign = 'left';
+    g.font = fontUI(17, 800); g.fillStyle = cleared ? '#fffaf0' : '#a7bdd9';
+    g.fillText(p.name[lang], cX.name, ry + 26, 200);
+    g.font = fontUI(12.5, 600); g.fillStyle = '#86a9d4';
+    g.fillText(p.cols + '×' + p.rows + (p.timeLimit ? ' · ' + p.timeLimit + 's' : ''), cX.name, ry + 50, 200);
+
+    // Difficulty pill
+    g.beginPath(); g.roundRect(cX.diff - 38, ry + rowH / 2 - 13, 76, 26, 13);
+    g.fillStyle = DIFF_COLORS[p.difficulty] + 'd8'; g.fill();
+    g.font = fontUI(12.5, 800); g.fillStyle = '#fff'; g.textAlign = 'center';
+    g.fillText('D' + p.difficulty + ' ' + t.diffNames[p.difficulty], cX.diff, ry + rowH / 2 + 1);
+
+    // Status
+    g.font = fontUI(14, 800); g.fillStyle = cleared ? '#6df5c7' : '#738eb5';
+    g.fillText(cleared ? '✓ ' + card.done : card.open, cX.status, ry + rowH / 2 + 1);
+
+    // Stars
+    g.font = '700 20px sans-serif';
+    for (let s = 0; s < 3; s++) {
+      g.fillStyle = s < rec.stars ? '#ffd046' : '#3d547a';
+      g.fillText('★', cX.stars - 22 + s * 22, ry + rowH / 2 + 1);
+    }
+
+    // Best Moves (+ Optimal tag)
+    if (cleared && rec.bestMoves != null) {
+      const isOpt = p.optimalMoves && rec.bestMoves <= p.optimalMoves;
+      g.font = fontUI(15.5, 800); g.fillStyle = isOpt ? '#ffe17a' : '#e6f4ff';
+      g.fillText(rec.bestMoves + '/' + p.limit, cX.moves, ry + (isOpt ? 27 : rowH / 2 + 1));
+      if (isOpt) {
+        g.beginPath(); g.roundRect(cX.moves - 22, ry + 41, 44, 18, 9);
+        g.fillStyle = '#ffbe3338'; g.fill();
+        g.font = fontUI(11, 800); g.fillStyle = '#ffd966';
+        g.fillText(card.optBadge, cX.moves, ry + 51);
+      }
+    } else {
+      g.font = fontUI(15, 700); g.fillStyle = '#5f7aa1';
+      g.fillText('--', cX.moves, ry + rowH / 2 + 1);
+    }
+
+    // Best Time
+    g.font = fontUI(15.5, 800); g.fillStyle = cleared && rec.bestTime != null ? '#90f4ff' : '#5f7aa1';
+    g.fillText(cleared && rec.bestTime != null ? fmtDuration(rec.bestTime, lang) : '--', cX.time, ry + rowH / 2 + 1);
+  });
+
+  // Footer
+  g.textAlign = 'center';
+  g.font = fontUI(15, 700); g.fillStyle = '#ffe9aa';
+  g.fillText(card.footer, Wc / 2, Hc - 44);
+
+  return cv.toDataURL('image/png');
+}
+
+function buildShareText() {
+  const lang = store.lang, t = I18N[lang], card = t.card;
+  const header = (lang === 'zh' ? '✨ 极光镜阵 Aurora Mirrors 战绩' : '✨ Aurora Mirrors PK Record') +
+    '\n' + card.cleared + ': ' + clearedCount() + '/' + puzzles.length +
+    ' | ' + card.stars + ': ' + totalStarsCount() + '/' + (puzzles.length * 3) + '★' +
+    ' | ' + card.totalTime + ': ' + (clearedCount() ? fmtDuration(totalBestTime(), lang) : '--') +
+    ' | ' + computeRankTitle(lang);
+  const rows = puzzles.map((p, i) => {
+    const rec = getRec(p.id);
+    const starsStr = '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars);
+    const mv = rec.bestMoves != null ? rec.bestMoves + '/' + p.limit : '--';
+    const tm = rec.bestTime != null ? fmtDuration(rec.bestTime, lang) : '--';
+    return (i + 1) + '. ' + p.name[lang] + ' [D' + p.difficulty + '] ' + starsStr + ' | ' + mv + ' | ' + tm;
+  }).join('\n');
+  return header + '\n\n' + rows;
+}
+
+function openShare() {
+  const t = T();
+  shareDataUrl = buildShareCardDataUrl();
+  popup('share', t.shareTitle,
+    langToggleHTML() +
+    '<div class="shareWrap"><img class="sharePreview" src="' + shareDataUrl + '" alt="' + t.shareTitle + '"></div>' +
+    '<div id="copyToast" class="copyToast" role="status"></div>' +
+    mainBtn(t.downloadPng, 'downloadCard') +
+    '<div class="minors">' + smallBtn(t.copyText, 'copyCard') + smallBtn(t.select, 'choose') + (mode === 'play' ? smallBtn(t.resume, 'resume') : smallBtn(t.home, 'home')) + '</div>'
+  );
+}
+
+function downloadShareCard() {
+  if (!shareDataUrl) shareDataUrl = buildShareCardDataUrl();
+  const d = new Date();
+  const tag = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const a = document.createElement('a');
+  a.href = shareDataUrl;
+  a.download = 'aurora-mirrors-record-' + tag + '.png';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  fx('click');
+}
+
+async function copyShareText() {
+  const t = T();
+  const el = $('copyToast');
+  try {
+    await navigator.clipboard.writeText(buildShareText());
+    if (el) el.textContent = t.copied;
+    fx('click');
+  } catch {
+    if (el) el.textContent = t.copyFailed;
+  }
 }
 
 function qEnd(success, why = '', failTitle = '') {
@@ -1213,12 +1531,16 @@ function qEnd(success, why = '', failTitle = '') {
   qClear(); r.why = why; r.failTitle = failTitle || t.outOfMoves; r.state = success ? 'won' : 'lost'; r.wait = success ? 1.15 : .65;
   if (success) {
     r.rank = 1 + Math.min(2, r.moves);
-    store.stars[r.k] = Math.max(store.stars[r.k], r.rank);
-    if (r.timeLimit) {
-      const elapsed = Math.round(r.t * 10) / 10;
-      store.bestTime = store.bestTime ? Math.min(store.bestTime, elapsed) : elapsed;
-    }
-    store.next = (r.k + 1) % puzzles.length;
+    r.usedMoves = r.limit - r.moves;
+    r.clearSec = Math.max(.1, Math.round(r.t * 10) / 10);
+    const prev = getRec(r.id);
+    store.records[r.id] = {
+      stars: Math.max(prev.stars || 0, r.rank),
+      bestMoves: prev.bestMoves == null ? r.usedMoves : Math.min(prev.bestMoves, r.usedMoves),
+      bestTime: prev.bestTime == null ? r.clearSec : Math.min(prev.bestTime, r.clearSec)
+    };
+    const nextIdx = (r.k + 1) % puzzles.length;
+    store.lastId = puzzles[nextIdx].id;
     say(t.treeLit, 3); fx('win');
     for (let x of [70, 210, 350]) qBurst(x, 195, '#ffd556', 28, 210);
     if (r.dualGoal) for (let x of [110, 310]) qBurst(x, 260, '#5ef7ff', 24, 190);
@@ -1232,7 +1554,7 @@ function failView() {
   const t = T();
   run.state = 'end';
   popup('qfail', run.failTitle || t.outOfMoves,
-    '<div class="prize">' + icon('flag') + '</div><p>' + run.why + '</p><p>' + t.tip + '</p>' +
+    '<div class="prize">' + icon('flag') + '</div><p>' + run.why + '</p><p>' + (run.dualGoal ? t.tipDual : t.tipClassic) + '</p>' +
     mainBtn(t.tryAgain, 'again') + '<div class="minors">' + smallBtn(t.select, 'choose') + smallBtn(t.home, 'home') + '</div>');
 }
 
@@ -1240,16 +1562,18 @@ function qAdvance() {
   const r = run, t = T();
   r.state = 'end';
   const hasNext = r.k < puzzles.length - 1;
-  let stat = t.movesLeft(r.moves);
-  if (r.timeLimit) stat += ' · ' + t.timeLeft(r.timeLeft);
+  const isOpt = r.optimalMoves && r.usedMoves <= r.optimalMoves;
+  let stat = t.movesUsed(r.usedMoves, r.limit) + ' · ' + t.clearTime(r.clearSec);
+  if (isOpt) stat += ' · ' + t.bestTag;
   popup('trophy', t.treeLit,
     '<div class="rating">' + marks(r.rank) + '</div><p><b>' + stat + '</b></p><p>' + t.stars + '</p>' +
     mainBtn(hasNext ? t.nextPuzzle : t.playAgain, hasNext ? 'next' : 'again') +
-    '<div class="minors">' + (hasNext ? smallBtn(t.retry, 'again') : '') + smallBtn(t.select, 'choose') + smallBtn(t.home, 'home') + '</div>');
+    '<div class="minors">' + (hasNext ? smallBtn(t.retry, 'again') : '') + smallBtn(t.share, 'share') + smallBtn(t.select, 'choose') + smallBtn(t.home, 'home') + '</div>');
 }
 
 $('start').onclick = () => start();
 $('choose').onclick = setup;
+$('shareBtn').onclick = openShare;
 $('help').onclick = () => { if (mode === 'home' || (mode === 'play' && run?.state === 'live')) openGuide(); };
 $('stop').onclick = pause;
 $('retryBtn').onclick = () => { if (active()) start(run.k); };
@@ -1257,7 +1581,11 @@ copy.onclick = e => {
   const btn = e.target.closest('button'); if (!btn) return;
   if (btn.dataset.lang) return setLang(btn.dataset.lang);
   if (btn.dataset.level !== undefined) return start(+btn.dataset.level);
-  const fn = { home, resume: dismiss, again: () => start(run.k), choose: setup, next: () => start(run.k + 1) }[btn.dataset.do];
+  const fn = {
+    home, resume: dismiss, again: () => start(run.k), choose: setup,
+    next: () => start(run.k + 1), share: openShare,
+    downloadCard: downloadShareCard, copyCard: copyShareText
+  }[btn.dataset.do];
   if (fn) fn();
 };
 
@@ -1276,7 +1604,6 @@ function turnMirror(r, x, y) {
   const t = T();
   const p = r.mirrors.find(a => a.x === x && a.y === y);
   if (!p) {
-    // Non-mirror tap: free inspection (0 moves, does NOT start timer)
     const infoCell = inspectCell(r, x, y);
     if (infoCell) {
       say(infoCell.label, 5);
@@ -1290,10 +1617,8 @@ function turnMirror(r, x, y) {
     return;
   }
 
-  // First actual move starts the countdown timer on timed puzzles!
-  if (r.timeLimit > 0 && !r.timerStarted) {
-    r.timerStarted = true;
-  }
+  // First actual move starts elapsed PK timer & countdown on all puzzles!
+  if (!r.timerStarted) r.timerStarted = true;
 
   r.moves--;
   if (p.prism) fx('prism');
@@ -1332,16 +1657,16 @@ function turnMirror(r, x, y) {
   if (r.light.pass) {
     qEnd(true);
   } else if (!r.moves) {
-    qEnd(false, r.dualGoal ? t.failP4Moves : t.failClassic, t.outOfMoves);
+    qEnd(false, r.dualGoal ? t.failDualMoves : t.failClassic, t.outOfMoves);
   } else if (r.dualGoal) {
     const hasG = r.light.goalCols.has(0), hasC = r.light.goalCols.has(1);
     const allLit = r.light.lit.size === r.lamps.length;
-    if (hasG && hasC && !allLit) say(t.p4BothHitNeedLamps, 6);
-    else if (allLit && !hasG && !hasC) say(t.p4AllLitNeedBoth, 6);
-    else if (allLit && hasG && !hasC) say(t.p4AllLitNeedCyan, 6);
-    else if (allLit && !hasG && hasC) say(t.p4AllLitNeedGold, 6);
-    else if (hasG && !hasC) say(t.p4GoldHitNeedCyan, 5);
-    else if (!hasG && hasC) say(t.p4CyanHitNeedGold, 5);
+    if (hasG && hasC && !allLit) say(t.dualBothHitNeedLamps, 6);
+    else if (allLit && !hasG && !hasC) say(t.dualAllLitNeedBoth, 6);
+    else if (allLit && hasG && !hasC) say(t.dualAllLitNeedCyan, 6);
+    else if (allLit && !hasG && hasC) say(t.dualAllLitNeedGold, 6);
+    else if (hasG && !hasC) say(t.dualGoldHitNeedCyan, 5);
+    else if (!hasG && hasC) say(t.dualCyanHitNeedGold, 5);
     else qTip();
   } else if (r.light.end) {
     say(t.treeReachedNeedLamps, 12);
@@ -1365,19 +1690,17 @@ function qTick(dt) {
     if ((r.wait -= dt) <= 0) { r.state === 'lost' ? failView() : qAdvance(); }
     return;
   }
-  if (r.timeLimit > 0) {
-    if (r.timerStarted) {
-      r.t += dt;
+  if (r.timerStarted) {
+    r.t += dt;
+    if (r.timeLimit > 0) {
       r.timeLeft = Math.max(0, r.timeLimit - r.t);
       const sec = Math.ceil(r.timeLeft);
       if (sec <= 10 && sec > 0 && sec < r.lastTickSec) { r.lastTickSec = sec; fx('tick'); }
       if (r.timeLeft <= 0) {
-        qEnd(false, t.failP4Time, t.timesUp);
+        qEnd(false, t.failTime, t.timesUp);
         return;
       }
     }
-  } else {
-    r.t += dt;
   }
   qHud();
 }
@@ -1593,7 +1916,7 @@ function drawBeamLayers(segs, r) {
         }
         c.moveTo(px1, py1); c.lineTo(px2, py2);
       }
-      stroke(strokeStyle, lw * Math.max(.84, m.k));
+      stroke(strokeStyle, lw * Math.max(.75, m.k));
     }
     const t = reduced ? .5 : (clock * 2.5) % 1;
     for (const s of colSegs) {
@@ -1608,19 +1931,20 @@ function paintMaze(r) {
   const bm = boardMetrics(r);
   const k = bm.k;
   const tCopy = T();
+  const isAurora = r.theme === 'aurora';
   const activeCell = r.keyMode ? r.focus : r.hoverCell;
   const hovered = activeCell ? inspectCell(r, activeCell[0], activeCell[1]) : null;
 
-  round(9, 60, 402, 489, 26, linear(11, 61, 410, 508, r.dualGoal ? '#4c2c66' : '#9c4634', r.dualGoal ? '#2b1b4a' : '#732238', '#251336'));
-  stroke(r.dualGoal ? '#221038' : '#5e1633', 5);
+  round(9, 60, 402, 489, 26, linear(11, 61, 410, 508, isAurora ? '#4c2c66' : '#9c4634', isAurora ? '#2b1b4a' : '#732238', '#251336'));
+  stroke(isAurora ? '#221038' : '#5e1633', 5);
   stroke(brass(), 2.7);
   for (const side of [-1, 1]) {
     const y = side < 0 ? 70 : 539;
     for (let i = 0; i < 17; i++) {
       const x = 24 + i * 22.95;
-      const bulbCol = r.dualGoal && i % 2 ? '#5df4ff' : (i % 2 ? '#feaa41' : '#fff2aa');
+      const bulbCol = isAurora && i % 2 ? '#5df4ff' : (i % 2 ? '#feaa41' : '#fff2aa');
       dot(x, y, 3, bulbCol);
-      if (i % 2 === 0) halo(x, y, 14, r.dualGoal && i % 4 === 2 ? '#4df3ff70' : '#ffce5685');
+      if (i % 2 === 0) halo(x, y, 14, isAurora && i % 4 === 2 ? '#4df3ff70' : '#ffce5685');
     }
   }
 
@@ -1636,7 +1960,6 @@ function paintMaze(r) {
     }
   }
 
-  // Portal tether (brightens smoothly when inspecting either portal)
   for (const pair of r.portals) {
     const [a, b] = pair;
     const [ax, ay] = tile(r, a[0], a[1]), [bx, by] = tile(r, b[0], b[1]);
@@ -1648,19 +1971,14 @@ function paintMaze(r) {
     c.restore();
   }
 
-  // Hover constellation preview for linked mirrors (0-cost preview before clicking!)
   if (hovered?.kind === 'linked') {
     const grp = r.mirrors.filter(m => m.group === hovered.group);
     const col = hovered.group === 1 ? '#e298ff' : '#ff84ae';
     if (grp.length > 1) {
-      c.save();
-      c.setLineDash([6, 5]);
-      c.globalAlpha = .85;
-      c.beginPath();
+      c.save(); c.setLineDash([6, 5]); c.globalAlpha = .85; c.beginPath();
       grp.forEach((m, i) => { const [px, py] = tile(r, m.x, m.y); c[i ? 'lineTo' : 'moveTo'](px, py); });
       if (grp.length > 2) c.closePath();
-      stroke(col, 2.8);
-      c.restore();
+      stroke(col, 2.8); c.restore();
     }
     for (const m of grp) {
       const [px, py] = tile(r, m.x, m.y);
@@ -1671,7 +1989,6 @@ function paintMaze(r) {
 
   drawBeamLayers(segs, r);
 
-  // Flash links (after tapping linked mirrors or portals)
   for (const lk of r.links) {
     const p = lk.life / lk.time;
     c.save(); c.globalAlpha = p * .9; c.beginPath();
@@ -1710,12 +2027,11 @@ function paintMaze(r) {
       const rimCol = m.group === 1 ? '#e7a5ff' : m.group === 2 ? '#ff99bd' : '#5eabb5';
       const barCols = m.group === 1 ? ['#fff', '#ffc1ff', '#8f42ff'] : m.group === 2 ? ['#fff', '#ffc2d9', '#e63974'] : ['#fff', '#a4faff', '#269ed0'];
       dot(0, 0, 29, rad(-4, -10, 44, ...baseCols)); stroke(rimCol, 1.8);
-      if (m.group === 1) {
-        const cnt = r.mirrors.filter(a => a.group === 1).length;
-        for (let s of [-1, 1]) { dot(s * 23, -22, 5.5, '#ce6cff'); spark(s * 23, -22, 4.8, '#fff'); }
-        if (cnt >= 3) { dot(0, 24, 5, '#ce6cff'); spark(0, 24, 4.2, '#fff'); }
-      } else if (m.group === 2) {
-        for (let s of [-1, 1]) { dot(s * 23, -22, 5.5, '#ff6499'); spark(s * 23, -22, 4.8, '#fff'); }
+      if (m.group === 1 || m.group === 2) {
+        const cnt = r.mirrors.filter(a => a.group === m.group).length;
+        const gemCol = m.group === 1 ? '#ce6cff' : '#ff6499';
+        for (let s of [-1, 1]) { dot(s * 23, -22, 5.5, gemCol); spark(s * 23, -22, 4.8, '#fff'); }
+        if (cnt >= 3) { dot(0, 24, 5, gemCol); spark(0, 24, 4.2, '#fff'); }
       }
       local(0, 0, 1, ang);
       round(-30, -7, 60, 14, 5, linear(0, -7, 0, 7, ...barCols));
@@ -1736,26 +2052,27 @@ function paintMaze(r) {
   shape('M-6 -22L0 -32L6 -22Z', '#ffeb87');
   back();
 
-  // Hover / Keyboard focus ring
   if (activeCell && (r.keyMode || hovered)) {
     const [hx, hy] = tile(r, ...activeCell);
     round(hx - cellR + 1, hy - cellR + 1, cellR * 2 - 2, cellR * 2 - 2, 11 * k, r.keyMode ? '#ffed8630' : '#ffffff14');
     stroke(r.keyMode ? '#fff8b6' : '#a8f6ffbb', r.keyMode ? 3 : 2.1);
   }
 
-  // Bottom inline status / hover inspection caption
+  // Data-driven inline status / hover inspection caption
   let caption;
   if (pass) caption = tCopy.treeLit;
   else if (hovered) caption = hovered.label;
-  else if (r.k === 3) caption = r.timerStarted ? tCopy.capP4Live : (coarse.matches ? tCopy.capP4ReadyTouch : tCopy.capP4Ready);
-  else if (r.k === 2) caption = tCopy.capTwin;
+  else if (r.timeLimit > 0 && !r.timerStarted) caption = coarse.matches ? tCopy.capTimedReadyTouch : tCopy.capTimedReady;
+  else if (r.dualGoal) caption = tCopy.capDualLive;
+  else if (r.mirrors.some(m => m.group)) caption = tCopy.capTwin;
   else caption = coarse.matches ? tCopy.capClassicTouch : tCopy.capClassic;
-  text(caption, 210, 584, hovered ? 14.5 : (r.k === 3 ? 15.5 : 17), hovered ? '#c8faff' : '#fff3b7', '#261433', 4, 404);
+  text(caption, 210, 584, hovered ? 14.5 : (r.dualGoal ? 15.5 : 16.5), hovered ? '#c8faff' : '#fff3b7', '#261433', 4, 404);
 }
 
 function drawMission() {
   const r = run;
-  sky(r.k === 3 ? 5 : 3, clock, r.t * 43);
+  const isAurora = r.theme === 'aurora';
+  sky(isAurora ? 5 : 3, clock, r.t * 43, isAurora);
   geom = qLayout();
   local(geom.x, geom.y, geom.s);
   paintMaze(r);
@@ -1855,7 +2172,7 @@ function coverArt(t) {
 
 function titleScreen(t) {
   if (reduced) t = 0;
-  sky(3, t);
+  sky(3, t, 0, false);
   const tiny = H <= 515 && W > H, phone = W / H < .78;
   const logoScale = Math.min(W / 692, H / (tiny ? 1040 : 914));
   const coverScale = Math.min(W / 498, H / (tiny ? 850 : 817));
