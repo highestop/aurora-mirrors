@@ -63,3 +63,7 @@ npm run verify   # Exhaustive BFS solver + collision & mechanic ablation checks
 npm run build    # Verifies puzzles and builds site/puzzles-<hash>.js
 npm run check    # Verifies puzzles and confirms site/ bundle stamp is up to date
 ```
+
+## Credits & Disclaimer
+
+This game was developed with inspiration from [Aurora Lights: Mirror Puzzle](https://hendtgames.com/aurora-lights/) by Hendt Games. It is created strictly for personal recreation and is not intended for commercial use.

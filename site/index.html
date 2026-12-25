@@ -364,11 +364,30 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 .shareWrap { margin: 8px auto 10px; border-radius: 18px; overflow: hidden; border: 2px solid #dfae64; box-shadow: 0 8px 20px #1b112c38; background: #0c1c3f; }
 .sharePreview { width: 100%; height: auto; display: block; }
 .copyToast { font-size: 13px; color: #0e7a56; font-weight: 800; min-height: 20px; margin: 2px 0 0; }
+#credit {
+  position: absolute;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+  text-align: center;
+  font-size: clamp(11px, 1.5vh, 13px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff6d9cc;
+  text-shadow: 0 1px 4px #061433ee;
+  pointer-events: auto;
+}
+#credit a { color: #9df4ff; text-decoration: underline; text-underline-offset: 2px; }
+#credit a:hover { color: #ffffff; }
+.creditNote { font-size: 12px !important; color: #8c5c45 !important; border-top: 1px solid #e6c68b; padding-top: 8px; margin-top: 10px !important; }
+.creditNote a { color: #9b3522; text-decoration: underline; text-underline-offset: 2px; }
 
 @font-face { font-family: Lilita; src: url('lilita-94c16be193a1.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: Hop; src: url('nunito-9e6c7f1f1608.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: ZcoolKuaiLe; src: url('zcool-kuaile-07958ad157e2.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: ZcoolHuangYou; src: url('zcool-huangyou-5407aacbd907.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: ZcoolKuaiLe; src: url('zcool-kuaile-78ca0a53369d.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: ZcoolHuangYou; src: url('zcool-huangyou-76493d1e0ad6.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
 
 @media (max-aspect-ratio: 4/5) {
   :root { --ui: 42px; --side: max(12px, env(safe-area-inset-left)); --safe: max(14px, env(safe-area-inset-top)); }
@@ -395,13 +414,13 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   .levels button em { height: 28px; width: 28px; font-size: 14px; }
   #copy p { font-size: 13px; margin: 5px auto; }
   #close { top: 9px; right: 10px; width: 34px; height: 34px; }
-  #actions { top: 74.5%; gap: 11px; }
+  #actions { top: 73.5%; gap: 10px; }
   .pillBtn { min-height: 36px; font-size: 13.5px; }
   #start { height: 50px; font-size: 21px; }
 }
 @media (max-height: 515px) and (orientation: landscape) {
   :root { --ui: 36px; --safe: 10px; --side: 12px; }
-  #actions { top: 79%; flex-direction: row; gap: 14px; }
+  #actions { top: 76%; flex-direction: row; gap: 14px; }
   #start { width: 160px; height: clamp(38px, 11vh, 48px); font-size: 20px; }
   .pillBtn { min-height: 33px; font-size: 13px; padding: .35em .85em; }
   .voyage #phase { top: 0; min-width: 86px; height: 34px; padding: 0 10px; font-size: 12px; }
@@ -457,6 +476,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
     <button id="shareBtn" class="pillBtn"><svg><use href="#share"/></svg><span id="shareText">Share Record</span></button>
    </div>
   </div>
+  <p id="credit"></p>
  </section>
  <button id="field" hidden aria-label="Tap a mirror or prism to rotate it."></button>
  <div id="notice" hidden role="status"></div>
@@ -576,6 +596,7 @@ const I18N = {
       footer: "Aurora Mirrors · Can you beat my moves & clear time?",
       ranks: ["Star Novice", "Aurora Seeker", "Prism Crafter", "Solstice Master", "Polar Legend"]
     },
+    credit: 'Inspired by <a href="https://hendtgames.com/aurora-lights/" target="_blank" rel="noopener noreferrer">Aurora Lights: Mirror Puzzle</a> · Personal non-commercial use only',
     aria: { restart: "Restart puzzle", help: "How to play", pause: "Pause", close: "Close", soundOn: "Turn sound on", soundOff: "Turn sound off" }
   },
   zh: {
@@ -678,6 +699,7 @@ const I18N = {
       footer: "极光镜阵 · 来 PK 你的通关星数、步数与用时！",
       ranks: ["星光见习", "极光学者", "棱镜工匠", "至日大师", "极夜传奇"]
     },
+    credit: '参考 <a href="https://hendtgames.com/aurora-lights/" target="_blank" rel="noopener noreferrer">Aurora Lights: Mirror Puzzle</a> 开发 · 仅作个人消遣，不用于商业用途',
     aria: { restart: "重新开始", help: "玩法说明", pause: "暂停", close: "关闭", soundOn: "开启声音", soundOff: "静音" }
   }
 };
@@ -1007,6 +1029,7 @@ function syncLangUI() {
   $('startText').textContent = totalStarsCount() > 0 ? t.cont : t.play;
   $('chooseText').textContent = t.select;
   $('shareText').textContent = t.share;
+  $('credit').innerHTML = t.credit;
   $('retryBtn').setAttribute('aria-label', t.aria.restart);
   $('help').setAttribute('aria-label', t.aria.help);
   $('stop').setAttribute('aria-label', t.aria.pause);
@@ -1252,7 +1275,7 @@ function instructions() {
   return langToggleHTML() +
     '<div class="panelText"><p><b>' + t.objective + '</b></p><p>' + t.input + '</p>' +
     '<div class="legend">' + items + '</div>' +
-    '<p>' + t.keys + '</p><p><b>' + t.starsLabel + '</b> · ' + t.stars + '</p></div>';
+    '<p>' + t.keys + '</p><p><b>' + t.starsLabel + '</b> · ' + t.stars + '</p><p class="creditNote">' + t.credit + '</p></div>';
 }
 
 function openGuide() {
