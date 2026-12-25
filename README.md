@@ -2,6 +2,8 @@
 
 Guide starlight across mirrors, prisms, frost filters, and aurora portals to light every lantern and illuminate the Christmas tree.
 
+**[Play on GitHub Pages](https://highestop.github.io/aurora-mirrors/)** · **[Play on Okou Site](https://aurora-mirrors-solstice.okou.app/)**
+
 ![Aurora Mirrors title screen](./docs/home.webp)
 
 ## Highlights
@@ -67,3 +69,11 @@ npm run check    # Verifies puzzles and confirms site/ bundle stamp is up to dat
 ## Credits & Disclaimer
 
 This game was developed with inspiration from [Aurora Lights: Mirror Puzzle](https://hendtgames.com/aurora-lights/) by Hendt Games. It is created strictly for personal recreation and is not intended for commercial use.
+
+## Feedback
+
+Report a bug or suggest a puzzle idea in [Issues](https://github.com/highestop/aurora-mirrors/issues). Please use sample data only and leave out personal information. Pull requests are limited to collaborators.
+
+## License
+
+The code and puzzle definitions use the [MIT License](./LICENSE). Bundled subsetted web fonts ([Lilita One](https://fonts.google.com/specimen/Lilita+One), [Nunito](https://fonts.google.com/specimen/Nunito), [Noto Sans SC](https://github.com/notofonts/noto-cjk), and [ZCOOL KuaiLe](https://fonts.google.com/specimen/ZCOOL+KuaiLe)) remain under the [SIL Open Font License 1.1](https://openfontlicense.org/).
