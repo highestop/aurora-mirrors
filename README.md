@@ -68,7 +68,7 @@ npm run check    # Verifies puzzles and confirms site/ bundle stamp is up to dat
 
 ## Credits & Disclaimer
 
-This game was developed with inspiration from [Aurora Lights: Mirror Puzzle](https://hendtgames.com/aurora-lights/) by Hendt Games. It is created strictly for personal recreation and is not intended for commercial use.
+This game was developed with inspiration from [Aurora Lights: Mirror Puzzle](https://hendtgames.com/aurora-lights/) by Hendt Games. It is created strictly for personal entertainment and non-commercial use. If any content infringes on your rights, please open an [issue](https://github.com/highestop/aurora-mirrors/issues) for prompt removal.
 
 ## Feedback
 
