@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: white;
-  font-family: Hop, ZcoolHuangYou, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
+  font-family: Hop, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', NotoSansSC, system-ui, sans-serif;
   font-weight: 700;
   font-size: 16px;
   line-height: 1.5;
@@ -62,7 +62,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 #hud { position: absolute; inset: var(--safe) var(--side) auto; pointer-events: none; z-index: 5; align-items: flex-start; height: var(--ui); }
 #hud button, #home button { pointer-events: auto; }
 
-#best, .round, .pillBtn, #stats, #phase, .langSwitch {
+#best, .round, .pillBtn, #stats, #phase {
   background: linear-gradient(170deg, #163662d9, #071b41db);
   color: #fff0c3;
   box-shadow: 0 3px 0 #08132d77, inset 0 1px 0 #ffffff2e, var(--shade);
@@ -88,49 +88,12 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 #tools { display: flex; align-items: center; gap: 9px; }
 .round { border-radius: 50%; width: var(--ui); height: var(--ui); }
 .round svg { width: 52%; height: 52%; }
-
-.langSwitch {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border-radius: 999px;
-  height: var(--ui);
-  gap: 2px;
+#langBtn {
+  font-size: clamp(13px, 1.85vh, 16px);
+  font-weight: 900;
+  letter-spacing: 0;
+  color: #ffe8a3;
 }
-.langSwitch button {
-  height: 100%;
-  padding: 0 11px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 800;
-  color: #c9dff8;
-  transition: background .16s, color .16s;
-}
-.langSwitch button[aria-pressed="true"] {
-  background: #ffe08a;
-  color: #2d1836;
-  box-shadow: 0 1px 3px #05112866;
-}
-.langSwitch button:hover { transform: none; }
-.modalLang {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border-radius: 999px;
-  background: #e7c58044;
-  border: 1px solid #e1b86d;
-  gap: 2px;
-  margin: 0 auto 10px;
-}
-.modalLang button {
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 800;
-  color: #7c4430;
-}
-.modalLang button[aria-pressed="true"] { background: #b93b26; color: #fff8df; }
-.modalLang button:hover { transform: none; }
 
 #actions {
   position: absolute;
@@ -168,7 +131,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   z-index: -1;
 }
 #start {
-  font-family: Lilita, ZcoolKuaiLe, Hop, ZcoolHuangYou, 'PingFang SC', sans-serif;
+  font-family: Lilita, ZcoolKuaiLe, Hop, 'PingFang SC', NotoSansSC, sans-serif;
   font-size: clamp(23px, min(4.5vh, 7.6vw), 42px);
   height: clamp(58px, min(8.8vh, 13.5vw), 88px);
   width: max(224px, min(33vh, 64vw));
@@ -270,7 +233,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 }
 #dialog[open] #paper { animation: appear .2s both; }
 #close { position: absolute; right: 13px; top: 12px; width: 38px; height: 38px; color: var(--brown); background: #d9a25629; border-radius: 55%; z-index: 1; }
-#headline, #copy .btn { font-family: Lilita, ZcoolKuaiLe, Hop, ZcoolHuangYou, 'PingFang SC', sans-serif; letter-spacing: .02em; font-weight: 700; }
+#headline, #copy .btn { font-family: Lilita, ZcoolKuaiLe, Hop, 'PingFang SC', NotoSansSC, sans-serif; letter-spacing: .02em; font-weight: 700; }
 #headline { font-size: clamp(22px, 3.3vh, 28px); color: #a72f21; text-shadow: 0 2px #ffdd8c; margin: 0 0 8px; padding: 0 28px; }
 #copy p { font-weight: 500; line-height: 1.5; font-size: 14px; letter-spacing: .02em; margin: 6px auto; color: #724037; }
 #copy p b { color: #9b281b; }
@@ -387,7 +350,7 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
 @font-face { font-family: Lilita; src: url('lilita-94c16be193a1.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: Hop; src: url('nunito-9e6c7f1f1608.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
 @font-face { font-family: ZcoolKuaiLe; src: url('zcool-kuaile-78ca0a53369d.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: ZcoolHuangYou; src: url('zcool-huangyou-76493d1e0ad6.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: NotoSansSC; src: url('noto-sans-sc-5f8961bfb91c.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
 
 @media (max-aspect-ratio: 4/5) {
   :root { --ui: 42px; --side: max(12px, env(safe-area-inset-left)); --safe: max(14px, env(safe-area-inset-top)); }
@@ -395,17 +358,22 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   #actions { top: 76%; gap: clamp(13px, 2vh, 18px); }
 }
 @media (max-width: 650px) {
-  :root { --ui: 40px; }
-  #tools { gap: 6px; }
-  #stats { gap: 6px; font-size: 13.5px; padding: 0 10px; }
-  #stats svg { width: 16px; height: 16px; }
+  :root { --ui: 38px; }
+  #tools { gap: 5px; }
+  #langBtn { font-size: 13px; }
+  #stats { gap: 6px; font-size: 13px; padding: 0 10px; }
+  #stats svg { width: 15px; height: 15px; }
   #stats span { gap: 3px; }
   #phase { font-size: 12.5px; top: calc(var(--ui) + 8px); height: 30px; min-width: 0; padding: 0 12px; border-radius: 15px; }
   .voyage #notice { top: calc(var(--safe) + var(--ui) + 46px); font-size: clamp(12.5px, 3.6vw, 15px); }
   #best { padding: 0 12px 0 10px; font-size: 14px; }
-  .langSwitch button { padding: 0 9px; font-size: 12px; }
   .pillBtn { font-size: 13.5px; padding: .42em .9em; min-height: 38px; }
   .legend { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  :root { --ui: 35px; --side: 10px; }
+  #tools { gap: 4px; }
+  #stats { font-size: 12px; padding: 0 8px; gap: 5px; }
 }
 @media (max-height: 680px) {
   #paper { padding: 16px 14px 14px; }
@@ -457,12 +425,9 @@ button svg, #copy svg, #stats svg { width: 22px; height: 22px; fill: none; strok
   <div id="stats" hidden><strong id="height"></strong><span><svg><use href="#lamp"/></svg><b id="collected"></b></span></div>
   <div id="phase" hidden><div id="region"></div></div>
   <div id="tools">
-   <div id="homeLang" class="langSwitch" role="group" aria-label="Language">
-    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-   </div>
    <button class="round" id="retryBtn" hidden aria-label="Restart puzzle"><svg><use href="#retry"/></svg></button>
    <button class="round" id="help" aria-label="How to play"><svg><use href="#ask"/></svg></button>
+   <button class="round" id="langBtn" aria-label="Switch language">中</button>
    <button class="round" id="sound" aria-label="Turn sound on"><svg><use href="#mute"/></svg></button>
    <button class="round" id="stop" hidden aria-label="Pause"><svg><use href="#pause"/></svg></button>
   </div>
@@ -597,7 +562,7 @@ const I18N = {
       ranks: ["Star Novice", "Aurora Seeker", "Prism Crafter", "Solstice Master", "Polar Legend"]
     },
     credit: 'Inspired by <a href="https://hendtgames.com/aurora-lights/" target="_blank" rel="noopener noreferrer">Aurora Lights: Mirror Puzzle</a> · Personal non-commercial use only',
-    aria: { restart: "Restart puzzle", help: "How to play", pause: "Pause", close: "Close", soundOn: "Turn sound on", soundOff: "Turn sound off" }
+    aria: { restart: "Restart puzzle", help: "How to play", pause: "Pause", close: "Close", soundOn: "Turn sound on", soundOff: "Turn sound off", switchLang: "切换为中文" }
   },
   zh: {
     play: "开始游戏",
@@ -700,7 +665,7 @@ const I18N = {
       ranks: ["星光见习", "极光学者", "棱镜工匠", "至日大师", "极夜传奇"]
     },
     credit: '参考 <a href="https://hendtgames.com/aurora-lights/" target="_blank" rel="noopener noreferrer">Aurora Lights: Mirror Puzzle</a> 开发 · 仅作个人消遣，不用于商业用途',
-    aria: { restart: "重新开始", help: "玩法说明", pause: "暂停", close: "关闭", soundOn: "开启声音", soundOff: "静音" }
+    aria: { restart: "重新开始", help: "玩法说明", pause: "暂停", close: "关闭", soundOn: "开启声音", soundOff: "静音", switchLang: "Switch to English" }
   }
 };
 
@@ -792,7 +757,7 @@ function spark(x, y, r, k = '#fff6bd', angle = 0) {
 function dot(x, y, r, color) { oval(x, y, r, r, color); }
 function halo(x, y, r, color) { dot(x, y, r, rad(x, y, r, color, color.slice(0, 7) + '00')); }
 function text(s, x, y, size, f = '#fffdeb', edge = '#673121', b = 3, maxW = 400) {
-  c.font = '700 ' + size + 'px Hop, ZcoolHuangYou, "PingFang SC", "Noto Sans SC", system-ui, sans-serif';
+  c.font = '700 ' + size + 'px Hop, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", NotoSansSC, system-ui, sans-serif';
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
   if (b) { c.strokeStyle = edge; c.lineWidth = b; c.strokeText(s, x, y, maxW); }
   c.fillStyle = f; c.fillText(s, x, y, maxW);
@@ -1023,9 +988,10 @@ const icon = s => '<svg aria-hidden="true"><use href="#' + s + '"/></svg>';
 function syncLangUI() {
   const t = T();
   document.documentElement.lang = store.lang === 'zh' ? 'zh-CN' : 'en';
-  document.querySelectorAll('[data-lang]').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.lang === store.lang));
-  });
+  const lb = $('langBtn');
+  lb.textContent = store.lang === 'zh' ? 'EN' : '中';
+  lb.setAttribute('aria-label', t.aria.switchLang);
+  lb.title = t.aria.switchLang;
   $('startText').textContent = totalStarsCount() > 0 ? t.cont : t.play;
   $('chooseText').textContent = t.select;
   $('shareText').textContent = t.share;
@@ -1050,9 +1016,9 @@ function setLang(lang) {
   if (lang !== 'zh' && lang !== 'en' || store.lang === lang) return;
   store.lang = lang; save(); fx('click'); syncLangUI();
 }
-$('homeLang').onclick = e => {
-  const btn = e.target.closest('button[data-lang]');
-  if (btn) setLang(btn.dataset.lang);
+$('langBtn').onclick = () => {
+  setLang(store.lang === 'zh' ? 'en' : 'zh');
+  if (active()) field.focus({ preventScroll: true });
 };
 
 function soundIcon() {
@@ -1084,16 +1050,11 @@ function popup(name, title, body) {
   const first = copy.querySelector('.btn, [data-level]');
   if (first) first.focus({ preventScroll: true });
 }
-function langToggleHTML() {
-  return '<div class="modalLang" role="group" aria-label="Language">' +
-    '<button type="button" data-lang="zh" aria-pressed="' + (store.lang === 'zh') + '">中文</button>' +
-    '<button type="button" data-lang="en" aria-pressed="' + (store.lang === 'en') + '">EN</button></div>';
-}
 function mainBtn(title, action) { return '<button class="btn btn-primary" data-do="' + action + '">' + title + '</button>'; }
 function smallBtn(title, action) { return '<button data-do="' + action + '">' + title + '</button>'; }
 function marks(n) { return '<span class="marks" aria-label="' + n + '/3">' + [1, 2, 3].map(i => '<svg class="' + (i <= n ? 'full' : '') + '"><use href="#star"/></svg>').join('') + '</span>'; }
 function layers(playing) {
-  for (const id of ['home', 'best', 'homeLang']) $(id).hidden = playing;
+  for (const id of ['home', 'best']) $(id).hidden = playing;
   for (const id of ['stats', 'phase', 'stop', 'retryBtn', 'field']) $(id).hidden = !playing;
   document.body.classList.toggle('voyage', playing);
   if (!playing) { $('phase').className = ''; $('stats').className = ''; }
@@ -1272,8 +1233,7 @@ function instructions() {
   const items = t.legend.map(it =>
     '<div class="legendItem">' + LEGEND_SVGS[it.id] + '<span><b>' + it.title + '</b>' + it.desc + '</span></div>'
   ).join('');
-  return langToggleHTML() +
-    '<div class="panelText"><p><b>' + t.objective + '</b></p><p>' + t.input + '</p>' +
+  return '<div class="panelText"><p><b>' + t.objective + '</b></p><p>' + t.input + '</p>' +
     '<div class="legend">' + items + '</div>' +
     '<p>' + t.keys + '</p><p><b>' + t.starsLabel + '</b> · ' + t.stars + '</p><p class="creditNote">' + t.credit + '</p></div>';
 }
@@ -1309,7 +1269,7 @@ function setup() {
       '<span class="course"><span class="courseHead">' + p.name[store.lang] + diffBadge + '</span><small>' + p.sub[store.lang] + '</small></span>' +
       '<span class="lvlMeta">' + marks(rec.stars) + bestTxt + '</span></button>';
   }).join('');
-  popup('choose', t.select, langToggleHTML() + '<div class="levels">' + html + '</div><p>' + t.stars + '</p><div class="minors">' + smallBtn(t.share, 'share') + '</div>');
+  popup('choose', t.select, '<div class="levels">' + html + '</div><p>' + t.stars + '</p><div class="minors">' + smallBtn(t.share, 'share') + '</div>');
 }
 
 // =========================================================================
@@ -1338,9 +1298,8 @@ function buildShareCardDataUrl() {
   const g = cv.getContext('2d');
   g.scale(scale, scale);
 
-  const fontBody = '700 16px Hop, ZcoolHuangYou, "PingFang SC", sans-serif';
-  const fontDisp = (sz) => '700 ' + sz + 'px Lilita, ZcoolKuaiLe, Hop, "PingFang SC", sans-serif';
-  const fontUI = (sz, w = 700) => w + ' ' + sz + 'px Hop, ZcoolHuangYou, "PingFang SC", sans-serif';
+  const fontDisp = (sz) => '700 ' + sz + 'px Lilita, ZcoolKuaiLe, Hop, "PingFang SC", NotoSansSC, sans-serif';
+  const fontUI = (sz, w = 700) => w + ' ' + sz + 'px Hop, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", NotoSansSC, sans-serif';
 
   // Background aurora gradient
   const bg = g.createLinearGradient(0, 0, Wc, Hc);
@@ -1515,7 +1474,6 @@ function openShare() {
   const t = T();
   shareDataUrl = buildShareCardDataUrl();
   popup('share', t.shareTitle,
-    langToggleHTML() +
     '<div class="shareWrap"><img class="sharePreview" src="' + shareDataUrl + '" alt="' + t.shareTitle + '"></div>' +
     '<div id="copyToast" class="copyToast" role="status"></div>' +
     mainBtn(t.downloadPng, 'downloadCard') +
@@ -1602,7 +1560,6 @@ $('stop').onclick = pause;
 $('retryBtn').onclick = () => { if (active()) start(run.k); };
 copy.onclick = e => {
   const btn = e.target.closest('button'); if (!btn) return;
-  if (btn.dataset.lang) return setLang(btn.dataset.lang);
   if (btn.dataset.level !== undefined) return start(+btn.dataset.level);
   const fn = {
     home, resume: dismiss, again: () => start(run.k), choose: setup,
@@ -2155,7 +2112,7 @@ Promise.all([
   document.fonts.load('400 70px Lilita'),
   document.fonts.load('800 20px Hop'),
   document.fonts.load('400 24px ZcoolKuaiLe'),
-  document.fonts.load('400 16px ZcoolHuangYou')
+  document.fonts.load('700 16px NotoSansSC')
 ]).then(() => { logoArt = logoStamp(); });
 
 function fawn(x, y, h, angle = 0, dir = 1) {
